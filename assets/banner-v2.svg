@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-label="A-Stream TV">
+  <rect width="760" height="360" fill="#070a0f"/>
+  <g stroke="#121926" stroke-width="1">
+    <line x1="0" y1="60" x2="760" y2="60"/>
+    <line x1="0" y1="120" x2="760" y2="120"/>
+    <line x1="0" y1="180" x2="760" y2="180"/>
+    <line x1="0" y1="240" x2="760" y2="240"/>
+    <line x1="0" y1="300" x2="760" y2="300"/>
+    <line x1="95" y1="0" x2="95" y2="360"/>
+    <line x1="190" y1="0" x2="190" y2="360"/>
+    <line x1="285" y1="0" x2="285" y2="360"/>
+    <line x1="380" y1="0" x2="380" y2="360"/>
+    <line x1="475" y1="0" x2="475" y2="360"/>
+    <line x1="570" y1="0" x2="570" y2="360"/>
+    <line x1="665" y1="0" x2="665" y2="360"/>
+  </g>
+  <rect x="0" y="0" width="760" height="6" fill="#16a34a"/>
+  <rect x="1" y="1" width="758" height="358" fill="none" stroke="#243044" stroke-width="2"/>
+
+  <!-- Baris badge besar -->
+  <rect x="40" y="42" width="124" height="36" rx="4" fill="#dc2626"/>
+  <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+  <text x="76" y="66" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">LIVE TV</text>
+
+  <rect x="176" y="42" width="184" height="36" rx="4" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="268" y="66" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">v1.0.0-beta.9</text>
+
+  <rect x="372" y="42" width="108" height="36" rx="4" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+  <text x="426" y="66" text-anchor="middle" fill="#f0fdf4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">GRATIS</text>
+
+  <!-- Tipografi Hero Besar -->
+  <text x="40" y="156" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="70" font-weight="800" letter-spacing="-1.5">A-Stream <tspan fill="#22c55e">TV</tspan></text>
+  <text x="40" y="200" fill="#e2e8f0" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="600">TV Online Indonesia &amp; Android TV</text>
+  <text x="40" y="236" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="19" font-weight="500">Ringan &#183; EPG &#183; HLS &amp; DASH &#183; Failover</text>
+
+  <!-- Ikon TV Geometris Bersih di Kanan -->
+  <g transform="translate(524, 58)">
+    <rect x="0" y="0" width="196" height="142" rx="10" fill="#0f1520" stroke="#334155" stroke-width="3"/>
+    <rect x="12" y="12" width="172" height="118" rx="4" fill="#070a0f" stroke="#22c55e" stroke-width="2.5"/>
+    <polygon points="82,46 82,96 126,71" fill="#22c55e"/>
+    <circle cx="164" cy="30" r="8" fill="#dc2626"/>
+    <rect x="24" y="108" width="148" height="8" rx="2" fill="#1e293b"/>
+    <rect x="24" y="108" width="96" height="8" rx="2" fill="#22c55e"/>
+    <rect x="74" y="142" width="48" height="14" fill="#243044"/>
+    <rect x="46" y="156" width="104" height="10" rx="3" fill="#334155"/>
+  </g>
+
+  <!-- Strip Spesifikasi Bawah Full-Width -->
+  <rect x="40" y="274" width="680" height="48" rx="4" fill="#101620" stroke="#243044" stroke-width="2"/>
+  <text x="380" y="305" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">APK 31.85 MB  &#183;  HP, TV &amp; STB  &#183;  TANPA AKUN</text>
+</svg>
