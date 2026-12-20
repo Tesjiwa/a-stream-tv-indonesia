@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-label="Alur Kerja A-Stream TV">
-  <rect x="2" y="2" width="716" height="416" rx="8" fill="#070a0f" stroke="#232d3b" stroke-width="2"/>
-  <text x="360" y="38" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">ALUR KERJA: TANPA HOSTING &amp; TANPA BOBOL DRM</text>
+  <rect x="2" y="2" width="716" height="416" rx="14" fill="#F3F7FD" stroke="#CBD9EC" stroke-width="2"/>
+  <text x="360" y="38" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="800">ALUR KERJA: TANPA HOSTING &amp; TANPA BOBOL DRM</text>
 
-  <rect x="30" y="58" width="660" height="86" rx="6" fill="#0e131b" stroke="#334155" stroke-width="2"/>
-  <rect x="46" y="77" width="48" height="48" rx="6" fill="#1e293b"/>
-  <text x="70" y="109" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800">01</text>
-  <text x="114" y="96" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="800">Sumber Pihak Ketiga</text>
-  <text x="114" y="126" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Menyediakan aliran siaran &amp; jadwal EPG asli</text>
+  <rect x="30" y="58" width="660" height="86" rx="10" fill="#FFFFFF" stroke="#CBD9EC" stroke-width="2"/>
+  <rect x="46" y="77" width="48" height="48" rx="10" fill="#0D1321"/>
+  <text x="70" y="109" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="800">01</text>
+  <text x="114" y="96" fill="#0D1321" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="800">Sumber Pihak Ketiga</text>
+  <text x="114" y="126" fill="#475569" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Menyediakan aliran siaran &amp; jadwal EPG asli</text>
 
-  <line x1="360" y1="146" x2="360" y2="165" stroke="#22c55e" stroke-width="4"/>
-  <polygon points="348,163 372,163 360,178" fill="#22c55e"/>
+  <line x1="360" y1="146" x2="360" y2="165" stroke="#1B6FE0" stroke-width="4"/>
+  <polygon points="348,163 372,163 360,178" fill="#1B6FE0"/>
 
-  <rect x="30" y="180" width="660" height="86" rx="6" fill="#0b1d13" stroke="#22c55e" stroke-width="2.5"/>
-  <rect x="46" y="199" width="48" height="48" rx="6" fill="#15803d"/>
-  <text x="70" y="231" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800">02</text>
-  <text x="114" y="218" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="800">A-Stream TV (Pemutar Media)</text>
-  <text x="114" y="248" fill="#bbf7d0" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Hanya antarmuka player &#183; Tidak simpan &amp; tanpa bobol DRM</text>
+  <rect x="30" y="180" width="660" height="86" rx="10" fill="#EDF4FF" stroke="#1B6FE0" stroke-width="2.5"/>
+  <rect x="46" y="199" width="48" height="48" rx="10" fill="#1B6FE0"/>
+  <text x="70" y="231" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="800">02</text>
+  <text x="114" y="218" fill="#0D1321" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="800">A-Stream TV (Pemutar Media)</text>
+  <text x="114" y="248" fill="#1D4ED8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="600">Hanya antarmuka player &#183; Tidak simpan &amp; tanpa bobol DRM</text>
 
-  <line x1="360" y1="268" x2="360" y2="287" stroke="#22c55e" stroke-width="4"/>
-  <polygon points="348,285 372,285 360,300" fill="#22c55e"/>
+  <line x1="360" y1="268" x2="360" y2="287" stroke="#1B6FE0" stroke-width="4"/>
+  <polygon points="348,285 372,285 360,300" fill="#1B6FE0"/>
 
-  <rect x="30" y="302" width="660" height="86" rx="6" fill="#0e131b" stroke="#334155" stroke-width="2"/>
-  <rect x="46" y="321" width="48" height="48" rx="6" fill="#1e293b"/>
-  <text x="70" y="353" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800">03</text>
-  <text x="114" y="340" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="800">Perangkat Pengguna</text>
-  <text x="114" y="370" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Diputar langsung di HP Android, Android TV &amp; STB</text>
+  <rect x="30" y="302" width="660" height="86" rx="10" fill="#FFFFFF" stroke="#CBD9EC" stroke-width="2"/>
+  <rect x="46" y="321" width="48" height="48" rx="10" fill="#0D1321"/>
+  <text x="70" y="353" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="800">03</text>
+  <text x="114" y="340" fill="#0D1321" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="800">Perangkat Pengguna</text>
+  <text x="114" y="370" fill="#475569" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Diputar langsung di HP Android, Android TV &amp; STB</text>
 </svg>
