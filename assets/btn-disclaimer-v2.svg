@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="244" height="58" viewBox="0 0 244 58" role="img" aria-label="Disclaimer dan DMCA">
-  <rect x="1" y="1" width="242" height="56" rx="6" fill="#1a1113" stroke="#dc2626" stroke-width="2.5"/>
-  <text x="122" y="36" text-anchor="middle" fill="#fca5a5" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="800">DISCLAIMER &amp; DMCA</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="58" viewBox="0 0 246 58" role="img" aria-label="Disclaimer dan DMCA">
+  <rect x="1" y="1" width="244" height="56" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/>
+  <text x="123" y="36" text-anchor="middle" fill="#BE123C" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="800">DISCLAIMER &amp; DMCA</text>
 </svg>
