@@ -1,84 +1,96 @@
-<div align="center">
+<p align="center">
+  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest">
+    <img src="./assets/banner.svg" alt="A-Stream TV — Aplikasi Nonton TV Gratis Indonesia" width="100%">
+  </a>
+</p>
 
-# A-Stream TV
+<p align="center">
+  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
+    <img src="./assets/btn-download.svg" alt="Download APK Terbaru" height="46">
+  </a>
+  &nbsp;
+  <a href="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
+    <img src="./assets/btn-web.svg" alt="Halaman Web" height="46">
+  </a>
+  &nbsp;
+  <a href="./DISCLAIMER.md">
+    <img src="./assets/btn-disclaimer.svg" alt="Disclaimer dan DMCA" height="46">
+  </a>
+</p>
 
-**Aplikasi Nonton TV Gratis Indonesia & Live Streaming APK untuk Android dan Android TV**
+<p align="center">
+  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-15803d?style=for-the-badge" alt="Versi"></a>
+  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=1d4ed8" alt="Unduhan"></a>
+  <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-0f172a?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/UKURAN-31.85%20MB-334155?style=for-the-badge" alt="Ukuran">
+  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=b45309" alt="Stars"></a>
+</p>
 
-[![Versi](https://img.shields.io/badge/Versi-v1.0.0--beta.9-15803d?style=flat-square)](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9)
-[![Unduhan](https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=Unduhan&style=flat-square&color=1d4ed8)](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV-0f172a?style=flat-square)](#perangkat-yang-didukung)
-[![Harga](https://img.shields.io/badge/Harga-Gratis-15803d?style=flat-square)](#fitur-utama)
-[![Stars](https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=Stars&style=flat-square&color=334155)](https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers)
-
-**[Unduh APK Terbaru (v1.0.0-beta.9)](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk)** · **[Halaman Web](https://Tesjiwa.github.io/a-stream-tv-indonesia/)** · **[Panduan Install](./PANDUAN-INSTALL.md)** · **[Lapor Channel](https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose)**
-
-</div>
+<p align="center">
+  <a href="#download-resmi">Download</a> &bull;
+  <a href="#fitur-utama">Fitur Utama</a> &bull;
+  <a href="./PANDUAN-INSTALL.md">Panduan Install</a> &bull;
+  <a href="./CHANGELOG.md">Changelog</a> &bull;
+  <a href="./DISCLAIMER.md">Disclaimer &amp; Hak Cipta</a> &bull;
+  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">Lapor / Takedown</a>
+</p>
 
 ---
 
 ## Tentang A-Stream TV
 
-**A-Stream TV** adalah aplikasi **nonton TV gratis Indonesia** dan pemutar live streaming IPTV modern yang dirancang ringan, cepat, dan nyaman dipakai di smartphone Android maupun layar besar Android TV / STB.
+**A-Stream TV** adalah aplikasi **pemutar media (*media player*)** ringan untuk **nonton TV online gratis Indonesia** di smartphone Android, tablet, Android TV, Google TV, dan STB. Aplikasi ini menyajikan antarmuka navigasi saluran, jadwal siaran (**EPG**), serta pemutaran format **HLS (`.m3u8`)** dan **DASH (`.mpd`)** dari berbagai tautan yang disediakan pihak ketiga.
 
-Aplikasi ini mendukung pemutaran format **HLS (`.m3u8`)** dan **DASH (`.mpd`)** lengkap dengan jadwal siaran (**EPG**), pemilihan kualitas gambar, serta perpindahan sumber otomatis (*multi-slot failover*) saat salah satu server mengalami gangguan.
+> **Penting:** A-Stream TV **tidak** menghosting video, **tidak** menayangkan ulang konten milik pihak mana pun, dan **tidak** membobol/melewati sistem perlindungan hak cipta (DRM). Baca ketentuan lengkap di **[DISCLAIMER.md](./DISCLAIMER.md)**.
+
+<p align="center">
+  <img src="./assets/features.svg" alt="Fitur Utama A-Stream TV" width="100%">
+</p>
 
 ---
 
-## Download Cepat
+## Arsitektur & Posisi Aplikasi
 
-| Item | Detail |
+<p align="center">
+  <img src="./assets/flow.svg" alt="Alur Kerja A-Stream TV" width="100%">
+</p>
+
+---
+
+## Download Resmi
+
+| Spesifikasi | Keterangan |
 | :--- | :--- |
 | **File APK** | [`A-Stream-v1.0.0-beta.9.apk`](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk) |
 | **Versi** | `v1.0.0-beta.9` |
 | **Ukuran** | `31.85 MB` |
-| **Tanggal Rilis** | `2026-12-20` |
+| **Diperbarui** | `2026-12-20` |
+| **Perangkat** | HP Android, Tablet, Android TV, Google TV, STB |
 | **SHA-256** | `74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347` |
 
-> Pastikan mengunduh APK **hanya** dari halaman [GitHub Releases resmi](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest) dan cocokkan checksum SHA-256 bila diperlukan.
-
----
-
-## Fitur Utama
-
-* **Nonton TV Online Gratis & Cepat** — akses siaran TV nasional, berita, hiburan, film, dan olahraga live tanpa berlangganan.
-* **Ringan & Tanpa Iklan Mengganggu** — antarmuka fokus ke pemutaran siaran yang responsif dan hemat memori.
-* **Dukungan HLS, DASH & DRM** — kompatibel dengan manifest modern beserta mekanisme penandatanganan sesi dan refresh token otomatis.
-* **Multi-Slot Failover** — urutan server cadangan dirapikan otomatis agar berpindah ke jalur terbaik saat sumber utama bermasalah.
-* **Jadwal Acara (EPG)** — memudahkan cek tayangan yang sedang berlangsung maupun jadwal berikutnya.
-* **Kontrol Kualitas & Audio** — kunci resolusi video dan pilih trek audio/subtitle yang tersedia langsung di pemutar.
-* **Ramah Android TV & STB** — navigasi sederhana untuk remote TV maupun layar sentuh HP.
-
----
-
-## Perangkat yang Didukung
-
-| Perangkat | Dukungan |
-| :--- | :--- |
-| Smartphone & Tablet Android | Didukung |
-| Android TV / Google TV | Didukung |
-| Set Top Box (STB) Android | Didukung |
+> Unduh file **hanya** melalui [GitHub Releases resmi](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest). File verifikasi `.sha256` tersedia berdampingan dengan APK.
 
 ---
 
 ## Cara Install Singkat
 
-1. **Unduh APK** lewat tautan [A-Stream v1.0.0-beta.9](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk).
-2. Buka file hasil unduhan di HP Android (atau transfer ke Android TV lewat aplikasi pengirim file / *Downloader*).
+1. **Unduh APK** lewat tombol **Download APK** di atas atau [tautan langsung ini](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk).
+2. Buka file **`A-Stream-v1.0.0-beta.9.apk`** di HP Android (atau kirim ke Android TV / STB lewat *Send Files to TV* / *Downloader* / USB).
 3. Izinkan **Instal aplikasi dari sumber tidak dikenal** jika diminta sistem.
 4. Selesaikan pemasangan dan buka **A-Stream TV**.
 
-Panduan lengkap HP, Android TV, STB, dan solusi kendala pemasangan tersedia di **[PANDUAN-INSTALL.md](./PANDUAN-INSTALL.md)**.
+Panduan lengkap beserta solusi kendala instalasi tersedia di **[PANDUAN-INSTALL.md](./PANDUAN-INSTALL.md)**.
 
 ---
 
-## Perubahan Terbaru (v1.0.0-beta.9)
+## Ringkasan Pembaruan (v1.0.0-beta.9)
 
-* Perbaikan menyeluruh pemutaran saluran berbasis DRM IonTV (auto-sign header sesi & auto-refresh token saat sesi kedaluwarsa).
-* Penyesuaian jalur proxy internal untuk kompatibilitas manifest CloudFront (menghindari penolakan HTTP 403).
-* Perbaikan pengurutan otomatis prioritas sumber (*auto-reorder failover*) agar pemilihan server cadangan berjalan tanpa error.
-* Peningkatan stabilitas aplikasi dan pembaruan daftar host yang diizinkan.
+* Peningkatan stabilitas pemutaran saluran dan pengelolaan koneksi otomatis.
+* Optimalisasi kompatibilitas jalur streaming untuk mengurangi kendala gagal muat.
+* Perbaikan pengurutan otomatis jalur cadangan (*failover*) antar slot.
+* Peningkatan performa pemutar video di smartphone dan layar besar Android TV.
 
-Riwayat lengkap tersedia di **[CHANGELOG.md](./CHANGELOG.md)**.
+Lihat riwayat lengkap di **[CHANGELOG.md](./CHANGELOG.md)**.
 
 ---
 
@@ -87,41 +99,48 @@ Riwayat lengkap tersedia di **[CHANGELOG.md](./CHANGELOG.md)**.
 <details>
 <summary><b>Apakah A-Stream TV benar-benar gratis?</b></summary>
 <br>
-Ya. File APK dapat diunduh dan digunakan secara gratis langsung dari repositori resmi ini.
+Ya. Aplikasi dapat diunduh dan digunakan secara gratis tanpa biaya langganan dari repositori ini.
 </details>
 
 <details>
-<summary><b>Kenapa satu saluran tertentu gagal diputar atau buffering?</b></summary>
+<summary><b>Apakah A-Stream TV menyimpan video atau membobol DRM?</b></summary>
 <br>
-Ketersediaan siaran bergantung pada server sumber eksternal. Coba tunggu beberapa detik agar pindah slot, ganti koneksi jaringan, atau laporkan channel tersebut melalui <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">menu Issues</a>.
+Tidak. A-Stream TV hanya berperan sebagai antarmuka pemutar media untuk mengakses tautan yang disediakan oleh pihak ketiga. Aplikasi tidak menghosting berkas siaran, tidak merekam, dan tidak membobol, meretas, ataupun melewati sistem perlindungan DRM.
 </details>
 
 <details>
-<summary><b>Apakah repositori ini berisi kode sumber server atau data akun?</b></summary>
+<summary><b>Kenapa sebuah saluran kadang gagal diputar atau buffering?</b></summary>
 <br>
-Tidak. Repositori publik ini khusus menyediakan distribusi APK resmi, dokumentasi pengguna, dan kanal pelaporan bug.
+Ketersediaan siaran sepenuhnya bergantung pada sumber pihak ketiga. Tunggu beberapa detik agar berpindah jalur cadangan, cek koneksi internet, atau laporkan melalui <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">menu Issues</a>.
 </details>
 
 <details>
-<summary><b>Bagaimana cara memverifikasi file APK aman & asli?</b></summary>
+<summary><b>Bagaimana jika pemilik hak cipta ingin menghapus suatu referensi tautan?</b></summary>
 <br>
-Bandingkan hash SHA-256 file yang Anda unduh dengan nilai di tabel Download Cepat (atau file <code>.sha256</code> di halaman Releases). Lihat <a href="./SECURITY.md">SECURITY.md</a>.
+Silakan ajukan permintaan melalui template <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose"><b>Pemberitahuan Hak Cipta / Takedown</b></a> di menu Issues dengan bukti kepemilikan dan rincian tautan terkait untuk segera ditindaklanjuti.
+</details>
+
+<details>
+<summary><b>Bagaimana cara memverifikasi keaslian file APK?</b></summary>
+<br>
+Bandingkan hash SHA-256 hasil unduhan dengan nilai di tabel Download Resmi atau file <code>.sha256</code> pada halaman Releases. Lihat <a href="./SECURITY.md">SECURITY.md</a>.
 </details>
 
 ---
 
-## Kontribusi & Pelaporan
+## Disclaimer & Hak Cipta (Ringkasan)
 
-* **Channel mati / error:** buka laporan di [Lapor Channel](https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose).
-* **Usul fitur baru:** kirim ide lewat template *Fitur Baru*.
-* **Pengembang:** `@tobe_why`
+1. A-Stream TV adalah perangkat lunak **pemutar media independen** dan **bukan** pemilik konten, stasiun televisi, ataupun penyelenggara penyiaran.
+2. Seluruh aliran siaran, logo, merek dagang, nama saluran, dan data jadwal (EPG) **disediakan oleh dan merupakan hak milik masing-masing pihak ketiga**.
+3. Aplikasi **tidak** membobol, meretas, mendekripsi secara ilegal, mengekstrak kunci perlindungan, atau melewati sistem keamanan / DRM mana pun.
+4. Tidak ada berkas video/audio siaran yang disimpan, direkam, di-mirror, atau dihosting di repositori GitHub ini maupun server milik pengelola proyek.
+5. Permohonan penghapusan tautan (*takedown* / DMCA) dapat diajukan kapan saja melalui template **Issues** resmi di repositori ini.
 
-Jika aplikasi ini membantu Anda untuk **nonton TV online gratis** dengan nyaman, silakan beri **Star** pada repositori ini agar lebih mudah ditemukan pengguna lain.
+**Baca naskah hukum lengkap di [DISCLAIMER.md](./DISCLAIMER.md).**
 
 ---
 
-## Catatan Hukum & Hak Cipta
-
-A-Stream TV tidak menyimpan, menayangkan ulang, atau menghosting berkas video di server pengembang. Informasi lengkap mengenai batasan tanggung jawab dan prosedur pengajuan penghapusan tautan (*takedown* / DMCA) dapat dibaca di **[DISCLAIMER.md](./DISCLAIMER.md)**.
-
-Hak cipta antarmuka dan distribusi APK dilindungi (@tobe_why).
+<p align="center">
+  Jika aplikasi ini bermanfaat, berikan <b>Star</b> agar lebih mudah ditemukan pengguna lain.<br>
+  &copy; 2026 Proyek A-Stream TV
+</p>
