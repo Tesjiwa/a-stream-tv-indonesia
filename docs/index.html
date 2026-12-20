@@ -567,10 +567,12 @@
     .hero {
       padding: 26px 0 28px;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 30px;
       align-items: center;
     }
+    .hero > * { min-width: 0; }
+    .showcase-wrap, .tv-unit, .tv-bezel { min-width: 0; max-width: 100%; }
     .hero-brand-bar {
       display: flex;
       align-items: center;
@@ -1339,15 +1341,32 @@
       box-shadow: 0 10px 0 #cbd9ed;
     }
     /* Layar TV Landscape 16:9 */
-    .tv-screen {
+    .tv-fit {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 218px;
+      height: 0;
+      overflow: hidden;
+    }
+    .tv-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 640px;
+      height: 360px;
+      transform-origin: 0 0;
       background: #090e1a;
       overflow: hidden;
       user-select: none;
     }
+    /* Ukuran kanvas TV sama di semua perangkat (skala otomatis) */
+    .tv-fc-country { display: inline-block; }
+    .tv-osd-layer { left: 26px; right: 38%; bottom: 40px; }
+    .dpad-wheel { width: 104px; height: 104px; }
+    .dp-dir { font-size: 7.5px; }
+    .dp-left, .dp-right { width: 26px; }
+    .dp-ok { width: 36px; height: 36px; font-size: 8px; }
+    .dp-back-pill { font-size: 7.5px; padding: 4px 9px; }
+    .tv-osd-remote { right: 18px; bottom: 14px; }
     .tv-screen.zoom-mode .tv-video-center {
       transform: scale(1.14);
     }
@@ -1434,7 +1453,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 12px;
+      padding: 12px 12px 150px;
       transition: transform 0.25s var(--ease);
     }
     .tv-radar {
@@ -1969,8 +1988,8 @@
     .dp-dir:hover { color: #60a5fa; }
     .dp-up { top: 3px; left: 50%; transform: translateX(-50%); }
     .dp-down { bottom: 3px; left: 50%; transform: translateX(-50%); }
-    .dp-left { left: 4px; top: 50%; transform: translateY(-50%); }
-    .dp-right { right: 3px; top: 50%; transform: translateY(-50%); font-size: 5.8px; }
+    .dp-left { left: 5px; top: 50%; transform: translateY(-50%); width: 22px; }
+    .dp-right { right: 5px; top: 50%; transform: translateY(-50%); width: 22px; }
     .dp-ok {
       position: absolute;
       left: 50%;
@@ -2657,7 +2676,7 @@
       .tv-osd-layer { right: 120px; bottom: 26px; }
       .dpad-wheel { width: 98px; height: 98px; }
       .dp-dir { font-size: 7.5px; }
-      .dp-right { font-size: 6.5px; }
+      .dp-left, .dp-right { width: 26px; }
       .dp-ok { width: 34px; height: 34px; font-size: 8px; }
       .dp-back-pill { font-size: 7.5px; padding: 4px 9px; }
       .kpi-grid { grid-template-columns: repeat(4, 1fr); }
@@ -2973,6 +2992,7 @@
         <!-- 2. MODE SMART TV / STB 16:9 LANDSCAPE + REMOTE D-PAD + PENGATURAN -->
         <div class="tv-unit hidden" id="tvView">
           <div class="tv-bezel">
+            <div class="tv-fit" id="tvFit">
             <div class="tv-screen" id="tvScreen">
               <div class="player-scan"></div>
 
@@ -3082,13 +3102,14 @@
               <div class="tv-osd-remote" aria-label="Remote D-Pad di layar TV">
                 <div class="dpad-wheel">
                   <button type="button" class="dp-dir dp-up" data-dpad="up" title="Channel / Naik">&#9650;<br>Channel</button>
-                  <button type="button" class="dp-dir dp-left" data-dpad="left" title="Daftar Saluran">&#9664; LIST CH</button>
+                  <button type="button" class="dp-dir dp-left" data-dpad="left" title="Daftar Saluran">&#9664;<br>LIST</button>
                   <button type="button" class="dp-ok" data-dpad="ok" title="OK / Pilih">OK<small>PILIH</small></button>
-                  <button type="button" class="dp-dir dp-right" data-dpad="right" title="Pengaturan">PENGATURAN &#9654;</button>
+                  <button type="button" class="dp-dir dp-right" data-dpad="right" title="Pengaturan">&#9654;<br>ATUR</button>
                   <button type="button" class="dp-dir dp-down" data-dpad="down" title="Channel / Turun">Channel<br>&#9660;</button>
                 </div>
                 <button type="button" class="dp-back-pill" data-dpad="back">&#8617; Back (Kembali)</button>
               </div>
+            </div>
             </div>
 
             <div class="tv-chin">
@@ -3978,6 +3999,23 @@
         });
       }
     })();
-  </script>
+  
+    /* Skala kanvas TV 640x360 mengikuti lebar kontainer */
+    (function () {
+      var fit = document.getElementById('tvFit');
+      var scr = document.getElementById('tvScreen');
+      if (!fit || !scr) return;
+      function fitTv() {
+        var w = fit.clientWidth;
+        if (!w) return;
+        var k = w / 640;
+        scr.style.transform = 'scale(' + k + ')';
+        fit.style.height = Math.round(360 * k) + 'px';
+      }
+      if (window.ResizeObserver) new ResizeObserver(fitTv).observe(fit);
+      window.addEventListener('resize', fitTv);
+      fitTv();
+    })();
+</script>
 </body>
 </html>
