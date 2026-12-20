@@ -1,20 +1,20 @@
 <p align="center">
   <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest">
-    <img src="./assets/banner.svg" alt="A-Stream TV — Aplikasi Nonton TV Gratis Indonesia" width="100%">
+    <img src="./assets/banner-v2.svg" alt="A-Stream TV — Aplikasi Nonton TV Gratis Indonesia" width="760">
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
-    <img src="./assets/btn-download.svg" alt="Download APK Terbaru" height="46">
+    <img src="./assets/btn-download-v2.svg" alt="Download APK Terbaru" height="50">
   </a>
   &nbsp;
   <a href="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
-    <img src="./assets/btn-web.svg" alt="Halaman Web" height="46">
+    <img src="./assets/btn-web-v2.svg" alt="Buka Website" height="50">
   </a>
   &nbsp;
   <a href="./DISCLAIMER.md">
-    <img src="./assets/btn-disclaimer.svg" alt="Disclaimer dan DMCA" height="46">
+    <img src="./assets/btn-disclaimer-v2.svg" alt="Disclaimer dan DMCA" height="50">
   </a>
 </p>
 
@@ -22,16 +22,15 @@
   <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-15803d?style=for-the-badge" alt="Versi"></a>
   <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=1d4ed8" alt="Unduhan"></a>
   <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-0f172a?style=for-the-badge" alt="Platform">
-  <img src="https://img.shields.io/badge/UKURAN-31.85%20MB-334155?style=for-the-badge" alt="Ukuran">
   <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=b45309" alt="Stars"></a>
 </p>
 
 <p align="center">
   <a href="#download-resmi">Download</a> &bull;
-  <a href="#fitur-utama">Fitur Utama</a> &bull;
+  <a href="#fitur-utama">Fitur</a> &bull;
   <a href="./PANDUAN-INSTALL.md">Panduan Install</a> &bull;
   <a href="./CHANGELOG.md">Changelog</a> &bull;
-  <a href="./DISCLAIMER.md">Disclaimer &amp; Hak Cipta</a> &bull;
+  <a href="./DISCLAIMER.md">Disclaimer &amp; DMCA</a> &bull;
   <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">Lapor / Takedown</a>
 </p>
 
@@ -39,20 +38,20 @@
 
 ## Tentang A-Stream TV
 
-**A-Stream TV** adalah aplikasi **pemutar media (*media player*)** ringan untuk **nonton TV online gratis Indonesia** di smartphone Android, tablet, Android TV, Google TV, dan STB. Aplikasi ini menyajikan antarmuka navigasi saluran, jadwal siaran (**EPG**), serta pemutaran format **HLS (`.m3u8`)** dan **DASH (`.mpd`)** dari berbagai tautan yang disediakan pihak ketiga.
+**A-Stream TV** adalah aplikasi **pemutar media (*media player*)** ringan untuk **nonton TV online gratis Indonesia** di smartphone Android, tablet, Android TV, Google TV, dan STB. Aplikasi ini menampilkan navigasi saluran, jadwal siaran (**EPG**), serta pemutaran format **HLS (`.m3u8`)** dan **DASH (`.mpd`)** dari berbagai tautan yang disediakan pihak ketiga.
 
 > **Penting:** A-Stream TV **tidak** menghosting video, **tidak** menayangkan ulang konten milik pihak mana pun, dan **tidak** membobol/melewati sistem perlindungan hak cipta (DRM). Baca ketentuan lengkap di **[DISCLAIMER.md](./DISCLAIMER.md)**.
 
-<p align="center">
-  <img src="./assets/features.svg" alt="Fitur Utama A-Stream TV" width="100%">
-</p>
+## Fitur Utama
 
----
+<p align="center">
+  <img src="./assets/features-v2.svg" alt="Fitur Utama A-Stream TV" width="720">
+</p>
 
 ## Arsitektur & Posisi Aplikasi
 
 <p align="center">
-  <img src="./assets/flow.svg" alt="Alur Kerja A-Stream TV" width="100%">
+  <img src="./assets/flow-v2.svg" alt="Alur Kerja A-Stream TV" width="720">
 </p>
 
 ---
