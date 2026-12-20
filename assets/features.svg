@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="164" viewBox="0 0 1200 164" role="img" aria-label="Fitur Utama A-Stream TV">
+  <!-- Card 1 -->
+  <rect x="1" y="1" width="286" height="162" rx="4" fill="#0d1117" stroke="#243044" stroke-width="2"/>
+  <rect x="1" y="1" width="286" height="4" fill="#22c55e"/>
+  <text x="24" y="42" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">01 / STREAMING</text>
+  <text x="24" y="74" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="800">HLS &amp; DASH Adaptif</text>
+  <text x="24" y="106" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">Pilih resolusi manual, trek audio,</text>
+  <text x="24" y="128" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">dan subtitle langsung di pemutar.</text>
+
+  <!-- Card 2 -->
+  <rect x="305" y="1" width="286" height="162" rx="4" fill="#0d1117" stroke="#243044" stroke-width="2"/>
+  <rect x="305" y="1" width="286" height="4" fill="#3b82f6"/>
+  <text x="328" y="42" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">02 / RELIABILITY</text>
+  <text x="328" y="74" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="800">Multi-Slot Failover</text>
+  <text x="328" y="106" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">Otomatis berpindah ke jalur</text>
+  <text x="328" y="128" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">cadangan saat satu sumber padat.</text>
+
+  <!-- Card 3 -->
+  <rect x="609" y="1" width="286" height="162" rx="4" fill="#0d1117" stroke="#243044" stroke-width="2"/>
+  <rect x="609" y="1" width="286" height="4" fill="#f59e0b"/>
+  <text x="632" y="42" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">03 / SCHEDULE</text>
+  <text x="632" y="74" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="800">Jadwal Acara (EPG)</text>
+  <text x="632" y="106" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">Pantau tayangan aktif dan jadwal</text>
+  <text x="632" y="128" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">berikutnya langsung dari aplikasi.</text>
+
+  <!-- Card 4 -->
+  <rect x="913" y="1" width="286" height="162" rx="4" fill="#0d1117" stroke="#243044" stroke-width="2"/>
+  <rect x="913" y="1" width="286" height="4" fill="#ef4444"/>
+  <text x="936" y="42" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">04 / MULTI-DEVICE</text>
+  <text x="936" y="74" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="800">HP, Android TV &amp; STB</text>
+  <text x="936" y="106" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">Ringan, responsif untuk sentuh</text>
+  <text x="936" y="128" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">layar HP maupun remote TV.</text>
+</svg>
