@@ -53,7 +53,6 @@
       --blue-hi: #2563eb;
       --blue-dark: #1455b3;
       --blue-deep: #0e3d85;
-      --blue-soft: #dbeafe;
       --live: #e11d48;
       --live-dark: #be123c;
       --gold: #f59e0b;
@@ -82,9 +81,7 @@
       -webkit-font-smoothing: antialiased;
       padding-bottom: 82px;
     }
-    body.drawer-open {
-      overflow: hidden;
-    }
+    body.drawer-open { overflow: hidden; }
     a { color: inherit; }
     img { max-width: 100%; }
 
@@ -120,7 +117,7 @@
       100% { transform: scale(1.8); opacity: 0; }
     }
     @keyframes eqMini {
-      0%, 100% { transform: scaleY(0.3); }
+      0%, 100% { transform: scaleY(0.28); }
       50% { transform: scaleY(1); }
     }
     @keyframes badgeBlink {
@@ -140,7 +137,7 @@
       50% { transform: translateY(-4px); }
     }
     @keyframes stageFade {
-      from { opacity: 0; transform: translateY(7px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes wordIn {
@@ -151,7 +148,7 @@
       0% { transform: translateY(-6px); opacity: 0; }
       14% { opacity: 0.7; }
       86% { opacity: 0.7; }
-      100% { transform: translateY(196px); opacity: 0; }
+      100% { transform: translateY(210px); opacity: 0; }
     }
     @keyframes dotTravelY {
       0% { transform: translateY(-6px); opacity: 0; }
@@ -164,14 +161,6 @@
       18% { opacity: 1; }
       82% { opacity: 1; }
       100% { transform: translateX(38px); opacity: 0; }
-    }
-    @keyframes cycleFill {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-    @keyframes sigWave {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
     }
 
     /* ========== SCROLL REVEAL ========== */
@@ -264,13 +253,9 @@
       transition: transform 0.22s var(--ease);
     }
     .nav a:hover,
-    .nav a.active {
-      color: var(--blue);
-    }
+    .nav a.active { color: var(--blue); }
     .nav a:hover::after,
-    .nav a.active::after {
-      transform: scaleX(1);
-    }
+    .nav a.active::after { transform: scaleX(1); }
 
     .header-right {
       display: flex;
@@ -294,15 +279,11 @@
       font-weight: 800;
       white-space: nowrap;
       box-shadow: 0 3px 0 var(--blue-deep);
-      transition: transform 0.15s var(--ease), background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+      transition: transform 0.15s var(--ease), background 0.15s var(--ease);
     }
     .header-cta:hover {
       background: var(--blue-dark);
       transform: translateY(-1px);
-    }
-    .header-cta:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--blue-deep);
     }
     .header-cta-ver { display: none; }
 
@@ -332,7 +313,7 @@
       height: 2.5px;
       border-radius: 2px;
       background: var(--navy);
-      transition: transform 0.28s var(--ease), opacity 0.2s var(--ease), width 0.2s var(--ease);
+      transition: transform 0.28s var(--ease), opacity 0.2s var(--ease);
       transform-origin: center;
     }
     .hamburger-btn span:nth-child(2) {
@@ -344,19 +325,10 @@
       background: var(--navy);
       border-color: var(--navy);
     }
-    .hamburger-btn.open span {
-      background: #ffffff;
-    }
-    .hamburger-btn.open span:nth-child(1) {
-      transform: translateY(7.5px) rotate(45deg);
-    }
-    .hamburger-btn.open span:nth-child(2) {
-      opacity: 0;
-      transform: translateX(8px);
-    }
-    .hamburger-btn.open span:nth-child(3) {
-      transform: translateY(-7.5px) rotate(-45deg);
-    }
+    .hamburger-btn.open span { background: #ffffff; }
+    .hamburger-btn.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger-btn.open span:nth-child(2) { opacity: 0; transform: translateX(8px); }
+    .hamburger-btn.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
     /* ========== SLIDE-IN DRAWER MENU ========== */
     .drawer-scrim {
@@ -388,9 +360,7 @@
       transition: transform 0.34s var(--ease);
       overflow-y: auto;
     }
-    .slide-drawer.open {
-      transform: translateX(0);
-    }
+    .slide-drawer.open { transform: translateX(0); }
     .drawer-head {
       padding: 16px;
       background: var(--navy);
@@ -441,7 +411,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
     }
     .drawer-close:hover {
       background: var(--live);
@@ -517,9 +486,7 @@
       border-color: var(--active-line);
       color: var(--blue);
     }
-    .drawer-link.active {
-      border-left: 4px solid var(--blue);
-    }
+    .drawer-link.active { border-left: 4px solid var(--blue); }
     .drawer-ico {
       width: 30px;
       height: 30px;
@@ -718,9 +685,7 @@
       border-bottom: 4px solid var(--blue);
       padding-bottom: 2px;
     }
-    .cycle-word.anim {
-      animation: wordIn 0.45s var(--ease) both;
-    }
+    .cycle-word.anim { animation: wordIn 0.45s var(--ease) both; }
     .hero-desc {
       margin: 0 0 22px;
       font-size: 15.5px;
@@ -791,16 +756,6 @@
       color: var(--blue);
       transform: translateY(-2px);
     }
-    .btn-navy {
-      background: var(--navy);
-      border-color: #020617;
-      color: #ffffff;
-      box-shadow: 0 4px 0 #020617;
-    }
-    .btn-navy:hover {
-      background: var(--navy-2);
-      transform: translateY(-2px);
-    }
     .btn-danger {
       background: var(--live);
       border-color: var(--live-dark);
@@ -828,17 +783,15 @@
     }
     .trust-strip svg { color: var(--blue); flex-shrink: 0; }
 
-    /* ========== INTERACTIVE APK & SMART TV MOCKUP ========== */
+    /* ========== INTERACTIVE SHOWCASE (HP ANDROID & SMART TV LEANBACK) ========== */
     .showcase-wrap {
       animation: heroEnter 0.72s var(--ease) 0.2s both;
     }
     .mode-switch {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .mode-label {
       display: inline-flex;
@@ -859,21 +812,27 @@
       animation: pulseRingLive 2s ease-out infinite;
     }
     .mode-pills {
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       border: 1.5px solid var(--line-strong);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       background: #ffffff;
+      width: 100%;
     }
     .mode-btn {
-      padding: 6px 12px;
+      padding: 9px 12px;
       border: none;
       background: transparent;
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: background 0.18s var(--ease), color 0.18s var(--ease);
     }
     .mode-btn.active {
@@ -881,7 +840,7 @@
       color: #ffffff;
     }
 
-    /* SHELL FRAME (DEFAULT: HP ANDROID APK STYLE) */
+    /* VIEW 1: HP ANDROID PORTRAIT APK */
     .apk-frame {
       background: #ffffff;
       border: 3px solid var(--navy);
@@ -890,26 +849,17 @@
       box-shadow: 0 10px 0 #d4dfef;
       max-width: 390px;
       margin: 0 auto;
-      transition: max-width 0.35s var(--ease), border-radius 0.35s var(--ease);
     }
-    .apk-frame.tv-mode {
-      max-width: 100%;
-      border-radius: 14px;
-    }
-    .apk-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-    .apk-frame.tv-mode .apk-grid {
-      grid-template-columns: 1fr;
+    .apk-frame.hidden,
+    .tv-unit.hidden {
+      display: none;
     }
 
-    /* VIDEO PLAYER ATAS (GELAP NAVY KONTRAS SEPERTI APK) */
     .player-stage {
       position: relative;
       background: var(--navy);
-      min-height: 194px;
-      padding: 12px 14px 12px;
+      min-height: 186px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -960,19 +910,20 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 10px 0 8px;
+      padding: 8px 0 6px;
     }
-    .player-center.swap {
+    .player-center.swap,
+    .tv-live-center.swap {
       animation: stageFade 0.35s var(--ease) both;
     }
     .radar-wrap {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .radar-ring {
       position: absolute;
@@ -985,8 +936,8 @@
     .player-logo {
       position: relative;
       z-index: 2;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: #161f33;
       border: 2px solid #3b82f6;
@@ -1011,18 +962,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-top: 6px;
+      padding-top: 4px;
     }
     .live-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--live);
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.4px;
     }
@@ -1039,8 +990,8 @@
       gap: 6px;
     }
     .ctrl-dot {
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 50%;
       background: #1e293b;
       border: 1px solid #334155;
@@ -1050,13 +1001,12 @@
       justify-content: center;
     }
 
-    /* AREA PUTIH APK (IDENTIK SCREENSHOT) */
     .apk-body {
       background: #ffffff;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .apk-topbar {
       display: flex;
@@ -1074,7 +1024,6 @@
       border-radius: 10px;
       font-weight: 800;
       font-size: 12px;
-      letter-spacing: -0.2px;
     }
     .apk-mini-logo img {
       width: 22px;
@@ -1099,15 +1048,14 @@
       font-size: 11px;
     }
 
-    /* NOW PLAYING CARD BIRU LEMBUT */
     .now-card {
       background: var(--active-bg);
       border: 1.5px solid var(--active-line);
       border-radius: 14px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .now-top {
       display: flex;
@@ -1115,8 +1063,8 @@
       gap: 10px;
     }
     .now-thumb {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 11px;
       background: #ffffff;
       border: 1px solid var(--line);
@@ -1129,10 +1077,7 @@
       color: var(--blue);
       flex-shrink: 0;
     }
-    .now-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .now-info { min-width: 0; flex: 1; }
     .now-title {
       font-size: 14.5px;
       font-weight: 900;
@@ -1168,7 +1113,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 5px;
+      margin-top: 4px;
     }
     .chip {
       font-family: var(--mono);
@@ -1216,7 +1161,6 @@
       transition: width 0.45s var(--ease);
     }
 
-    /* SEARCH BAR APK */
     .apk-search {
       display: flex;
       align-items: center;
@@ -1239,17 +1183,14 @@
     }
     .apk-search input::placeholder { color: #94a3b8; }
 
-    /* CHANNEL LIST ROWS */
     .ch-rows {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 236px;
+      max-height: 274px;
       overflow-y: auto;
     }
     .ch-row {
-      position: relative;
-      overflow: hidden;
       display: flex;
       align-items: center;
       gap: 9px;
@@ -1299,10 +1240,7 @@
       color: var(--blue);
       border-color: var(--active-line);
     }
-    .ch-row-main {
-      min-width: 0;
-      flex: 1;
-    }
+    .ch-row-main { min-width: 0; flex: 1; }
     .ch-row-title {
       font-size: 13px;
       font-weight: 800;
@@ -1382,6 +1320,335 @@
       padding: 14px 8px;
       font-weight: 700;
     }
+
+    /* ========== VIEW 2: SMART TV WIDESCREEN LEANBACK UI ========== */
+    .tv-unit {
+      animation: stageFade 0.35s var(--ease) both;
+    }
+    .tv-bezel {
+      background: #070b14;
+      border: 4px solid #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 0 #cbd9ed;
+    }
+    .tv-osd-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      min-height: 256px;
+      background: #080d18;
+    }
+    /* Sisi Kiri TV: Live Broadcast + Bottom EPG OSD Banner */
+    .tv-live-pane {
+      position: relative;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #0b1222;
+      overflow: hidden;
+    }
+    .tv-live-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tv-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tv-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--live);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 900;
+    }
+    .tv-live-pill i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: badgeBlink 1s infinite;
+    }
+    .tv-res-pill {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .tv-clock-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+    .tv-live-center {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 0;
+    }
+    .tv-radar {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .tv-radar .radar-ring {
+      inset: 3px;
+    }
+    .tv-radar img {
+      position: relative;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #141e33;
+      border: 1.5px solid #3b82f6;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .tv-ch-big {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .tv-ch-meta {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+    /* Bottom TV OSD EPG Card */
+    .tv-epg-osd {
+      position: relative;
+      z-index: 3;
+      background: #111a2e;
+      border: 1.5px solid #26395e;
+      border-left: 3.5px solid var(--blue);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+    .tv-epg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .tv-epg-top span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tv-epg-top span:last-child {
+      color: #60a5fa;
+      font-family: var(--mono);
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+    .tv-epg-bar {
+      height: 4px;
+      background: #1f2f4d;
+      border-radius: 99px;
+      margin: 5px 0 4px;
+      overflow: hidden;
+    }
+    .tv-epg-bar i {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+      border-radius: 99px;
+      transition: width 0.4s var(--ease);
+    }
+    .tv-epg-next {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Sisi Kanan TV: Android TV Leanback Channel Drawer dengan Focus Ring */
+    .tv-side-drawer {
+      background: #0a101f;
+      border-left: 1.5px solid #1e2d4a;
+      padding: 8px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tv-drawer-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 4px;
+      border-bottom: 1px solid #1b2842;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.4px;
+    }
+    .tv-ch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+    .tv-ch-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 7px;
+      border-radius: 7px;
+      background: #11192c;
+      border: 1.5px solid #1d2b47;
+      color: #cbd5e1;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .tv-ch-item:hover {
+      border-color: #3b82f6;
+      background: #16223b;
+    }
+    /* Android TV D-Pad Focus Ring */
+    .tv-ch-item.focused {
+      background: var(--blue);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      transform: scale(1.02);
+    }
+    .tv-ch-num {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #60a5fa;
+      flex-shrink: 0;
+    }
+    .tv-ch-item.focused .tv-ch-num { color: #dbeafe; }
+    .tv-ch-label {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .tv-eq {
+      display: none;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .tv-ch-item.focused .tv-eq { display: inline-flex; }
+    .tv-eq span {
+      width: 2.5px;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 1px;
+      transform-origin: bottom;
+      animation: eqMini 0.85s ease-in-out infinite;
+    }
+    .tv-eq span:nth-child(2) { animation-delay: 0.2s; }
+    .tv-eq span:nth-child(3) { animation-delay: 0.35s; }
+
+    /* Chin & Kaki Smart TV + Remote D-Pad Controls */
+    .tv-chin {
+      background: #0d1321;
+      border-top: 1px solid #1e293b;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.8px;
+    }
+    .tv-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 6px #3b82f6;
+    }
+    .tv-stand-neck {
+      margin: 0 auto;
+      width: 96px;
+      height: 10px;
+      background: #1e293b;
+    }
+    .tv-stand-foot {
+      margin: 0 auto;
+      width: 190px;
+      height: 7px;
+      border-radius: 3px;
+      background: var(--navy);
+    }
+    .dpad-bar {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 7px;
+    }
+    .dpad-btn {
+      padding: 9px 8px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1.5px solid var(--line-strong);
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #dce5f3;
+      transition: transform 0.14s var(--ease), border-color 0.14s var(--ease), color 0.14s var(--ease);
+    }
+    .dpad-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .dpad-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #dce5f3;
+    }
+    .dpad-btn.ok {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #020617;
+    }
+
     .showcase-hint {
       margin-top: 10px;
       text-align: center;
@@ -1390,10 +1657,6 @@
       color: var(--dim);
       font-weight: 700;
     }
-    .tv-stand-wrap { display: none; }
-    .apk-frame.tv-mode + .tv-stand-wrap { display: block; }
-    .tv-stand { margin: 0 auto; width: 106px; height: 9px; background: #1e293b; }
-    .tv-base { margin: 0 auto; width: 196px; height: 7px; border-radius: 2px; background: var(--navy); }
 
     /* ========== KPI STRIP ========== */
     .kpi-grid {
@@ -1430,9 +1693,7 @@
       padding: 40px 0;
       border-top: 1.5px solid var(--line);
     }
-    .section-head {
-      margin-bottom: 24px;
-    }
+    .section-head { margin-bottom: 24px; }
     .eyebrow {
       display: inline-block;
       font-family: var(--mono);
@@ -1779,7 +2040,7 @@
       color: var(--muted);
     }
 
-    /* ========== FINAL CTA BAND (NAVY KONTRAS) ========== */
+    /* ========== FINAL CTA BAND ========== */
     .cta-band {
       background: var(--navy);
       border: 2px solid var(--blue);
@@ -1813,7 +2074,7 @@
       max-width: 52ch;
     }
 
-    /* ========== LEGAL / DMCA (CRISP LIGHT BLUSH) ========== */
+    /* ========== LEGAL / DMCA ========== */
     .legal-box {
       background: #fff5f6;
       border: 1.5px solid #fecdd3;
@@ -1954,6 +2215,15 @@
     }
     @media (min-width: 640px) {
       .hero-actions { flex-direction: row; flex-wrap: wrap; }
+      .mode-switch {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mode-pills { width: auto; }
+      .tv-osd-grid { min-height: 292px; }
+      .tv-ch-big { font-size: 17px; }
+      .tv-ch-label { font-size: 12px; }
       .kpi-grid { grid-template-columns: repeat(4, 1fr); }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1970,17 +2240,12 @@
       .nav { display: flex; }
       .hero {
         padding: 44px 0 36px;
-        grid-template-columns: 1.05fr 0.95fr;
+        grid-template-columns: 1.02fr 0.98fr;
         gap: 38px;
       }
       .emblem-stage { width: 96px; height: 96px; }
       .emblem-box { width: 72px; height: 72px; }
-      .apk-frame.tv-mode .apk-grid {
-        grid-template-columns: 1.18fr 1fr;
-      }
-      .apk-frame.tv-mode .player-stage {
-        min-height: 100%;
-      }
+      .tv-osd-grid { min-height: 316px; }
       .feature-grid { grid-template-columns: repeat(3, 1fr); }
       .flow-grid {
         grid-template-columns: 1fr 48px 1fr 48px 1fr;
@@ -2047,7 +2312,7 @@
     </div>
   </header>
 
-  <!-- SLIDE-IN HAMBURGER DRAWER (MOBILE & TABLET) -->
+  <!-- SLIDE-IN HAMBURGER DRAWER -->
   <div class="drawer-scrim" id="drawerScrim"></div>
   <aside class="slide-drawer" id="slideDrawer" aria-label="Menu navigasi geser" aria-hidden="true">
     <div class="drawer-head">
@@ -2073,7 +2338,7 @@
       </a>
       <a class="drawer-link" href="#preview">
         <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></span>
-        Pratinjau Aplikasi
+        Pratinjau HP &amp; TV
       </a>
       <a class="drawer-link" href="#fitur">
         <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
@@ -2120,7 +2385,7 @@
         <span class="ticker-item"><i class="t-dot white"></i> Jadwal EPG &amp; Sisa Menit</span>
         <span class="ticker-item"><i class="t-dot"></i> Multi-Sumber Failover</span>
         <span class="ticker-item"><i class="t-dot white"></i> Ringan 31.85 MB</span>
-        <span class="ticker-item"><i class="t-dot"></i> HP Android, TV &amp; STB</span>
+        <span class="ticker-item"><i class="t-dot"></i> Mode HP &amp; Android TV</span>
         <span class="ticker-item"><i class="t-dot white"></i> Gratis Tanpa Registrasi</span>
       </div>
       <div class="ticker-group">
@@ -2129,7 +2394,7 @@
         <span class="ticker-item"><i class="t-dot white"></i> Jadwal EPG &amp; Sisa Menit</span>
         <span class="ticker-item"><i class="t-dot"></i> Multi-Sumber Failover</span>
         <span class="ticker-item"><i class="t-dot white"></i> Ringan 31.85 MB</span>
-        <span class="ticker-item"><i class="t-dot"></i> HP Android, TV &amp; STB</span>
+        <span class="ticker-item"><i class="t-dot"></i> Mode HP &amp; Android TV</span>
         <span class="ticker-item"><i class="t-dot white"></i> Gratis Tanpa Registrasi</span>
       </div>
     </div>
@@ -2166,7 +2431,7 @@
         </h1>
 
         <p class="hero-desc">
-          <strong>A-Stream TV</strong> adalah pemutar media ringan dengan tampilan bersih biru-putih untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara cepat, rapi, dan tanpa registrasi di HP Android, Android TV, Google TV, maupun STB.
+          <strong>A-Stream TV</strong> adalah pemutar media ringan untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara cepat, rapi, dan tanpa registrasi—punya antarmuka khusus sentuh <strong>HP Android</strong> sekaligus tampilan widescreen <strong>Android TV / STB</strong>.
         </p>
 
         <div class="hero-actions" id="heroCta">
@@ -2184,7 +2449,7 @@
         </div>
       </div>
 
-      <!-- PRATINJAU INTERAKTIF BERGAYA ASLI APK A-STREAM -->
+      <!-- PRATINJAU INTERAKTIF: HP ANDROID & SMART TV LEANBACK -->
       <div class="showcase-wrap" id="preview">
         <div class="mode-switch">
           <div class="mode-label"><span class="mode-dot"></span> Tampilan Aplikasi</div>
@@ -2194,94 +2459,146 @@
           </div>
         </div>
 
-        <div class="apk-frame" id="apkFrame">
-          <div class="apk-grid">
+        <!-- 1. MODE HP ANDROID -->
+        <div class="apk-frame" id="phoneView">
+          <div class="player-stage">
+            <div class="player-scan"></div>
 
-            <!-- AREA VIDEO PLAYER GELAP -->
-            <div class="player-stage">
-              <div class="player-scan"></div>
+            <div class="player-top">
+              <span class="player-clock" id="liveClock">00:00:00</span>
+              <span class="player-hd" id="playerRes">1080p • HLS</span>
+            </div>
 
-              <div class="player-top">
-                <span class="player-clock" id="liveClock">00:00:00</span>
-                <span class="player-hd" id="playerRes">1080p • HLS</span>
+            <div class="player-center" id="playerCenter">
+              <div class="radar-wrap">
+                <div class="radar-ring"></div>
+                <div class="radar-ring r2"></div>
+                <img class="player-logo" src="./logo.png" alt="A-Stream Player">
               </div>
+              <div class="player-ch-name" id="playerTitle">Nasional 1 HD</div>
+              <div class="player-ch-sub" id="playerSub">14:00 • Program Utama • Sumber 1/2</div>
+            </div>
 
-              <div class="player-center" id="playerCenter">
-                <div class="radar-wrap">
-                  <div class="radar-ring"></div>
-                  <div class="radar-ring r2"></div>
-                  <img class="player-logo" src="./logo.png" alt="A-Stream Player">
-                </div>
-                <div class="player-ch-name" id="playerTitle">Nasional 1 HD</div>
-                <div class="player-ch-sub" id="playerSub">Siaran Utama • EPG Aktif</div>
+            <div class="player-controls">
+              <span class="live-pill-btn"><i></i> LIVE</span>
+              <div class="ctrl-icons" aria-hidden="true">
+                <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+                <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="7" height="5" fill="currentColor"/></svg></span>
+                <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+                <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+                <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
               </div>
+            </div>
+          </div>
 
-              <div class="player-controls">
-                <span class="live-pill-btn"><i></i> LIVE</span>
-                <div class="ctrl-icons" aria-hidden="true">
-                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="7" height="5" fill="currentColor"/></svg></span>
-                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
-                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
-                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+          <div class="apk-body">
+            <div class="apk-topbar">
+              <div class="apk-mini-logo">
+                <img src="./logo.png" alt="Logo">
+                <span>a-stream</span>
+              </div>
+              <div class="apk-country-pill">Indonesia <span>100+</span></div>
+            </div>
+
+            <div class="now-card">
+              <div class="now-top">
+                <div class="now-thumb" id="nowBadge">NS1</div>
+                <div class="now-info">
+                  <div class="now-title" id="nowTitle">Nasional 1 HD</div>
+                  <div class="now-sub">
+                    <span>Indonesia • 2 sumber</span>
+                    <button type="button" class="source-btn" id="sourceBtn">Sumber 1/2 ▾</button>
+                  </div>
+                  <div class="now-chips">
+                    <span class="chip blue" id="nowResChip">1080p</span>
+                    <span class="chip blue" id="nowProtoChip">HLS</span>
+                    <span class="chip">Langsung</span>
+                  </div>
                 </div>
+                <div class="now-num" id="nowNum">1</div>
+              </div>
+              <div>
+                <div class="now-epg-line">
+                  <span id="nowShow">14:00 • Program Utama</span>
+                  <span id="nowRemain">sisa 20 mnt</span>
+                </div>
+                <div class="prog-track"><div class="prog-fill" id="nowProg"></div></div>
               </div>
             </div>
 
-            <!-- AREA LIST PUTIH-BIRU IDENTIK APK -->
-            <div class="apk-body">
-              <div class="apk-topbar">
-                <div class="apk-mini-logo">
-                  <img src="./logo.png" alt="Logo">
-                  <span>a-stream</span>
-                </div>
-                <div class="apk-country-pill">Indonesia <span>100+</span></div>
-              </div>
-
-              <!-- KARTU SALURAN AKTIF -->
-              <div class="now-card">
-                <div class="now-top">
-                  <div class="now-thumb" id="nowBadge">NS1</div>
-                  <div class="now-info">
-                    <div class="now-title" id="nowTitle">Nasional 1 HD</div>
-                    <div class="now-sub">
-                      <span>Indonesia • 2 sumber</span>
-                      <button type="button" class="source-btn" id="sourceBtn">Sumber 1/2 ▾</button>
-                    </div>
-                    <div class="now-chips">
-                      <span class="chip blue" id="nowResChip">1080p</span>
-                      <span class="chip blue" id="nowProtoChip">HLS</span>
-                      <span class="chip">Langsung</span>
-                    </div>
-                  </div>
-                  <div class="now-num" id="nowNum">1</div>
-                </div>
-                <div>
-                  <div class="now-epg-line">
-                    <span id="nowShow">14:00 • Program Utama</span>
-                    <span id="nowRemain">sisa 20 mnt</span>
-                  </div>
-                  <div class="prog-track"><div class="prog-fill" id="nowProg"></div></div>
-                </div>
-              </div>
-
-              <!-- KOLOM CARI INTERAKTIF -->
-              <div class="apk-search">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                <input type="text" id="chSearch" placeholder="Cari saluran..." aria-label="Cari saluran contoh">
-              </div>
-
-              <!-- DAFTAR SALURAN CONTOH (GENERIK & AMAN) -->
-              <div class="ch-rows" id="chRows"></div>
+            <div class="apk-search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="text" id="chSearch" placeholder="Cari saluran..." aria-label="Cari saluran contoh">
             </div>
+
+            <div class="ch-rows" id="chRows"></div>
           </div>
         </div>
 
-        <div class="tv-stand-wrap">
-          <div class="tv-stand"></div>
-          <div class="tv-base"></div>
+        <!-- 2. MODE SMART TV WIDESCREEN LEANBACK UI -->
+        <div class="tv-unit hidden" id="tvView">
+          <div class="tv-bezel">
+            <div class="tv-osd-grid">
+              <!-- Layar Siaran Utama + EPG OSD Bawah -->
+              <div class="tv-live-pane">
+                <div class="player-scan"></div>
+
+                <div class="tv-live-top">
+                  <div class="tv-badge-row">
+                    <span class="tv-live-pill"><i></i> LIVE</span>
+                    <span class="tv-res-pill" id="tvResPill">1080p • HLS</span>
+                  </div>
+                  <span class="tv-clock-pill" id="tvClock">00:00</span>
+                </div>
+
+                <div class="tv-live-center" id="tvLiveCenter">
+                  <div class="tv-radar">
+                    <div class="radar-ring"></div>
+                    <div class="radar-ring r2"></div>
+                    <img src="./logo.png" alt="A-Stream TV">
+                  </div>
+                  <div class="tv-ch-big" id="tvChBig">Nasional 1 HD</div>
+                  <div class="tv-ch-meta" id="tvChMeta">CH 01 • Sumber 1/2</div>
+                </div>
+
+                <div class="tv-epg-osd">
+                  <div class="tv-epg-top">
+                    <span id="tvEpgNow">14:00 • Program Utama</span>
+                    <span id="tvEpgRemain">sisa 20 mnt</span>
+                  </div>
+                  <div class="tv-epg-bar"><i id="tvEpgProg" style="width:68%"></i></div>
+                  <div class="tv-epg-next" id="tvEpgNext">Berikutnya: Tayangan Sore • EPG</div>
+                </div>
+              </div>
+
+              <!-- Panel Channel Android TV dengan Focus Ring -->
+              <div class="tv-side-drawer">
+                <div class="tv-drawer-hdr">
+                  <span>INDONESIA</span>
+                  <span id="tvIdxLabel">1/5</span>
+                </div>
+                <div class="tv-ch-list" id="tvChList"></div>
+              </div>
+            </div>
+
+            <div class="tv-chin">
+              <span>A-STREAM ANDROID TV</span>
+              <span class="tv-led" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="tv-stand-neck"></div>
+          <div class="tv-stand-foot"></div>
+
+          <!-- Tombol Remote D-Pad Interaktif -->
+          <div class="dpad-bar" aria-label="Kontrol remote TV">
+            <button type="button" class="dpad-btn" id="tvPrevBtn">&#9650; CH-</button>
+            <button type="button" class="dpad-btn ok" id="tvSrcBtn">SUMBER 1/2</button>
+            <button type="button" class="dpad-btn" id="tvNextBtn">&#9660; CH+</button>
+          </div>
         </div>
-        <div class="showcase-hint">Coba ketik di kolom cari, ganti Sumber 1/2, atau tekan bintang favorit</div>
+
+        <div class="showcase-hint" id="showcaseHint">Coba ketik di kolom cari, ganti Sumber 1/2, atau tekan bintang favorit</div>
       </div>
     </section>
 
@@ -2632,23 +2949,27 @@
         }, 3200);
       }
 
-      /* 4. LIVE CLOCK */
+      /* 4. LIVE CLOCK (HP + SMART TV) */
       var clockEl = document.getElementById('liveClock');
+      var tvClockEl = document.getElementById('tvClock');
       function pad(n) { return (n < 10 ? '0' : '') + n; }
       function tickClock() {
         var now = new Date();
-        if (clockEl) clockEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+        var full = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+        var hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        if (clockEl) clockEl.textContent = full;
+        if (tvClockEl) tvClockEl.textContent = hm;
       }
       tickClock();
       setInterval(tickClock, 1000);
 
-      /* 5. INTERACTIVE APK CHANNEL LIST (DATA CONTOH GENERIK) */
+      /* 5. DATA SALURAN CONTOH (GENERIK & SINKRON HP + SMART TV) */
       var demoChannels = [
-        { num: 1, code: 'NS1', name: 'Nasional 1 HD', show: '14:00 • Program Utama', remain: 'sisa 20 mnt', pct: 68, res: '1080p', proto: 'HLS', fav: false },
-        { num: 2, code: 'BR2', name: 'Berita 24/7', show: '15:00 • Laporan Terkini', remain: 'sisa 50 mnt', pct: 35, res: '720p', proto: 'HLS', fav: false },
-        { num: 3, code: 'OL3', name: 'Arena Live', show: '15:00 • Pertandingan Utama', remain: 'sisa 140 mnt', pct: 46, res: '1080p', proto: 'DASH', fav: true },
-        { num: 4, code: 'HB4', name: 'Sinema Malam', show: '14:30 • Tayangan Pilihan', remain: 'sisa 75 mnt', pct: 58, res: '720p', proto: 'HLS', fav: false },
-        { num: 5, code: 'KL5', name: 'Keluarga TV', show: '15:00 • Acara Santai', remain: 'sisa 110 mnt', pct: 42, res: '480p', proto: 'HLS', fav: false }
+        { num: 1, code: 'NS1', name: 'Nasional 1 HD', show: '14:00 • Program Utama', next: '15:00 • Siaran Sore', remain: 'sisa 20 mnt', pct: 68, res: '1080p', proto: 'HLS', fav: false },
+        { num: 2, code: 'BR2', name: 'Berita 24/7', show: '15:00 • Laporan Terkini', next: '16:00 • Berita Utama', remain: 'sisa 50 mnt', pct: 35, res: '720p', proto: 'HLS', fav: false },
+        { num: 3, code: 'OL3', name: 'Arena Live', show: '15:00 • Pertandingan Utama', next: '17:30 • Sorotan Laga', remain: 'sisa 140 mnt', pct: 46, res: '1080p', proto: 'DASH', fav: true },
+        { num: 4, code: 'HB4', name: 'Sinema Malam', show: '14:30 • Tayangan Pilihan', next: '16:30 • Bioskop Keluarga', remain: 'sisa 75 mnt', pct: 58, res: '720p', proto: 'HLS', fav: false },
+        { num: 5, code: 'KL5', name: 'Keluarga TV', show: '15:00 • Acara Santai', next: '17:00 • Cerita Anak', remain: 'sisa 110 mnt', pct: 42, res: '480p', proto: 'HLS', fav: false }
       ];
       var activeNum = 1;
       var srcSlot = 1;
@@ -2669,13 +2990,32 @@
       var nowRemain = document.getElementById('nowRemain');
       var nowProg = document.getElementById('nowProg');
 
-      function updateNow(ch, animate) {
+      /* Smart TV elements */
+      var tvLiveCenter = document.getElementById('tvLiveCenter');
+      var tvResPill = document.getElementById('tvResPill');
+      var tvChBig = document.getElementById('tvChBig');
+      var tvChMeta = document.getElementById('tvChMeta');
+      var tvEpgNow = document.getElementById('tvEpgNow');
+      var tvEpgRemain = document.getElementById('tvEpgRemain');
+      var tvEpgProg = document.getElementById('tvEpgProg');
+      var tvEpgNext = document.getElementById('tvEpgNext');
+      var tvIdxLabel = document.getElementById('tvIdxLabel');
+      var tvChListEl = document.getElementById('tvChList');
+      var tvSrcBtn = document.getElementById('tvSrcBtn');
+
+      function updateActiveChannel(ch, animate) {
         if (!ch) return;
         if (animate && playerCenter) {
           playerCenter.classList.remove('swap');
           void playerCenter.offsetWidth;
           playerCenter.classList.add('swap');
         }
+        if (animate && tvLiveCenter) {
+          tvLiveCenter.classList.remove('swap');
+          void tvLiveCenter.offsetWidth;
+          tvLiveCenter.classList.add('swap');
+        }
+        /* Update HP Android UI */
         if (playerTitle) playerTitle.textContent = ch.name;
         if (playerSub) playerSub.textContent = ch.show + ' • Sumber ' + srcSlot + '/2';
         if (playerRes) playerRes.textContent = ch.res + ' • ' + ch.proto;
@@ -2687,9 +3027,19 @@
         if (nowShow) nowShow.textContent = ch.show;
         if (nowRemain) nowRemain.textContent = ch.remain;
         if (nowProg) nowProg.style.width = ch.pct + '%';
+
+        /* Update Smart TV Leanback UI */
+        if (tvResPill) tvResPill.textContent = ch.res + ' • ' + ch.proto;
+        if (tvChBig) tvChBig.textContent = ch.name;
+        if (tvChMeta) tvChMeta.textContent = 'CH 0' + ch.num + ' • Sumber ' + srcSlot + '/2';
+        if (tvEpgNow) tvEpgNow.textContent = ch.show;
+        if (tvEpgRemain) tvEpgRemain.textContent = ch.remain;
+        if (tvEpgProg) tvEpgProg.style.width = ch.pct + '%';
+        if (tvEpgNext) tvEpgNext.textContent = 'Berikutnya: ' + ch.next;
+        if (tvIdxLabel) tvIdxLabel.textContent = ch.num + '/' + demoChannels.length;
       }
 
-      function renderRows(filterText) {
+      function renderPhoneRows(filterText) {
         if (!chRowsEl) return;
         var q = (filterText || '').trim().toLowerCase();
         var filtered = demoChannels.filter(function(c) {
@@ -2718,9 +3068,7 @@
             '<button type="button" class="star-btn' + (ch.fav ? ' fav' : '') + '" aria-label="Favorit">&#9733;</button>';
           row.addEventListener('click', function(e) {
             if (e.target && e.target.classList.contains('star-btn')) return;
-            activeNum = ch.num;
-            updateNow(ch, true);
-            renderRows(chSearch ? chSearch.value : '');
+            selectChannelByNum(ch.num, true);
             resetAuto();
           });
           var star = row.querySelector('.star-btn');
@@ -2733,6 +3081,41 @@
         });
       }
 
+      function renderTvList() {
+        if (!tvChListEl) return;
+        tvChListEl.innerHTML = '';
+        demoChannels.forEach(function(ch) {
+          var item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'tv-ch-item' + (ch.num === activeNum ? ' focused' : '');
+          item.innerHTML =
+            '<span class="tv-ch-num">0' + ch.num + '</span>' +
+            '<span class="tv-ch-label">' + ch.name + '</span>' +
+            '<span class="tv-eq" aria-hidden="true"><span></span><span></span><span></span></span>';
+          item.addEventListener('click', function() {
+            selectChannelByNum(ch.num, true);
+            resetAuto();
+          });
+          tvChListEl.appendChild(item);
+        });
+      }
+
+      function selectChannelByNum(num, animate) {
+        activeNum = num;
+        var ch = demoChannels.find(function(c) { return c.num === activeNum; });
+        updateActiveChannel(ch, animate);
+        renderPhoneRows(chSearch ? chSearch.value : '');
+        renderTvList();
+      }
+
+      function cycleSource() {
+        srcSlot = srcSlot === 1 ? 2 : 1;
+        if (sourceBtn) sourceBtn.textContent = 'Sumber ' + srcSlot + '/2 ▾';
+        if (tvSrcBtn) tvSrcBtn.textContent = 'SUMBER ' + srcSlot + '/2';
+        var cur = demoChannels.find(function(c) { return c.num === activeNum; });
+        updateActiveChannel(cur, true);
+      }
+
       var autoTimer = null;
       function resetAuto() {
         if (autoTimer) clearInterval(autoTimer);
@@ -2740,37 +3123,58 @@
           if (chSearch && chSearch.value.trim()) return;
           var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
           var next = demoChannels[(idx + 1) % demoChannels.length];
-          activeNum = next.num;
-          updateNow(next, true);
-          renderRows('');
+          selectChannelByNum(next.num, true);
         }, 4800);
       }
 
       if (chSearch) {
         chSearch.addEventListener('input', function() {
-          renderRows(chSearch.value);
+          renderPhoneRows(chSearch.value);
         });
       }
-      if (sourceBtn) {
-        sourceBtn.addEventListener('click', function() {
-          srcSlot = srcSlot === 1 ? 2 : 1;
-          sourceBtn.textContent = 'Sumber ' + srcSlot + '/2 ▾';
-          var cur = demoChannels.find(function(c) { return c.num === activeNum; });
-          updateNow(cur, true);
+      if (sourceBtn) sourceBtn.addEventListener('click', cycleSource);
+      if (tvSrcBtn) tvSrcBtn.addEventListener('click', cycleSource);
+
+      var tvPrevBtn = document.getElementById('tvPrevBtn');
+      var tvNextBtn = document.getElementById('tvNextBtn');
+      if (tvPrevBtn) {
+        tvPrevBtn.addEventListener('click', function() {
+          var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
+          var prev = demoChannels[(idx - 1 + demoChannels.length) % demoChannels.length];
+          selectChannelByNum(prev.num, true);
+          resetAuto();
         });
       }
-      renderRows('');
-      updateNow(demoChannels[0], false);
+      if (tvNextBtn) {
+        tvNextBtn.addEventListener('click', function() {
+          var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
+          var next = demoChannels[(idx + 1) % demoChannels.length];
+          selectChannelByNum(next.num, true);
+          resetAuto();
+        });
+      }
+
+      selectChannelByNum(1, false);
       resetAuto();
 
-      /* 6. MODE HP ANDROID / SMART TV */
+      /* 6. MODE SWITCHER: HP ANDROID VS SMART TV */
       var modeButtons = document.querySelectorAll('.mode-btn');
-      var apkFrame = document.getElementById('apkFrame');
+      var phoneView = document.getElementById('phoneView');
+      var tvView = document.getElementById('tvView');
+      var hintEl = document.getElementById('showcaseHint');
+
       modeButtons.forEach(function(btn) {
         btn.addEventListener('click', function() {
           modeButtons.forEach(function(b) { b.classList.remove('active'); });
           btn.classList.add('active');
-          if (apkFrame) apkFrame.classList.toggle('tv-mode', btn.getAttribute('data-mode') === 'tv');
+          var isTv = btn.getAttribute('data-mode') === 'tv';
+          if (phoneView) phoneView.classList.toggle('hidden', isTv);
+          if (tvView) tvView.classList.toggle('hidden', !isTv);
+          if (hintEl) {
+            hintEl.textContent = isTv
+              ? 'Gunakan tombol remote CH- / CH+ atau ketuk saluran di layar TV'
+              : 'Coba ketik di kolom cari, ganti Sumber 1/2, atau tekan bintang favorit';
+          }
         });
       });
 
