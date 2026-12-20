@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A-Stream TV — Aplikasi Nonton TV Gratis Indonesia &amp; Android TV APK</title>
-  <meta name="description" content="Download A-Stream TV v1.0.0-beta.9 APK gratis untuk nonton TV online Indonesia di HP Android dan Android TV. Pemutar media ringan, dukungan HLS/DASH, jadwal EPG, dan multi-slot failover.">
+  <meta name="description" content="Download A-Stream TV v1.0.0-beta.9 APK gratis untuk nonton TV online Indonesia di HP Android, tablet, Android TV, dan STB. Ringan, cepat, jadwal EPG, dukungan HLS/DASH &amp; multi-slot failover.">
   <meta name="keywords" content="nonton tv gratis, tv online indonesia, aplikasi tv gratis android, apk tv indonesia, iptv indonesia, a-stream tv, live tv android tv, streaming tv tanpa iklan">
   <meta name="robots" content="index, follow">
-  <meta property="og:title" content="A-Stream TV — Aplikasi Nonton TV Gratis Indonesia APK">
-  <meta property="og:description" content="Download A-Stream TV v1.0.0-beta.9 (31.85 MB) gratis untuk Android dan Android TV. Ringan, cepat, mendukung HLS, DASH, dan jadwal EPG.">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:title" content="A-Stream TV — Nonton TV Online Indonesia &amp; Android TV APK">
+  <meta property="og:description" content="Unduh A-Stream TV v1.0.0-beta.9 (31.85 MB) gratis untuk HP Android, Android TV, Google TV, dan STB.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -32,22 +33,24 @@
   </script>
   <style>
     :root {
-      --bg: #090c10;
-      --panel: #11161f;
-      --panel-alt: #0d121a;
-      --border: #243044;
-      --border-strong: #334155;
+      --bg: #07090d;
+      --surface: #0e1218;
+      --surface-2: #141a23;
+      --line: #232d3b;
+      --line-strong: #344256;
       --text: #f8fafc;
-      --muted: #cbd5e1;
-      --dim: #94a3b8;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-bright: #22c55e;
-      --red: #dc2626;
-      --blue: #2563eb;
+      --muted: #b8c4d4;
+      --dim: #7f90a8;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --accent-hi: #22c55e;
+      --live: #dc2626;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -55,475 +58,1213 @@
       font-family: var(--sans);
       background-color: var(--bg);
       background-image:
-        linear-gradient(to right, #111722 1px, transparent 1px),
-        linear-gradient(to bottom, #111722 1px, transparent 1px);
-      background-size: 48px 48px;
+        linear-gradient(to right, #0f141d 1px, transparent 1px),
+        linear-gradient(to bottom, #0f141d 1px, transparent 1px);
+      background-size: 40px 40px;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .topbar {
-      background: #0d1117;
-      border-bottom: 2px solid var(--border);
+    a { color: inherit; }
+
+    /* ========== HEADER ========== */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: #07090d;
+      border-bottom: 1px solid var(--line);
     }
-    .topbar-inner {
-      max-width: 1040px;
+    .header-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 18px;
+      text-decoration: none;
       font-weight: 800;
-      letter-spacing: 0.2px;
-      color: var(--text);
-      text-decoration: none;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
     }
-    .brand img { width: 32px; height: 32px; display: block; }
-    .brand span { color: var(--green-bright); }
-    nav {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 13px;
+    .brand img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+    .brand span { color: var(--accent-hi); }
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
       font-weight: 600;
-    }
-    nav a {
       color: var(--muted);
-      text-decoration: none;
     }
-    nav a:hover { color: var(--text); }
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-    .hero {
-      background: var(--panel);
-      border: 2px solid var(--border);
-      border-top: 4px solid var(--green);
-      border-radius: 4px;
-      padding: 28px 24px;
-      margin-bottom: 22px;
-    }
-    .badges {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .pill {
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--text); }
+    .header-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 8px 14px;
+      background: var(--accent-dark);
+      border: 1px solid var(--accent-hi);
+      border-radius: 4px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--accent); }
+
+    /* ========== CONTAINER ========== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 32px 0 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
       border-radius: 3px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
       color: var(--muted);
     }
-    .pill-live {
-      background: var(--red);
+    .tag-live {
+      background: var(--live);
       border-color: #ef4444;
       color: #ffffff;
     }
-    .pill-free {
-      background: #14532d;
-      border-color: var(--green-bright);
-      color: #f0fdf4;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
+    .tag-live i {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #ffffff;
       display: inline-block;
     }
+    .tag-free {
+      background: #0d2b18;
+      border-color: var(--accent-hi);
+      color: #dcfce7;
+    }
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.5px;
+      margin: 0 0 14px;
+      font-size: clamp(32px, 6.2vw, 54px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1px;
     }
-    h1 span { color: var(--green-bright); }
-    .lead {
-      color: var(--muted);
+    h1 .hl { color: var(--accent-hi); display: block; }
+    .hero-desc {
+      margin: 0 0 24px;
       font-size: 16px;
-      margin: 0 0 22px;
-      max-width: 72ch;
+      color: var(--muted);
+      max-width: 56ch;
     }
-    .banner-box {
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      background: var(--bg);
-    }
-    .banner-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .actions {
+    .hero-actions {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
+      gap: 10px;
     }
     .btn {
-      display: inline-block;
-      padding: 13px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 22px;
       border-radius: 4px;
+      font-size: 15px;
       font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
       text-decoration: none;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
       cursor: pointer;
     }
     .btn-primary {
-      background: var(--green-dark);
+      background: var(--accent-dark);
+      border-color: var(--accent-hi);
       color: #ffffff;
-      border-color: var(--green-bright);
     }
-    .btn-primary:hover { background: var(--green); }
+    .btn-primary:hover { background: var(--accent); }
     .btn-secondary {
-      background: var(--bg);
+      background: var(--surface);
+      border-color: var(--line-strong);
       color: var(--text);
-      border-color: var(--border-strong);
     }
     .btn-secondary:hover { border-color: #64748b; }
-    .btn-danger {
-      background: #181214;
-      color: #fca5a5;
-      border-color: var(--red);
+    .trust-strip {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dim);
     }
-    .btn-danger:hover { background: #261418; }
-    .hash-bar {
-      margin-top: 20px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 10px 12px;
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-strip svg { color: var(--accent-hi); flex-shrink: 0; }
+
+    /* ========== SMART TV INTERACTIVE MOCKUP ========== */
+    .tv-wrap {
+      width: 100%;
+    }
+    .tv-frame {
+      background: #0d121a;
+      border: 2px solid #2f3c4f;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .tv-chrome {
+      background: #141b26;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
-    .hash-text {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      word-break: break-all;
+    .tv-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .copy-btn {
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 3px;
-      padding: 5px 10px;
+    .tv-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .tv-title-bar {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--muted);
+      letter-spacing: 0.4px;
     }
-    .copy-btn:hover { border-color: var(--green-bright); }
-    .section {
-      margin-top: 24px;
+    .tv-body {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-    .section-title {
+    .tv-screen {
+      background: #070a0f;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 16px;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .on-air {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      background: var(--live);
+      border-radius: 2px;
       font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+    }
+    .res-badge {
+      padding: 3px 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-hi);
+    }
+    .screen-center {
+      text-align: center;
+      padding: 16px 0;
+    }
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #0d2b18;
+      border: 2px solid var(--accent-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screen-channel {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .screen-show {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .screen-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .progress-track {
+      height: 5px;
+      background: #1c2533;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--accent-hi);
+    }
+    .epg-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+    }
+    .tv-channels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ch-btn {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .ch-btn strong {
+      display: block;
       font-size: 13px;
+      color: var(--text);
+    }
+    .ch-btn small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+    .ch-btn.active {
+      background: #0d2b18;
+      border-color: var(--accent-hi);
+    }
+    .ch-btn.active strong { color: #dcfce7; }
+    .ch-btn.active small { color: #86efac; }
+    .tv-stand {
+      margin: 0 auto;
+      width: 110px;
+      height: 8px;
+      background: #232d3b;
+    }
+    .tv-base {
+      margin: 0 auto;
+      width: 190px;
+      height: 7px;
+      border-radius: 2px;
+      background: #334155;
+    }
+    .tv-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    /* ========== KPI STRIP ========== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 20px 0 40px;
+    }
+    .kpi {
+      background: var(--surface);
+      padding: 16px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .kpi-val.green { color: var(--accent-hi); }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* ========== SECTIONS ========== */
+    .section {
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: var(--green-bright);
-      margin: 0 0 12px;
+      color: var(--accent-hi);
+      margin-bottom: 6px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
     }
-    .card {
-      background: var(--panel);
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      padding: 18px;
-    }
-    .card-top-green { border-top: 3px solid var(--green-bright); }
-    .card-top-blue { border-top: 3px solid #3b82f6; }
-    .card-top-amber { border-top: 3px solid #f59e0b; }
-    .card-top-red { border-top: 3px solid var(--red); }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 17px;
-    }
-    .card p, .card li {
+    .section-head p {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 15px;
+      max-width: 64ch;
     }
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--panel);
-      border: 2px solid var(--border);
+
+    /* ========== FEATURE GRID ========== */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 4px;
+      padding: 20px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .feature-card:hover { border-color: var(--line-strong); }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .feature-card p {
+      margin: 0;
       font-size: 14px;
+      color: var(--muted);
     }
-    th, td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
+
+    /* ========== ARCHITECTURE FLOW ========== */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: center;
     }
-    tr:last-child td { border-bottom: none; }
-    th {
-      color: var(--dim);
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .flow-card.core {
+      background: #0b1c12;
+      border: 2px solid var(--accent-hi);
+    }
+    .flow-num {
       font-family: var(--mono);
       font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-hi);
+      margin-bottom: 6px;
+    }
+    .flow-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .flow-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-hi);
+    }
+    .flow-arrow svg { transform: rotate(90deg); }
+
+    /* ========== INSTALL TABS ========== */
+    .tabs {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent-hi);
+      color: var(--accent-hi);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ========== RELEASE & HASH TABLE ========== */
+    .release-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent-hi);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .spec-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-key {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      background: var(--panel-alt);
-      width: 200px;
+      color: var(--dim);
+      letter-spacing: 0.4px;
     }
-    td { color: var(--text); }
-    td code {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: #86efac;
+    .spec-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
       word-break: break-all;
     }
-    ol {
-      margin: 8px 0 0;
-      padding-left: 20px;
+    .spec-val code {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #86efac;
     }
-    ol li { margin-bottom: 6px; }
-    .legal-box {
-      background: #141013;
-      border: 2px solid var(--red);
+    .hash-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .copy-btn {
+      padding: 7px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
       border-radius: 4px;
-      padding: 22px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent-hi); }
+
+    /* ========== FAQ ========== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    details[open] { border-color: var(--line-strong); }
+    summary {
+      list-style: none;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--accent-hi);
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 0;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ========== LEGAL / DMCA ========== */
+    .legal-box {
+      background: #140d0f;
+      border: 1px solid #7f1d1d;
+      border-left: 4px solid var(--live);
+      border-radius: 4px;
+      padding: 22px 20px;
     }
     .legal-box h2 {
       margin: 0 0 12px;
-      font-size: 19px;
+      font-size: 20px;
+      font-weight: 800;
       color: #fca5a5;
     }
     .legal-list {
       margin: 0;
-      padding-left: 20px;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
     .legal-list li {
-      margin-bottom: 8px;
       font-size: 14px;
-      color: var(--muted);
+      color: #e2e8f0;
     }
-    .legal-list strong { color: var(--text); }
-    details {
-      background: var(--panel);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
+    .legal-list strong { color: #ffffff; }
+    .legal-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    summary {
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
+    .btn-danger {
+      background: #2b1114;
+      border-color: var(--live);
+      color: #fecaca;
     }
-    details p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    footer {
-      border-top: 2px solid var(--border);
-      padding-top: 18px;
-      margin-top: 34px;
+    .btn-danger:hover { background: #3b151a; }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      margin-top: 20px;
       font-size: 13px;
       color: var(--dim);
+    }
+    .footer-inner {
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 12px;
+      align-items: flex-start;
     }
-    footer a {
-      color: #93c5fd;
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
       text-decoration: none;
+      font-weight: 600;
     }
-    footer a:hover { text-decoration: underline; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ========== RESPONSIVE DESKTOP ========== */
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .spec-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+      }
+      .spec-key { width: 190px; flex-shrink: 0; }
+      .tabs { width: auto; }
+      .tab-btn { flex: initial; padding: 11px 24px; }
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    @media (min-width: 900px) {
+      .nav { display: flex; }
+      .hero {
+        padding: 52px 0 40px;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+      }
+      .tv-body {
+        grid-template-columns: 1.55fr 1fr;
+      }
+      .tv-channels {
+        grid-template-columns: 1fr;
+      }
+      .feature-grid { grid-template-columns: repeat(3, 1fr); }
+      .flow-grid {
+        grid-template-columns: 1fr 40px 1fr 40px 1fr;
+        gap: 10px;
+      }
+      .flow-arrow svg { transform: rotate(0deg); }
+      .legal-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 28px;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+
+  <header class="header">
+    <div class="header-inner">
       <a class="brand" href="#">
         <img src="./icon.svg" alt="A-Stream TV">
         <div>A-Stream <span>TV</span></div>
       </a>
-      <nav>
+      <nav class="nav">
         <a href="#fitur">Fitur</a>
+        <a href="#cara-pasang">Cara Pasang</a>
         <a href="#spesifikasi">Spesifikasi</a>
-        <a href="#install">Instalasi</a>
         <a href="#faq">FAQ</a>
         <a href="#disclaimer">Disclaimer &amp; DMCA</a>
       </nav>
+      <a class="header-cta" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">Download v1.0.0-beta.9</a>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="container">
+
     <section class="hero">
-      <div class="badges">
-        <span class="pill pill-live"><span class="dot"></span> LIVE TV</span>
-        <span class="pill">v1.0.0-beta.9</span>
-        <span class="pill pill-free">GRATIS</span>
-        <span class="pill">31.85 MB</span>
+      <div>
+        <div class="status-row">
+          <span class="tag tag-live"><i></i> Live TV</span>
+          <span class="tag">v1.0.0-beta.9</span>
+          <span class="tag tag-free">Gratis</span>
+        </div>
+        <h1>
+          TV Online Indonesia
+          <span class="hl">di HP &amp; Android TV.</span>
+        </h1>
+        <p class="hero-desc">
+          <strong>A-Stream TV</strong> adalah aplikasi pemutar media ringan untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara cepat, rapi, dan tanpa registrasi di smartphone Android, tablet, Android TV, maupun STB.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            Download APK (31.85 MB)
+          </a>
+          <a class="btn btn-secondary" href="#cara-pasang">Panduan Install</a>
+        </div>
+        <div class="trust-strip">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Tanpa Akun
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Verifikasi SHA-256
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Tidak Hosting Video
+          </span>
+        </div>
       </div>
-      <h1>Nonton TV Gratis Indonesia di <span>Android &amp; Android TV</span></h1>
-      <p class="lead">
-        <strong>A-Stream TV</strong> adalah aplikasi pemutar media (<em>media player</em>) ringan untuk mengakses siaran langsung dari berbagai sumber pihak ketiga secara cepat, nyaman, dan rapi di smartphone Android, tablet, Android TV, maupun STB.
-      </p>
-      <div class="banner-box">
-        <img src="./banner.svg" alt="Tampilan A-Stream TV">
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">&#8681; Download APK (31.85 MB)</a>
-        <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia">Repositori GitHub</a>
-        <a class="btn btn-danger" href="#disclaimer">Disclaimer &amp; DMCA</a>
-      </div>
-      <div class="hash-bar">
-        <div class="hash-text"><strong>SHA-256:</strong> <span id="shaVal">74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347</span></div>
-        <button class="copy-btn" type="button" id="copyBtn">SALIN SHA-256</button>
+
+      <div class="tv-wrap">
+        <div class="tv-frame">
+          <div class="tv-chrome">
+            <div class="tv-dots">
+              <span style="background:#dc2626"></span>
+              <span style="background:#f59e0b"></span>
+              <span style="background:#22c55e"></span>
+            </div>
+            <div class="tv-title-bar">PRATINJAU ANTARMUKA &#183; HD</div>
+          </div>
+          <div class="tv-body">
+            <div class="tv-screen">
+              <div class="screen-top">
+                <span class="on-air">ON AIR</span>
+                <span class="res-badge" id="tvRes">1080p HD</span>
+              </div>
+              <div class="screen-center">
+                <div class="play-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#22c55e"><polygon points="6,4 20,12 6,20"/></svg>
+                </div>
+                <div class="screen-channel" id="tvTitle">Nasional 1 HD</div>
+                <div class="screen-show" id="tvShow">Berita Pagi &#183; EPG Aktif</div>
+              </div>
+              <div class="screen-bar">
+                <div class="progress-track"><div class="progress-fill" id="tvProgress"></div></div>
+                <div class="epg-meta">
+                  <span id="tvNow">Tayang Sekarang</span>
+                  <span id="tvNext">Slot 1 / Auto-Failover</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tv-channels" id="tvChannels">
+              <button type="button" class="ch-btn active" data-title="Nasional 1 HD" data-show="Program Unggulan &#183; EPG Aktif" data-res="1080p HD" data-pct="68" data-next="Slot 1 / Auto-Failover">
+                <strong>Nasional</strong>
+                <small>Multi-Slot HD</small>
+              </button>
+              <button type="button" class="ch-btn" data-title="Berita 24/7" data-show="Laporan Terkini Langsung" data-res="720p HD" data-pct="42" data-next="HLS Adaptif">
+                <strong>Berita</strong>
+                <small>Siaran Langsung</small>
+              </button>
+              <button type="button" class="ch-btn" data-title="Arena Live" data-show="Pertandingan &amp; Sorotan" data-res="1080p FHD" data-pct="81" data-next="Audio Stereo">
+                <strong>Olahraga</strong>
+                <small>FHD Smooth</small>
+              </button>
+              <button type="button" class="ch-btn" data-title="Sinema Malam" data-show="Hiburan &amp; Acara Keluarga" data-res="1080p HD" data-pct="55" data-next="Subtitle Tersedia">
+                <strong>Hiburan</strong>
+                <small>Kontrol Kualitas</small>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="tv-stand"></div>
+        <div class="tv-base"></div>
+        <div class="tv-caption">Ketuk kategori untuk mencoba pratinjau antarmuka</div>
       </div>
     </section>
 
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">31.85 MB</div>
+        <div class="kpi-label">Ukuran APK Ringkas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">HLS / DASH</div>
+        <div class="kpi-label">Format Adaptif</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">HP &amp; TV</div>
+        <div class="kpi-label">Android, TV &amp; STB</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val green">Gratis</div>
+        <div class="kpi-label">Tanpa Registrasi</div>
+      </div>
+    </div>
+
     <section class="section" id="fitur">
-      <div class="section-title">// Fitur Utama</div>
-      <div class="grid">
-        <div class="card card-top-green">
-          <h2>HLS &amp; DASH Adaptif</h2>
-          <p>Mendukung format streaming modern dengan pilihan kualitas video manual, trek audio, dan subtitle di dalam pemutar.</p>
+      <div class="section-head">
+        <div class="eyebrow">// Fitur Utama</div>
+        <h2>Dirancang Ringan &amp; Stabil di Semua Layar</h2>
+        <p>Fokus pada pemutaran siaran yang cepat, kontrol lengkap, dan navigasi tegas untuk layar sentuh maupun remote TV.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="#22c55e"/></svg>
+          </div>
+          <h3>HLS &amp; DASH Adaptif</h3>
+          <p>Pilih resolusi video manual, trek audio, dan subtitle yang tersedia langsung dari pemutar.</p>
         </div>
-        <div class="card card-top-blue">
-          <h2>Multi-Slot Failover</h2>
-          <p>Urutan jalur cadangan diatur otomatis agar pemutaran tetap stabil saat salah satu sumber sedang sibuk.</p>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M4 7h11m0 0l-3-3m3 3l-3 3M20 17H9m0 0l3 3m-3-3l3-3"/></svg>
+          </div>
+          <h3>Multi-Slot Failover</h3>
+          <p>Otomatis merapikan dan berpindah ke jalur cadangan saat salah satu sumber mengalami gangguan.</p>
         </div>
-        <div class="card card-top-amber">
-          <h2>Jadwal Acara (EPG)</h2>
-          <p>Pantau program yang sedang tayang maupun jadwal berikutnya tanpa meninggalkan layar pemutar.</p>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          </div>
+          <h3>Jadwal Siaran (EPG)</h3>
+          <p>Pantau acara yang sedang berlangsung dan tayangan berikutnya tanpa meninggalkan layar pemutar.</p>
         </div>
-        <div class="card card-top-red">
-          <h2>HP, TV &amp; STB</h2>
-          <p>Antarmuka tajam dan ringan yang nyaman dioperasikan dengan layar sentuh HP maupun remote Android TV.</p>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><rect x="2" y="4" width="15" height="11" rx="1.5"/><rect x="15" y="10" width="7" height="10" rx="1.5"/><path d="M7 18h4"/></svg>
+          </div>
+          <h3>Ramah HP, TV &amp; STB</h3>
+          <p>Tata letak responsif untuk sentuhan jari di ponsel sekaligus mudah dioperasikan dengan D-pad remote TV.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </div>
+          <h3>Ringan &amp; Cepat</h3>
+          <p>Ukuran paket ringkas, hemat memori, serta langsung siap dipakai tanpa proses pendaftaran akun.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Verifikasi SHA-256</h3>
+          <p>Setiap rilis resmi dilengkapi hash verifikasi integritas agar keaslian berkas APK mudah dipastikan.</p>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="banner-box">
-        <img src="./flow.svg" alt="Alur Kerja A-Stream TV">
+      <div class="section-head">
+        <div class="eyebrow">// Transparansi Sistem</div>
+        <h2>Cara Kerja A-Stream TV</h2>
+        <p>Aplikasi bekerja murni sebagai pemutar media lokal pada perangkat pengguna—tidak menyimpan video dan tidak membobol DRM.</p>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="flow-num">01 / SUMBER</div>
+          <h3>Sumber Pihak Ketiga</h3>
+          <p>Menyediakan aliran siaran dan jadwal acara (EPG). Hak cipta sepenuhnya milik penyedia asli.</p>
+        </div>
+        <div class="flow-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
+        </div>
+        <div class="flow-card core">
+          <div class="flow-num">02 / PLAYER</div>
+          <h3>A-Stream TV</h3>
+          <p>Antarmuka pemutar media saja. Tidak menghosting file video dan tidak melewati sistem DRM.</p>
+        </div>
+        <div class="flow-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
+        </div>
+        <div class="flow-card">
+          <div class="flow-num">03 / LAYAR</div>
+          <h3>Perangkat Pengguna</h3>
+          <p>Diputar langsung di HP Android, tablet, Android TV, Google TV, maupun STB Anda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cara-pasang">
+      <div class="section-head">
+        <div class="eyebrow">// Panduan Instalasi</div>
+        <h2>Pasang dalam Hitungan Menit</h2>
+        <p>Pilih perangkat yang kamu gunakan untuk mengikuti langkah instalasi yang tepat.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="hp">HP / Tablet Android</button>
+        <button type="button" class="tab-btn" data-tab="tv">Android TV &amp; STB</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-hp">
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div><h3>Unduh File APK Resmi</h3><p>Tekan tombol Download APK untuk mengunduh <code>A-Stream-v1.0.0-beta.9.apk</code> dari GitHub Releases resmi.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div><h3>Buka dari File Manager</h3><p>Masuk ke folder Download lalu ketuk file APK yang sudah selesai diunduh.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div><h3>Izinkan Sumber Tidak Dikenal</h3><p>Jika diminta sistem, aktifkan izin instalasi aplikasi dari browser atau File Manager.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div><h3>Selesai &amp; Buka Aplikasi</h3><p>Ketuk Instal, tunggu proses selesai, lalu buka A-Stream TV.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-tv">
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div><h3>Kirim atau Unduh di TV</h3><p>Transfer <code>A-Stream-v1.0.0-beta.9.apk</code> lewat Send Files to TV, flashdisk USB, atau aplikasi Downloader.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div><h3>Buka File APK di TV</h3><p>Akses file melalui File Manager bawaan TV atau aplikasi pengelola file pilihanmu.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div><h3>Aktifkan Izin Instalasi</h3><p>Izinkan instalasi dari sumber tidak dikenal pada pengaturan keamanan TV.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div><h3>Jalankan dengan Remote</h3><p>Selesaikan instalasi dan buka A-Stream TV dari layar beranda aplikasi.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="spesifikasi">
-      <div class="section-title">// Spesifikasi Rilis Resmi</div>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Nama File APK</th><td><code>A-Stream-v1.0.0-beta.9.apk</code></td></tr>
-          <tr><th>Versi</th><td>v1.0.0-beta.9</td></tr>
-          <tr><th>Ukuran File</th><td>31.85 MB</td></tr>
-          <tr><th>Tanggal Pembaruan</th><td>2026-12-20</td></tr>
-          <tr><th>Perangkat Didukung</th><td>Smartphone Android, Tablet, Android TV, Google TV, STB</td></tr>
-          <tr><th>Checksums SHA-256</th><td><code>74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347</code></td></tr>
-        </table>
+      <div class="section-head">
+        <div class="eyebrow">// Rilis Resmi</div>
+        <h2>Spesifikasi &amp; Verifikasi Berkas</h2>
+        <p>Unduh hanya dari tautan resmi dan cocokkan nilai SHA-256 untuk memastikan file utuh.</p>
       </div>
-    </section>
-
-    <section class="section" id="install">
-      <div class="section-title">// Cara Pemasangan</div>
-      <div class="card">
-        <ol>
-          <li>Klik tombol <strong>Download APK</strong> di atas untuk mengunduh <code>A-Stream-v1.0.0-beta.9.apk</code>.</li>
-          <li>Buka file melalui File Manager di HP Android, atau kirim ke Android TV / STB memakai <em>Send Files to TV</em>, <em>Downloader</em>, atau flashdisk USB.</li>
-          <li>Aktifkan izin <strong>Instal dari sumber tidak dikenal</strong> bila diminta sistem.</li>
-          <li>Selesaikan instalasi dan buka <strong>A-Stream TV</strong>.</li>
-        </ol>
+      <div class="release-box">
+        <div class="spec-row">
+          <div class="spec-key">Nama File APK</div>
+          <div class="spec-val"><code>A-Stream-v1.0.0-beta.9.apk</code></div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">Versi Rilis</div>
+          <div class="spec-val">v1.0.0-beta.9</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">Ukuran Berkas</div>
+          <div class="spec-val">31.85 MB</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">Tanggal Pembaruan</div>
+          <div class="spec-val">2026-12-20</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">Perangkat Didukung</div>
+          <div class="spec-val">Smartphone Android, Tablet, Android TV, Google TV, STB</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">Checksum SHA-256</div>
+          <div class="spec-val">
+            <code id="shaVal">74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347</code>
+            <div class="hash-actions">
+              <button type="button" class="copy-btn" id="copyBtn">SALIN SHA-256</button>
+              <a class="copy-btn" style="text-decoration:none" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest">HALAMAN RELEASES</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <div class="section-title">// Pertanyaan Umum</div>
-      <details>
-        <summary>Apakah A-Stream TV benar-benar gratis?</summary>
-        <p>Ya, file APK tersedia gratis langsung dari halaman GitHub Releases resmi tanpa biaya langganan.</p>
-      </details>
-      <details>
-        <summary>Apakah aplikasi ini menghosting video atau membobol DRM?</summary>
-        <p>Tidak. A-Stream TV hanya berperan sebagai pemutar media untuk mengakses tautan pihak ketiga. Tidak ada file siaran yang dihosting dan tidak ada tindakan pembobolan atau melewati sistem perlindungan DRM.</p>
-      </details>
-      <details>
-        <summary>Bagaimana cara mengajukan penghapusan tautan (DMCA / Takedown)?</summary>
-        <p>Pemilik hak cipta atau perwakilan resmi dapat membuka laporan lewat menu Issues dengan memilih template Pemberitahuan Hak Cipta / Takedown agar referensi segera ditinjau dan dihapus.</p>
-      </details>
+      <div class="section-head">
+        <div class="eyebrow">// FAQ</div>
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Apakah A-Stream TV benar-benar gratis?</summary>
+          <p>Ya. File APK dapat diunduh dan digunakan gratis langsung dari repositori GitHub resmi ini tanpa biaya langganan.</p>
+        </details>
+        <details>
+          <summary>Apakah aplikasi ini menyimpan video atau membobol DRM?</summary>
+          <p>Tidak. A-Stream TV hanya berperan sebagai pemutar media untuk mengakses tautan yang disediakan pihak ketiga. Tidak ada file siaran yang dihosting dan tidak ada tindakan pembobolan atau melewati sistem perlindungan DRM.</p>
+        </details>
+        <details>
+          <summary>Kenapa ada saluran yang kadang buffering atau gagal diputar?</summary>
+          <p>Ketersediaan saluran bergantung pada server sumber pihak ketiga. Tunggu beberapa saat agar jalur cadangan dipilih, periksa jaringan, atau laporkan melalui menu Issues.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara mengajukan penghapusan tautan (DMCA / Takedown)?</summary>
+          <p>Pemilik hak cipta atau perwakilan resmi dapat membuka laporan di menu Issues memakai template Pemberitahuan Hak Cipta / Takedown dengan menyertakan bukti kewenangan.</p>
+        </details>
+      </div>
     </section>
 
     <section class="section" id="disclaimer">
-      <div class="section-title">// Legal &amp; Hak Cipta</div>
       <div class="legal-box">
-        <h2>Disclaimer, Batasan Tanggung Jawab &amp; DMCA</h2>
+        <h2>Disclaimer, Batasan Tanggung Jawab &amp; Hak Cipta (DMCA)</h2>
         <ul class="legal-list">
-          <li><strong>Hanya Pemutar Media:</strong> A-Stream TV semata-mata adalah perangkat lunak pemutar media dan antarmuka tautan. Aplikasi bukan stasiun penyiaran, bukan penyedia konten, dan tidak menjual siaran.</li>
-          <li><strong>Tidak Membobol DRM:</strong> Aplikasi <strong>tidak</strong> membobol, meretas, mendekripsi secara tidak sah, mengekstrak kunci ilegal, ataupun melewati sistem perlindungan hak cipta (DRM) layanan mana pun.</li>
-          <li><strong>Tidak Menghosting Konten:</strong> Tidak ada berkas video, audio, atau aliran siaran yang disimpan, direkam, di-mirror, atau dihosting pada repositori ini maupun server pengelola proyek.</li>
-          <li><strong>Sumber Pihak Ketiga:</strong> Seluruh tautan aliran, metadata, jadwal (EPG), logo, dan merek dagang disediakan oleh serta menjadi hak milik masing-masing pihak ketiga terkait.</li>
-          <li><strong>Independen &amp; Tanpa Afiliasi:</strong> Aplikasi ini tidak berafiliasi dengan, disponsori oleh, atau mewakili stasiun TV, jaringan penyiaran, atau platform resmi mana pun.</li>
+          <li><strong>Hanya Pemutar Media:</strong> A-Stream TV semata-mata adalah perangkat lunak pemutar media dan antarmuka tautan—bukan stasiun TV, bukan penyedia konten, dan bukan layanan berlangganan.</li>
+          <li><strong>Tidak Membobol DRM:</strong> Aplikasi <strong>tidak</strong> membobol, meretas, mendekripsi secara tidak sah, mengekstrak kunci ilegal, atau melewati sistem perlindungan DRM layanan mana pun.</li>
+          <li><strong>Tidak Menghosting Konten:</strong> Tidak ada berkas video, audio, rekaman, atau siaran yang disimpan, direkam, di-mirror, atau dihosting pada repositori ini maupun server pengelola proyek.</li>
+          <li><strong>Sumber Pihak Ketiga:</strong> Seluruh tautan aliran, metadata, jadwal (EPG), logo, dan merek dagang disediakan oleh serta merupakan hak milik masing-masing pihak ketiga terkait.</li>
+          <li><strong>Independen &amp; Tanpa Afiliasi:</strong> Proyek ini tidak berafiliasi dengan, disponsori oleh, atau mewakili stasiun penyiaran maupun platform streaming resmi mana pun.</li>
           <li><strong>Tanggung Jawab Pengguna:</strong> Pengguna bertanggung jawab penuh mematuhi hukum hak cipta dan regulasi penyiaran yang berlaku di wilayah masing-masing.</li>
-          <li><strong>Notice &amp; Takedown:</strong> Pemilik hak cipta dapat mengajukan penghapusan referensi melalui <a style="color:#fca5a5;font-weight:700" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">template DMCA di Issues</a> beserta bukti kewenangan. Naskah lengkap tersedia di <a style="color:#93c5fd" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/DISCLAIMER.md">DISCLAIMER.md</a>.</li>
         </ul>
+        <div class="legal-actions">
+          <a class="btn btn-danger" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">Ajukan Takedown / DMCA</a>
+          <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/DISCLAIMER.md">Baca Naskah Lengkap</a>
+        </div>
       </div>
     </section>
 
-    <footer>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
       <div>&copy; 2026 Proyek A-Stream TV</div>
-      <div>
-        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/PANDUAN-INSTALL.md">Panduan</a> &bull;
-        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/CHANGELOG.md">Changelog</a> &bull;
-        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/SECURITY.md">Keamanan</a> &bull;
+      <div class="footer-links">
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia">Repositori</a>
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/PANDUAN-INSTALL.md">Panduan</a>
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/SECURITY.md">Keamanan</a>
         <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/DISCLAIMER.md">Disclaimer</a>
       </div>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
   <script>
     (function() {
-      var btn = document.getElementById('copyBtn');
-      var el = document.getElementById('shaVal');
-      if (!btn || !el) return;
-      btn.addEventListener('click', function() {
-        var txt = el.textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function() {
-            btn.textContent = 'TERSALIN';
-            setTimeout(function() { btn.textContent = 'SALIN SHA-256'; }, 1600);
-          });
-        }
+      var chButtons = document.querySelectorAll('#tvChannels .ch-btn');
+      var tvTitle = document.getElementById('tvTitle');
+      var tvShow = document.getElementById('tvShow');
+      var tvRes = document.getElementById('tvRes');
+      var tvProgress = document.getElementById('tvProgress');
+      var tvNext = document.getElementById('tvNext');
+      chButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          chButtons.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          tvTitle.textContent = btn.getAttribute('data-title');
+          tvShow.textContent = btn.getAttribute('data-show');
+          tvRes.textContent = btn.getAttribute('data-res');
+          tvProgress.style.width = btn.getAttribute('data-pct') + '%';
+          tvNext.textContent = btn.getAttribute('data-next');
+        });
       });
+
+      var tabButtons = document.querySelectorAll('.tab-btn');
+      tabButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var target = btn.getAttribute('data-tab');
+          tabButtons.forEach(function(b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var panel = document.getElementById('tab-' + target);
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      var copyBtn = document.getElementById('copyBtn');
+      var shaEl = document.getElementById('shaVal');
+      if (copyBtn && shaEl) {
+        copyBtn.addEventListener('click', function() {
+          var text = shaEl.textContent.trim();
+          function done() {
+            copyBtn.textContent = 'TERSALIN';
+            setTimeout(function() { copyBtn.textContent = 'SALIN SHA-256'; }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function() { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
     })();
   </script>
 </body>
