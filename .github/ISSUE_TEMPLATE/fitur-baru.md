@@ -9,4 +9,4 @@ labels: enhancement
 Jelaskan fitur yang Anda harapkan secara ringkas.
 
 **Alasan / Manfaat:**
-Kenapa fitur ini membantu pengalaman menonton?
+Bagaimana fitur ini membantu pengalaman menonton?
