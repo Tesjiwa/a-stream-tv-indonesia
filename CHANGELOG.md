@@ -1,14 +1,14 @@
 # Changelog — A-Stream TV
 
-Semua pembaruan penting pada rilis publik **A-Stream TV** dicatat di dokumen ini.
+Catatan pembaruan resmi untuk rilis publik **A-Stream TV**.
 
 ## [v1.0.0-beta.9] — 2026-12-20
 
 ### Diperbaiki
-* **Pemutaran saluran DRM IonTV:** memperbaiki alur tanda tangan sesi untuk endpoint DRM dan menambahkan *auto-refresh* token otomatis ketika server merespons `401`, `403`, atau redirect tidak sah.
-* **Kompatibilitas CloudFront (HTTP 403):** memperbarui jalur proxy internal menggunakan negosiasi HTTP/1.1 ALPN dan memastikan `User-Agent` valid agar manifest dan segmen siaran dapat dimuat lancar.
-* **Auto-reorder slot cadangan:** memperbaiki query pengurutan prioritas sumber agar fallback multi-slot bekerja tanpa error database.
-* **Allowlist host DRM:** menambahkan host layanan lisensi ke daftar izin proxy internal.
+* **Stabilitas pemutaran:** memperbaiki pengelolaan sesi dan koneksi otomatis agar pemutaran saluran lebih konsisten.
+* **Kompatibilitas streaming:** meningkatkan penanganan manifest siaran untuk mengurangi kendala gagal muat di berbagai jaringan.
+* **Pemilihan jalur cadangan:** memperbaiki pengurutan otomatis prioritas slot (*failover*) tanpa error sistem.
+* **Stabilitas umum:** optimasi performa pemutar video di smartphone Android dan Android TV.
 
 ### Distribusi
 * File: `A-Stream-v1.0.0-beta.9.apk`
