@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="A-Stream TV Icon">
-  <rect width="96" height="96" rx="12" fill="#0d1117"/>
-  <rect x="2" y="2" width="92" height="92" rx="10" fill="none" stroke="#263244" stroke-width="2"/>
-  <rect x="16" y="22" width="64" height="44" rx="5" fill="#161f2c" stroke="#16a34a" stroke-width="3"/>
-  <polygon points="41,34 41,54 60,44" fill="#22c55e"/>
-  <rect x="33" y="70" width="30" height="5" rx="2" fill="#475569"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="A-Stream TV">
+  <rect width="96" height="96" rx="14" fill="#0b0f16"/>
+  <rect x="2" y="2" width="92" height="92" rx="12" fill="none" stroke="#243044" stroke-width="2"/>
+  <rect x="16" y="22" width="64" height="44" rx="6" fill="#131c29" stroke="#22c55e" stroke-width="3.5"/>
+  <polygon points="41,33 41,55 61,44" fill="#22c55e"/>
+  <rect x="33" y="71" width="30" height="5" rx="2" fill="#475569"/>
   <circle cx="72" cy="22" r="7" fill="#dc2626"/>
 </svg>
