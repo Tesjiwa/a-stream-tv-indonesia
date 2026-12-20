@@ -6,15 +6,15 @@ labels: bug
 ---
 
 **Nama Channel:**
-(Contoh: TVRI Nasional / SPOTV 2)
+(Tulis nama saluran yang bermasalah)
 
-**Pesan Error di Aplikasi:**
-(Tempel pesan error atau kode seperti HTTP 403 / Shaka 1001)
+**Pesan Error di Layar:**
+(Tempel pesan error yang muncul jika ada)
 
 **Perangkat & Versi Aplikasi:**
 - Perangkat: (HP Android / Android TV / STB)
 - Versi Android:
-- Versi A-Stream:
+- Versi A-Stream TV:
 
 **Keterangan Tambahan:**
 (Apakah terjadi di Wi-Fi, data seluler, atau keduanya?)
