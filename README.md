@@ -1,38 +1,42 @@
-<p align="center">
-  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest">
-    <img src="./assets/banner-v2.svg" alt="A-Stream TV — Aplikasi Nonton TV Gratis Indonesia" width="760">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
-    <img src="./assets/btn-download-v2.svg" alt="Download APK Terbaru" height="50">
-  </a>
-  &nbsp;
+<div align="center">
   <a href="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
-    <img src="./assets/btn-web-v2.svg" alt="Buka Website" height="50">
+    <img src="./assets/logo.png" alt="Logo Resmi A-Stream TV" width="128" height="128">
   </a>
-  &nbsp;
-  <a href="./DISCLAIMER.md">
-    <img src="./assets/btn-disclaimer-v2.svg" alt="Disclaimer dan DMCA" height="50">
-  </a>
-</p>
 
-<p align="center">
-  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-15803d?style=for-the-badge" alt="Versi"></a>
-  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=1d4ed8" alt="Unduhan"></a>
-  <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-0f172a?style=for-the-badge" alt="Platform">
-  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=b45309" alt="Stars"></a>
-</p>
+  # A-Stream TV
 
-<p align="center">
-  <a href="#download-resmi">Download</a> &bull;
-  <a href="#fitur-utama">Fitur</a> &bull;
-  <a href="./PANDUAN-INSTALL.md">Panduan Install</a> &bull;
-  <a href="./CHANGELOG.md">Changelog</a> &bull;
-  <a href="./DISCLAIMER.md">Disclaimer &amp; DMCA</a> &bull;
-  <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">Lapor / Takedown</a>
-</p>
+  **Aplikasi Nonton TV Gratis Indonesia & Live Streaming APK untuk Android dan Android TV**
+
+  <p>
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
+      <img src="./assets/btn-download-v2.svg" alt="Download APK Terbaru" height="50">
+    </a>
+    &nbsp;
+    <a href="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
+      <img src="./assets/btn-web-v2.svg" alt="Buka Website" height="50">
+    </a>
+    &nbsp;
+    <a href="./DISCLAIMER.md">
+      <img src="./assets/btn-disclaimer-v2.svg" alt="Disclaimer dan DMCA" height="50">
+    </a>
+  </p>
+
+  <p>
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-15803d?style=for-the-badge" alt="Versi"></a>
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=1d4ed8" alt="Unduhan"></a>
+    <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-0f172a?style=for-the-badge" alt="Platform">
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=b45309" alt="Stars"></a>
+  </p>
+
+  <p>
+    <a href="#download-resmi">Download</a> &bull;
+    <a href="#fitur-utama">Fitur</a> &bull;
+    <a href="./PANDUAN-INSTALL.md">Panduan Install</a> &bull;
+    <a href="./CHANGELOG.md">Changelog</a> &bull;
+    <a href="./DISCLAIMER.md">Disclaimer &amp; DMCA</a> &bull;
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">Lapor / Takedown</a>
+  </p>
+</div>
 
 ---
 
