@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="184" viewBox="0 0 1200 184" role="img" aria-label="Arsitektur Alur Pemutaran A-Stream TV">
+  <rect width="1200" height="184" rx="4" fill="#090c10" stroke="#243044" stroke-width="2"/>
+  <text x="600" y="30" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1">BAGAIMANA A-STREAM TV BEKERJA (TANPA HOSTING VIDEO &amp; TANPA BOBOL DRM)</text>
+
+  <!-- Box 1: Sumber Pihak Ketiga -->
+  <rect x="40" y="52" width="320" height="104" rx="4" fill="#11161f" stroke="#334155" stroke-width="2"/>
+  <text x="200" y="84" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, Arial, sans-serif" font-size="18" font-weight="800">Sumber Pihak Ketiga</text>
+  <text x="200" y="110" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, Arial, sans-serif" font-size="13">Menyediakan aliran siaran &amp; EPG</text>
+  <text x="200" y="132" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Hak cipta tetap milik penyedia asli</text>
+
+  <!-- Panah 1 -->
+  <line x1="372" y1="104" x2="424" y2="104" stroke="#22c55e" stroke-width="3"/>
+  <polygon points="424,96 438,104 424,112" fill="#22c55e"/>
+
+  <!-- Box 2: A-Stream TV -->
+  <rect x="440" y="52" width="320" height="104" rx="4" fill="#0f1f16" stroke="#22c55e" stroke-width="2"/>
+  <text x="600" y="84" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, Arial, sans-serif" font-size="18" font-weight="800">A-Stream TV (Player)</text>
+  <text x="600" y="110" text-anchor="middle" fill="#bbf7d0" font-family="ui-sans-serif, Arial, sans-serif" font-size="13">Hanya antarmuka pemutar media</text>
+  <text x="600" y="132" text-anchor="middle" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Tidak menyimpan &#183; Tidak meretas DRM</text>
+
+  <!-- Panah 2 -->
+  <line x1="772" y1="104" x2="824" y2="104" stroke="#22c55e" stroke-width="3"/>
+  <polygon points="824,96 838,104 824,112" fill="#22c55e"/>
+
+  <!-- Box 3: Perangkat Pengguna -->
+  <rect x="840" y="52" width="320" height="104" rx="4" fill="#11161f" stroke="#334155" stroke-width="2"/>
+  <text x="1000" y="84" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, Arial, sans-serif" font-size="18" font-weight="800">Perangkat Pengguna</text>
+  <text x="1000" y="110" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, Arial, sans-serif" font-size="13">HP Android, Android TV &amp; STB</text>
+  <text x="1000" y="132" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Pemutaran lokal standar perangkat</text>
+</svg>
