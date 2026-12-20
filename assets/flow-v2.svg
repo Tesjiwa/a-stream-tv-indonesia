@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-label="Alur Kerja A-Stream TV">
+  <!-- Layout 3 baris vertikal agar tajam dan besar di layar HP -->
+  <rect x="2" y="2" width="716" height="416" rx="8" fill="#080c12" stroke="#243044" stroke-width="2"/>
+  <text x="360" y="38" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">ALUR KERJA: TANPA HOSTING &amp; TANPA BOBOL DRM</text>
+
+  <!-- Step 1 -->
+  <rect x="30" y="58" width="660" height="86" rx="6" fill="#101620" stroke="#334155" stroke-width="2"/>
+  <rect x="46" y="77" width="48" height="48" rx="6" fill="#1e293b"/>
+  <text x="70" y="109" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800">01</text>
+  <text x="114" y="96" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="800">Sumber Pihak Ketiga</text>
+  <text x="114" y="126" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Menyediakan aliran siaran &amp; jadwal EPG asli</text>
+
+  <!-- Panah 1 -->
+  <line x1="360" y1="146" x2="360" y2="165" stroke="#22c55e" stroke-width="4"/>
+  <polygon points="348,163 372,163 360,178" fill="#22c55e"/>
+
+  <!-- Step 2 -->
+  <rect x="30" y="180" width="660" height="86" rx="6" fill="#0c1f14" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="46" y="199" width="48" height="48" rx="6" fill="#15803d"/>
+  <text x="70" y="231" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800">02</text>
+  <text x="114" y="218" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="800">A-Stream TV (Pemutar Media)</text>
+  <text x="114" y="248" fill="#bbf7d0" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Hanya antarmuka player &#183; Tidak simpan &amp; tanpa bobol DRM</text>
+
+  <!-- Panah 2 -->
+  <line x1="360" y1="268" x2="360" y2="287" stroke="#22c55e" stroke-width="4"/>
+  <polygon points="348,285 372,285 360,300" fill="#22c55e"/>
+
+  <!-- Step 3 -->
+  <rect x="30" y="302" width="660" height="86" rx="6" fill="#101620" stroke="#334155" stroke-width="2"/>
+  <rect x="46" y="321" width="48" height="48" rx="6" fill="#1e293b"/>
+  <text x="70" y="353" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800">03</text>
+  <text x="114" y="340" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="800">Perangkat Pengguna</text>
+  <text x="114" y="370" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18">Diputar langsung di HP Android, Android TV &amp; STB</text>
+</svg>
