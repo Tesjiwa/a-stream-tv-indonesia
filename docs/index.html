@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A-Stream TV — Aplikasi Nonton TV Gratis Indonesia & Android TV APK</title>
-  <meta name="description" content="Download A-Stream TV v1.0.0-beta.9 APK gratis untuk nonton TV online Indonesia, berita, hiburan, dan live streaming di HP Android & Android TV. Ringan, cepat, jadwal EPG, dukungan HLS/DASH.">
+  <title>A-Stream TV — Aplikasi Nonton TV Gratis Indonesia &amp; Android TV APK</title>
+  <meta name="description" content="Download A-Stream TV v1.0.0-beta.9 APK gratis untuk nonton TV online Indonesia di HP Android dan Android TV. Pemutar media ringan, dukungan HLS/DASH, jadwal EPG, dan multi-slot failover.">
   <meta name="keywords" content="nonton tv gratis, tv online indonesia, aplikasi tv gratis android, apk tv indonesia, iptv indonesia, a-stream tv, live tv android tv, streaming tv tanpa iklan">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="A-Stream TV — Aplikasi Nonton TV Gratis Indonesia APK">
   <meta property="og:description" content="Download A-Stream TV v1.0.0-beta.9 (31.85 MB) gratis untuk Android dan Android TV. Ringan, cepat, mendukung HLS, DASH, dan jadwal EPG.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,36 +27,51 @@
       "price": "0",
       "priceCurrency": "IDR"
     },
-    "description": "Aplikasi nonton TV gratis Indonesia dan pemutar live streaming HLS/DASH untuk HP Android dan Android TV."
+    "description": "Aplikasi pemutar media live streaming untuk nonton TV online Indonesia di HP Android dan Android TV."
   }
   </script>
   <style>
     :root {
-      --bg: #0b0f14;
-      --panel: #141b24;
-      --border: #2a3648;
+      --bg: #090c10;
+      --panel: #11161f;
+      --panel-alt: #0d121a;
+      --border: #243044;
+      --border-strong: #334155;
       --text: #f8fafc;
       --muted: #cbd5e1;
-      --accent: #16a34a;
-      --accent-dark: #15803d;
+      --dim: #94a3b8;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-bright: #22c55e;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, #111722 1px, transparent 1px),
+        linear-gradient(to bottom, #111722 1px, transparent 1px);
+      background-size: 48px 48px;
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 24px 18px 56px;
+    .topbar {
+      background: #0d1117;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -63,83 +79,195 @@
       flex-wrap: wrap;
     }
     .brand {
-      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      color: var(--text);
+      text-decoration: none;
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
+    .brand img { width: 32px; height: 32px; display: block; }
+    .brand span { color: var(--green-bright); }
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    nav a {
       color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--text); }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
     }
     .hero {
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      border-top: 4px solid var(--green);
       border-radius: 4px;
       padding: 28px 24px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .pill-live {
+      background: var(--red);
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .pill-free {
+      background: #14532d;
+      border-color: var(--green-bright);
+      color: #f0fdf4;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: inline-block;
     }
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(26px, 5vw, 38px);
-      line-height: 1.2;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
     }
+    h1 span { color: var(--green-bright); }
     .lead {
       color: var(--muted);
       font-size: 16px;
       margin: 0 0 22px;
-      max-width: 68ch;
+      max-width: 72ch;
+    }
+    .banner-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      background: var(--bg);
+    }
+    .banner-box img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .btn {
       display: inline-block;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 4px;
-      font-weight: 700;
-      font-size: 15px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
       text-decoration: none;
-      border: 1px solid transparent;
+      border: 2px solid transparent;
+      cursor: pointer;
     }
     .btn-primary {
-      background: var(--accent-dark);
+      background: var(--green-dark);
       color: #ffffff;
-      border-color: #22c55e;
+      border-color: var(--green-bright);
     }
-    .btn-primary:hover { background: var(--accent); }
+    .btn-primary:hover { background: var(--green); }
     .btn-secondary {
       background: var(--bg);
       color: var(--text);
-      border-color: var(--border);
+      border-color: var(--border-strong);
     }
     .btn-secondary:hover { border-color: #64748b; }
-    .meta {
-      margin-top: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    .btn-danger {
+      background: #181214;
+      color: #fca5a5;
+      border-color: var(--red);
+    }
+    .btn-danger:hover { background: #261418; }
+    .hash-bar {
+      margin-top: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hash-text {
+      font-family: var(--mono);
       font-size: 12px;
       color: var(--muted);
       word-break: break-all;
     }
+    .copy-btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--green-bright); }
+    .section {
+      margin-top: 24px;
+    }
+    .section-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin: 0 0 12px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
     }
     .card {
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 4px;
       padding: 18px;
     }
+    .card-top-green { border-top: 3px solid var(--green-bright); }
+    .card-top-blue { border-top: 3px solid #3b82f6; }
+    .card-top-amber { border-top: 3px solid #f59e0b; }
+    .card-top-red { border-top: 3px solid var(--red); }
     .card h2 {
       margin: 0 0 8px;
       font-size: 17px;
@@ -149,82 +277,254 @@
       color: var(--muted);
       font-size: 14px;
     }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      background: var(--panel-alt);
+      width: 200px;
+    }
+    td { color: var(--text); }
+    td code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #86efac;
+      word-break: break-all;
+    }
     ol {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       padding-left: 20px;
     }
     ol li { margin-bottom: 6px; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
-      margin-top: 28px;
-      font-size: 13px;
+    .legal-box {
+      background: #141013;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      padding: 22px;
+    }
+    .legal-box h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: #fca5a5;
+    }
+    .legal-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .legal-list li {
+      margin-bottom: 8px;
+      font-size: 14px;
       color: var(--muted);
+    }
+    .legal-list strong { color: var(--text); }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      border-top: 2px solid var(--border);
+      padding-top: 18px;
+      margin-top: 34px;
+      font-size: 13px;
+      color: var(--dim);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
-    footer a { color: #60a5fa; text-decoration: none; }
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">A-Stream TV</div>
-      <div class="badge">Rilis Resmi v1.0.0-beta.9</div>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="./icon.svg" alt="A-Stream TV">
+        <div>A-Stream <span>TV</span></div>
+      </a>
+      <nav>
+        <a href="#fitur">Fitur</a>
+        <a href="#spesifikasi">Spesifikasi</a>
+        <a href="#install">Instalasi</a>
+        <a href="#faq">FAQ</a>
+        <a href="#disclaimer">Disclaimer &amp; DMCA</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="wrap">
     <section class="hero">
-      <h1>Nonton TV Gratis Indonesia di Android &amp; Android TV</h1>
+      <div class="badges">
+        <span class="pill pill-live"><span class="dot"></span> LIVE TV</span>
+        <span class="pill">v1.0.0-beta.9</span>
+        <span class="pill pill-free">GRATIS</span>
+        <span class="pill">31.85 MB</span>
+      </div>
+      <h1>Nonton TV Gratis Indonesia di <span>Android &amp; Android TV</span></h1>
       <p class="lead">
-        Unduh <strong>A-Stream TV</strong> APK resmi untuk menikmati siaran TV online Indonesia, berita, hiburan, dan live streaming secara ringan, cepat, dengan dukungan jadwal EPG serta pemutaran HLS dan DASH.
+        <strong>A-Stream TV</strong> adalah aplikasi pemutar media (<em>media player</em>) ringan untuk mengakses siaran langsung dari berbagai sumber pihak ketiga secara cepat, nyaman, dan rapi di smartphone Android, tablet, Android TV, maupun STB.
       </p>
+      <div class="banner-box">
+        <img src="./banner.svg" alt="Tampilan A-Stream TV">
+      </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">Download APK (31.85 MB)</a>
-        <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia">Lihat Repo GitHub</a>
-        <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">Lapor Channel</a>
+        <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">&#8681; Download APK (31.85 MB)</a>
+        <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia">Repositori GitHub</a>
+        <a class="btn btn-danger" href="#disclaimer">Disclaimer &amp; DMCA</a>
       </div>
-      <div class="meta">
-        File: A-Stream-v1.0.0-beta.9.apk · Diperbarui: 2026-12-20<br>
-        SHA-256: 74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347
-      </div>
-    </section>
-
-    <section class="grid">
-      <div class="card">
-        <h2>Ringan &amp; Praktis</h2>
-        <p>Ukuran ringkas (31.85 MB), langsung jalan di HP Android, tablet, Android TV, Google TV, maupun STB tanpa perlu registrasi berbelit.</p>
-      </div>
-      <div class="card">
-        <h2>HLS, DASH &amp; Multi-Slot</h2>
-        <p>Mendukung format streaming modern, kunci kualitas video, trek audio/subtitle, serta pengurutan otomatis sumber cadangan.</p>
-      </div>
-      <div class="card">
-        <h2>Jadwal Siaran (EPG)</h2>
-        <p>Cek acara yang sedang tayang dan jadwal berikutnya langsung di dalam aplikasi tanpa berpindah halaman.</p>
+      <div class="hash-bar">
+        <div class="hash-text"><strong>SHA-256:</strong> <span id="shaVal">74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347</span></div>
+        <button class="copy-btn" type="button" id="copyBtn">SALIN SHA-256</button>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Cara Pemasangan</h2>
-      <ol>
-        <li>Klik tombol <strong>Download APK</strong> di atas untuk mengunduh <code>A-Stream-v1.0.0-beta.9.apk</code>.</li>
-        <li>Buka file dari File Manager di HP atau transfer ke Android TV / STB.</li>
-        <li>Aktifkan izin instalasi dari sumber tidak dikenal jika diminta sistem.</li>
-        <li>Selesaikan instalasi dan buka <strong>A-Stream TV</strong>.</li>
-      </ol>
+    <section class="section" id="fitur">
+      <div class="section-title">// Fitur Utama</div>
+      <div class="grid">
+        <div class="card card-top-green">
+          <h2>HLS &amp; DASH Adaptif</h2>
+          <p>Mendukung format streaming modern dengan pilihan kualitas video manual, trek audio, dan subtitle di dalam pemutar.</p>
+        </div>
+        <div class="card card-top-blue">
+          <h2>Multi-Slot Failover</h2>
+          <p>Urutan jalur cadangan diatur otomatis agar pemutaran tetap stabil saat salah satu sumber sedang sibuk.</p>
+        </div>
+        <div class="card card-top-amber">
+          <h2>Jadwal Acara (EPG)</h2>
+          <p>Pantau program yang sedang tayang maupun jadwal berikutnya tanpa meninggalkan layar pemutar.</p>
+        </div>
+        <div class="card card-top-red">
+          <h2>HP, TV &amp; STB</h2>
+          <p>Antarmuka tajam dan ringan yang nyaman dioperasikan dengan layar sentuh HP maupun remote Android TV.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="banner-box">
+        <img src="./flow.svg" alt="Alur Kerja A-Stream TV">
+      </div>
+    </section>
+
+    <section class="section" id="spesifikasi">
+      <div class="section-title">// Spesifikasi Rilis Resmi</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Nama File APK</th><td><code>A-Stream-v1.0.0-beta.9.apk</code></td></tr>
+          <tr><th>Versi</th><td>v1.0.0-beta.9</td></tr>
+          <tr><th>Ukuran File</th><td>31.85 MB</td></tr>
+          <tr><th>Tanggal Pembaruan</th><td>2026-12-20</td></tr>
+          <tr><th>Perangkat Didukung</th><td>Smartphone Android, Tablet, Android TV, Google TV, STB</td></tr>
+          <tr><th>Checksums SHA-256</th><td><code>74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347</code></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="section-title">// Cara Pemasangan</div>
+      <div class="card">
+        <ol>
+          <li>Klik tombol <strong>Download APK</strong> di atas untuk mengunduh <code>A-Stream-v1.0.0-beta.9.apk</code>.</li>
+          <li>Buka file melalui File Manager di HP Android, atau kirim ke Android TV / STB memakai <em>Send Files to TV</em>, <em>Downloader</em>, atau flashdisk USB.</li>
+          <li>Aktifkan izin <strong>Instal dari sumber tidak dikenal</strong> bila diminta sistem.</li>
+          <li>Selesaikan instalasi dan buka <strong>A-Stream TV</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-title">// Pertanyaan Umum</div>
+      <details>
+        <summary>Apakah A-Stream TV benar-benar gratis?</summary>
+        <p>Ya, file APK tersedia gratis langsung dari halaman GitHub Releases resmi tanpa biaya langganan.</p>
+      </details>
+      <details>
+        <summary>Apakah aplikasi ini menghosting video atau membobol DRM?</summary>
+        <p>Tidak. A-Stream TV hanya berperan sebagai pemutar media untuk mengakses tautan pihak ketiga. Tidak ada file siaran yang dihosting dan tidak ada tindakan pembobolan atau melewati sistem perlindungan DRM.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara mengajukan penghapusan tautan (DMCA / Takedown)?</summary>
+        <p>Pemilik hak cipta atau perwakilan resmi dapat membuka laporan lewat menu Issues dengan memilih template Pemberitahuan Hak Cipta / Takedown agar referensi segera ditinjau dan dihapus.</p>
+      </details>
+    </section>
+
+    <section class="section" id="disclaimer">
+      <div class="section-title">// Legal &amp; Hak Cipta</div>
+      <div class="legal-box">
+        <h2>Disclaimer, Batasan Tanggung Jawab &amp; DMCA</h2>
+        <ul class="legal-list">
+          <li><strong>Hanya Pemutar Media:</strong> A-Stream TV semata-mata adalah perangkat lunak pemutar media dan antarmuka tautan. Aplikasi bukan stasiun penyiaran, bukan penyedia konten, dan tidak menjual siaran.</li>
+          <li><strong>Tidak Membobol DRM:</strong> Aplikasi <strong>tidak</strong> membobol, meretas, mendekripsi secara tidak sah, mengekstrak kunci ilegal, ataupun melewati sistem perlindungan hak cipta (DRM) layanan mana pun.</li>
+          <li><strong>Tidak Menghosting Konten:</strong> Tidak ada berkas video, audio, atau aliran siaran yang disimpan, direkam, di-mirror, atau dihosting pada repositori ini maupun server pengelola proyek.</li>
+          <li><strong>Sumber Pihak Ketiga:</strong> Seluruh tautan aliran, metadata, jadwal (EPG), logo, dan merek dagang disediakan oleh serta menjadi hak milik masing-masing pihak ketiga terkait.</li>
+          <li><strong>Independen &amp; Tanpa Afiliasi:</strong> Aplikasi ini tidak berafiliasi dengan, disponsori oleh, atau mewakili stasiun TV, jaringan penyiaran, atau platform resmi mana pun.</li>
+          <li><strong>Tanggung Jawab Pengguna:</strong> Pengguna bertanggung jawab penuh mematuhi hukum hak cipta dan regulasi penyiaran yang berlaku di wilayah masing-masing.</li>
+          <li><strong>Notice &amp; Takedown:</strong> Pemilik hak cipta dapat mengajukan penghapusan referensi melalui <a style="color:#fca5a5;font-weight:700" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/issues/new/choose">template DMCA di Issues</a> beserta bukti kewenangan. Naskah lengkap tersedia di <a style="color:#93c5fd" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/DISCLAIMER.md">DISCLAIMER.md</a>.</li>
+        </ul>
+      </div>
     </section>
 
     <footer>
-      <div>&copy; 2026 A-Stream TV · Pengembang @tobe_why</div>
+      <div>&copy; 2026 Proyek A-Stream TV</div>
       <div>
-        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/PANDUAN-INSTALL.md">Panduan</a> ·
-        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/CHANGELOG.md">Changelog</a> ·
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/PANDUAN-INSTALL.md">Panduan</a> &bull;
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/CHANGELOG.md">Changelog</a> &bull;
+        <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/SECURITY.md">Keamanan</a> &bull;
         <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/blob/main/DISCLAIMER.md">Disclaimer</a>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('copyBtn');
+      var el = document.getElementById('shaVal');
+      if (!btn || !el) return;
+      btn.addEventListener('click', function() {
+        var txt = el.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function() {
+            btn.textContent = 'TERSALIN';
+            setTimeout(function() { btn.textContent = 'SALIN SHA-256'; }, 1600);
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
