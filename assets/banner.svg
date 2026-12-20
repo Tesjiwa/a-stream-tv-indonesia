@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="A-Stream TV">
+  <rect width="1200" height="360" fill="#090c10"/>
+  <!-- Gridlines teknis tipis -->
+  <g stroke="#151d28" stroke-width="1">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="150" y1="0" x2="150" y2="360"/>
+    <line x1="300" y1="0" x2="300" y2="360"/>
+    <line x1="450" y1="0" x2="450" y2="360"/>
+    <line x1="600" y1="0" x2="600" y2="360"/>
+    <line x1="750" y1="0" x2="750" y2="360"/>
+    <line x1="900" y1="0" x2="900" y2="360"/>
+    <line x1="1050" y1="0" x2="1050" y2="360"/>
+  </g>
+  <!-- Garis aksen atas & frame luar tajam -->
+  <rect x="0" y="0" width="1200" height="5" fill="#16a34a"/>
+  <rect x="1" y="1" width="1198" height="358" fill="none" stroke="#243044" stroke-width="2"/>
+  <!-- Sisi Kiri: Identitas -->
+  <g transform="translate(64, 58)">
+    <!-- Badge LIVE -->
+    <rect x="0" y="0" width="116" height="30" rx="3" fill="#dc2626"/>
+    <circle cx="18" cy="15" r="5" fill="#ffffff"/>
+    <text x="32" y="20" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1">LIVE TV</text>
+    <!-- Badge Versi -->
+    <rect x="128" y="0" width="160" height="30" rx="3" fill="#111824" stroke="#2a3950" stroke-width="1.5"/>
+    <text x="208" y="20" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">v1.0.0-beta.9</text>
+    <!-- Badge Gratis -->
+    <rect x="300" y="0" width="96" height="30" rx="3" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="348" y="20" text-anchor="middle" fill="#f0fdf4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">GRATIS</text>
+
+    <!-- Judul Utama -->
+    <text x="0" y="114" fill="#f8fafc" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1">A-Stream <tspan fill="#22c55e">TV</tspan></text>
+    <text x="0" y="158" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Pemutar Live Streaming TV Indonesia untuk Android &amp; Android TV</text>
+    <text x="0" y="190" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">Antarmuka ringan  &#183;  Jadwal EPG  &#183;  HLS &amp; DASH Adaptif  &#183;  Multi-Slot Failover</text>
+
+    <!-- Strip Spesifikasi -->
+    <rect x="0" y="218" width="560" height="36" rx="3" fill="#11161f" stroke="#243044" stroke-width="1.5"/>
+    <text x="16" y="241" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">ANDROID APK   |   31.85 MB   |   TANPA REGISTRASI   |   SIAP TV &amp; STB</text>
+  </g>
+
+  <!-- Sisi Kanan: Mockup Frame TV Geometris Tajam -->
+  <g transform="translate(790, 56)">
+    <rect x="0" y="0" width="346" height="222" rx="6" fill="#11161f" stroke="#334155" stroke-width="2"/>
+    <!-- Bar atas layar -->
+    <rect x="0" y="0" width="346" height="30" rx="4" fill="#182130"/>
+    <rect x="0" y="22" width="346" height="8" fill="#182130"/>
+    <circle cx="18" cy="15" r="4" fill="#dc2626"/>
+    <circle cx="34" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="50" cy="15" r="4" fill="#22c55e"/>
+    <text x="330" y="19" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">HD &#183; LIVE</text>
+    <!-- Area layar pemutar -->
+    <rect x="14" y="44" width="212" height="128" rx="3" fill="#090c10" stroke="#1f2937" stroke-width="1.5"/>
+    <polygon points="104,88 104,128 139,108" fill="#22c55e"/>
+    <rect x="22" y="52" width="46" height="16" rx="2" fill="#dc2626"/>
+    <text x="45" y="64" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700">ON AIR</text>
+    <rect x="22" y="152" width="196" height="6" rx="1" fill="#1e293b"/>
+    <rect x="22" y="152" width="128" height="6" rx="1" fill="#22c55e"/>
+    <!-- Panel daftar channel samping -->
+    <rect x="236" y="44" width="96" height="28" rx="2" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="246" y="62" fill="#f0fdf4" font-family="ui-sans-serif, Arial, sans-serif" font-size="10" font-weight="700">Nasional</text>
+    <rect x="236" y="77" width="96" height="28" rx="2" fill="#182130" stroke="#2a3950" stroke-width="1"/>
+    <text x="246" y="95" fill="#cbd5e1" font-family="ui-sans-serif, Arial, sans-serif" font-size="10">Berita HD</text>
+    <rect x="236" y="110" width="96" height="28" rx="2" fill="#182130" stroke="#2a3950" stroke-width="1"/>
+    <text x="246" y="128" fill="#cbd5e1" font-family="ui-sans-serif, Arial, sans-serif" font-size="10">Olahraga</text>
+    <rect x="236" y="143" width="96" height="28" rx="2" fill="#182130" stroke="#2a3950" stroke-width="1"/>
+    <text x="246" y="161" fill="#cbd5e1" font-family="ui-sans-serif, Arial, sans-serif" font-size="10">Hiburan</text>
+    <!-- Strip jadwal EPG bawah -->
+    <rect x="14" y="182" width="318" height="26" rx="2" fill="#0d131d" stroke="#243044" stroke-width="1"/>
+    <text x="24" y="199" fill="#22c55e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">EPG</text>
+    <text x="58" y="199" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Tayang Sekarang &#183; Jadwal Berikutnya</text>
+    <!-- Kaki TV -->
+    <rect x="138" y="222" width="70" height="10" fill="#243044"/>
+    <rect x="108" y="232" width="130" height="8" rx="2" fill="#334155"/>
+  </g>
+</svg>
