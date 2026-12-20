@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Tesjiwa.github.io/a-stream-tv-indonesia/sitemap.xml
