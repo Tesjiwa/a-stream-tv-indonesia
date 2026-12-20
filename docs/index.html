@@ -53,6 +53,8 @@
       --blue-hi: #2563eb;
       --blue-dark: #1455b3;
       --blue-deep: #0e3d85;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
       --live: #e11d48;
       --live-dark: #be123c;
       --gold: #f59e0b;
@@ -140,6 +142,10 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
     @keyframes wordIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -148,7 +154,7 @@
       0% { transform: translateY(-6px); opacity: 0; }
       14% { opacity: 0.7; }
       86% { opacity: 0.7; }
-      100% { transform: translateY(210px); opacity: 0; }
+      100% { transform: translateY(230px); opacity: 0; }
     }
     @keyframes dotTravelY {
       0% { transform: translateY(-6px); opacity: 0; }
@@ -783,7 +789,7 @@
     }
     .trust-strip svg { color: var(--blue); flex-shrink: 0; }
 
-    /* ========== INTERACTIVE SHOWCASE (HP ANDROID & SMART TV LEANBACK) ========== */
+    /* ========== INTERACTIVE SHOWCASE (HP ANDROID & SMART TV / STB 16:9) ========== */
     .showcase-wrap {
       animation: heroEnter 0.72s var(--ease) 0.2s both;
     }
@@ -913,7 +919,7 @@
       padding: 8px 0 6px;
     }
     .player-center.swap,
-    .tv-live-center.swap {
+    .tv-video-center.swap {
       animation: stageFade 0.35s var(--ease) both;
     }
     .radar-wrap {
@@ -1321,7 +1327,7 @@
       font-weight: 700;
     }
 
-    /* ========== VIEW 2: SMART TV WIDESCREEN LEANBACK UI ========== */
+    /* ========== VIEW 2: SMART TV / STB 16:9 LANDSCAPE SIMULATOR ========== */
     .tv-unit {
       animation: stageFade 0.35s var(--ease) both;
     }
@@ -1332,37 +1338,53 @@
       overflow: hidden;
       box-shadow: 0 10px 0 #cbd9ed;
     }
-    .tv-osd-grid {
-      display: grid;
-      grid-template-columns: 1.32fr 1fr;
-      min-height: 256px;
-      background: #080d18;
-    }
-    /* Sisi Kiri TV: Live Broadcast + Bottom EPG OSD Banner */
-    .tv-live-pane {
+    /* Layar TV Landscape 16:9 */
+    .tv-screen {
       position: relative;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #0b1222;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 218px;
+      background: #090e1a;
       overflow: hidden;
+      user-select: none;
     }
-    .tv-live-top {
-      position: relative;
-      z-index: 3;
+    .tv-screen.zoom-mode .tv-video-center {
+      transform: scale(1.14);
+    }
+    .tv-screen.orig-mode .tv-video-center {
+      transform: scale(0.9);
+    }
+
+    /* Top Bar inside 16:9 TV */
+    .tv-top-hud {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 4;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
     }
-    .tv-badge-row {
+    .tv-hud-left {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
-    .tv-live-pill {
+    .tv-pip-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #141c2e;
+      border: 1px solid #2b3a59;
+      color: #93c5fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tv-live-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -1374,214 +1396,619 @@
       font-size: 9px;
       font-weight: 900;
     }
-    .tv-live-pill i {
+    .tv-live-tag i {
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: #ffffff;
       animation: badgeBlink 1s infinite;
     }
-    .tv-res-pill {
+    .tv-spec-tag {
       padding: 2px 6px;
       border-radius: 4px;
-      background: var(--blue);
-      color: #ffffff;
+      background: #141c2e;
+      border: 1px solid #2b3a59;
+      color: #93c5fd;
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
     }
-    .tv-clock-pill {
+    .tv-top-clock {
       font-family: var(--mono);
       font-size: 9.5px;
       font-weight: 800;
-      color: #93c5fd;
+      color: #cbd5e1;
+      background: #141c2e;
+      border: 1px solid #2b3a59;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
-    .tv-live-center {
-      position: relative;
-      z-index: 3;
+
+    /* Center Broadcast Radar Stage */
+    .tv-video-center {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 6px 0;
+      padding: 12px;
+      transition: transform 0.25s var(--ease);
     }
     .tv-radar {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 4px;
     }
-    .tv-radar .radar-ring {
-      inset: 3px;
-    }
+    .tv-radar .radar-ring { inset: 3px; }
     .tv-radar img {
       position: relative;
       z-index: 2;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       background: #141e33;
       border: 1.5px solid #3b82f6;
       padding: 4px;
       object-fit: contain;
     }
-    .tv-ch-big {
-      font-size: 14px;
+    .tv-bg-title {
+      font-size: 13px;
       font-weight: 900;
-      color: #ffffff;
-      line-height: 1.15;
+      color: #e2e8f0;
+      letter-spacing: 0.2px;
     }
-    .tv-ch-meta {
+    .tv-bg-sub {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #60a5fa;
+    }
+
+    /* Bottom-Left Watermark (matching real Android TV screenshot) */
+    .tv-watermark {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .tv-watermark img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+    }
+    .tv-watermark span {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      letter-spacing: 0.2px;
+    }
+
+    /* Toast feedback inside TV */
+    .tv-toast {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: #0f172a;
+      border: 1.5px solid var(--blue);
+      color: #ffffff;
       font-family: var(--mono);
       font-size: 9.5px;
-      color: #93c5fd;
-      margin-top: 2px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease);
     }
-    /* Bottom TV OSD EPG Card */
-    .tv-epg-osd {
-      position: relative;
-      z-index: 3;
-      background: #111a2e;
-      border: 1.5px solid #26395e;
-      border-left: 3.5px solid var(--blue);
-      border-radius: 8px;
-      padding: 7px 8px;
+    .tv-toast.show { opacity: 1; }
+
+    /* OVERLAY 1: OSD INFO BANNER (matching screenshot 2 with green border & prev/next channels) */
+    .tv-osd-layer {
+      position: absolute;
+      left: 10px;
+      right: 104px;
+      bottom: 24px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: stageFade 0.25s var(--ease) both;
     }
-    .tv-epg-top {
+    .tv-osd-layer.hidden,
+    .tv-drawer-layer.hidden,
+    .tv-settings-layer.hidden {
+      display: none;
+    }
+    .tv-adj-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    .tv-epg-top span:first-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tv-epg-top span:last-child {
-      color: #60a5fa;
-      font-family: var(--mono);
-      font-size: 9px;
-      flex-shrink: 0;
-    }
-    .tv-epg-bar {
-      height: 4px;
-      background: #1f2f4d;
-      border-radius: 99px;
-      margin: 5px 0 4px;
-      overflow: hidden;
-    }
-    .tv-epg-bar i {
-      display: block;
-      height: 100%;
-      background: var(--blue);
-      border-radius: 99px;
-      transition: width 0.4s var(--ease);
-    }
-    .tv-epg-next {
-      font-family: var(--mono);
-      font-size: 9px;
+      gap: 6px;
+      padding-left: 8px;
+      font-size: 9.5px;
       color: #94a3b8;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    /* Sisi Kanan TV: Android TV Leanback Channel Drawer dengan Focus Ring */
-    .tv-side-drawer {
-      background: #0a101f;
-      border-left: 1.5px solid #1e2d4a;
-      padding: 8px 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .tv-adj-row b {
+      font-family: var(--mono);
+      color: #60a5fa;
+      font-weight: 900;
     }
-    .tv-drawer-hdr {
+    .tv-adj-row strong {
+      color: #e2e8f0;
+      font-weight: 800;
+    }
+    .tv-focus-card {
+      background: #0f1624;
+      border: 2px solid var(--emerald);
+      border-radius: 10px;
+      padding: 7px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 4px 4px;
-      border-bottom: 1px solid #1b2842;
-      font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 800;
-      color: #93c5fd;
-      letter-spacing: 0.4px;
+      gap: 8px;
     }
-    .tv-ch-list {
+    .tv-fc-left {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
       flex: 1;
-      justify-content: center;
     }
-    .tv-ch-item {
+    .tv-fc-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tv-fc-info { min-width: 0; flex: 1; }
+    .tv-fc-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tv-fc-num {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #1e293b;
+      color: #93c5fd;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .tv-fc-name {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tv-fc-country {
+      display: none;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 8px;
+      font-weight: 700;
+    }
+    .tv-fc-prog {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .tv-fc-bar-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 7px;
-      border-radius: 7px;
-      background: #11192c;
-      border: 1.5px solid #1d2b47;
-      color: #cbd5e1;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
+      margin-top: 3px;
     }
-    .tv-ch-item:hover {
-      border-color: #3b82f6;
-      background: #16223b;
+    .tv-fc-bar {
+      flex: 1;
+      height: 3.5px;
+      border-radius: 99px;
+      background: #1e293b;
+      overflow: hidden;
     }
-    /* Android TV D-Pad Focus Ring */
-    .tv-ch-item.focused {
-      background: var(--blue);
-      border: 2px solid #ffffff;
-      color: #ffffff;
-      transform: scale(1.02);
+    .tv-fc-bar i {
+      display: block;
+      height: 100%;
+      background: var(--emerald);
     }
-    .tv-ch-num {
+    .tv-fc-rem {
       font-family: var(--mono);
+      font-size: 8.5px;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+    .tv-fc-next {
+      font-size: 8.5px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .tv-fc-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .tv-srv-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+      font-size: 8.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+    }
+    .tv-srv-meta {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: #94a3b8;
+    }
+
+    /* OVERLAY 2: RIGHT CHANNEL DRAWER (matching screenshot 1) */
+    .tv-drawer-layer {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      bottom: 6px;
+      width: 53%;
+      max-width: 248px;
+      z-index: 9;
+      background: #101624;
+      border: 1.5px solid #273552;
+      border-radius: 11px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      animation: slideInRight 0.22s var(--ease) both;
+    }
+    .tv-drw-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .tv-drw-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 9.5px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .tv-drw-brand img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+    }
+    .tv-drw-cat {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #1b253b;
+      border: 1px solid #2d3e61;
+      color: #e2e8f0;
+      font-size: 8px;
+      font-weight: 800;
+    }
+    .tv-drw-now {
+      background: #161f33;
+      border: 1px solid #2a3a5c;
+      border-radius: 8px;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .tv-drw-now-main { min-width: 0; flex: 1; }
+    .tv-drw-now-title {
+      font-size: 10px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tv-drw-now-sub {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 8px;
+      color: #94a3b8;
+    }
+    .tv-drw-src-badge {
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 7.5px;
+    }
+    .tv-drw-now-num {
+      font-family: var(--mono);
+      font-size: 14px;
       font-weight: 900;
       color: #60a5fa;
       flex-shrink: 0;
     }
-    .tv-ch-item.focused .tv-ch-num { color: #dbeafe; }
-    .tv-ch-label {
-      font-size: 11px;
+    .tv-drw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .tv-drw-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      background: #151d2e;
+      border: 1.5px solid transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    /* Solid blue + white focus outline just like screenshot 1 */
+    .tv-drw-row.focused {
+      background: var(--blue);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    .tv-drw-rnum {
+      font-family: var(--mono);
+      font-size: 8.5px;
       font-weight: 800;
-      line-height: 1.15;
+      color: #94a3b8;
+      width: 14px;
+      flex-shrink: 0;
+    }
+    .tv-drw-row.focused .tv-drw-rnum { color: #dbeafe; }
+    .tv-drw-rico {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: var(--mono);
+      font-size: 7.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tv-drw-rinfo { min-width: 0; flex: 1; }
+    .tv-drw-rname {
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      flex: 1;
     }
-    .tv-eq {
+    .tv-drw-repg {
+      font-size: 7.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tv-drw-row.focused .tv-drw-repg { color: #e0f2fe; }
+    .tv-drw-eq {
       display: none;
       align-items: flex-end;
       gap: 1.5px;
-      height: 11px;
+      height: 10px;
       flex-shrink: 0;
     }
-    .tv-ch-item.focused .tv-eq { display: inline-flex; }
-    .tv-eq span {
-      width: 2.5px;
+    .tv-drw-row.focused .tv-drw-eq { display: inline-flex; }
+    .tv-drw-eq span {
+      width: 2px;
       height: 100%;
       background: #ffffff;
       border-radius: 1px;
-      transform-origin: bottom;
       animation: eqMini 0.85s ease-in-out infinite;
     }
-    .tv-eq span:nth-child(2) { animation-delay: 0.2s; }
-    .tv-eq span:nth-child(3) { animation-delay: 0.35s; }
+    .tv-drw-eq span:nth-child(2) { animation-delay: 0.2s; }
+    .tv-drw-eq span:nth-child(3) { animation-delay: 0.35s; }
+    .tv-drw-hint {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      color: #94a3b8;
+      text-align: center;
+      padding-top: 2px;
+      border-top: 1px solid #1f2c47;
+    }
 
-    /* Chin & Kaki Smart TV + Remote D-Pad Controls */
+    /* OVERLAY 3: PENGATURAN (SETTINGS) MENU */
+    .tv-settings-layer {
+      position: absolute;
+      top: 10px;
+      right: 104px;
+      width: min(64%, 250px);
+      z-index: 9;
+      background: #101624;
+      border: 2px solid var(--blue);
+      border-radius: 11px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      animation: stageFade 0.22s var(--ease) both;
+    }
+    .tv-set-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 900;
+      color: #93c5fd;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #1f2d4a;
+    }
+    .tv-set-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tv-set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: #161f33;
+      border: 1.5px solid #243352;
+      color: #cbd5e1;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tv-set-row.focused {
+      background: var(--blue);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    .tv-set-val {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #0d1321;
+      color: #60a5fa;
+      flex-shrink: 0;
+    }
+    .tv-set-row.focused .tv-set-val {
+      background: #ffffff;
+      color: var(--blue-dark);
+    }
+    .tv-set-hint {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* ON-SCREEN CIRCULAR D-PAD REMOTE (bottom-right inside TV like screenshot 2) */
+    .tv-osd-remote {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .dpad-wheel {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #141c2c;
+      border: 2px solid #334155;
+    }
+    .dp-dir {
+      position: absolute;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: var(--sans);
+      font-size: 6.5px;
+      font-weight: 800;
+      line-height: 1.05;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .dp-dir:hover { color: #60a5fa; }
+    .dp-up { top: 3px; left: 50%; transform: translateX(-50%); }
+    .dp-down { bottom: 3px; left: 50%; transform: translateX(-50%); }
+    .dp-left { left: 4px; top: 50%; transform: translateY(-50%); }
+    .dp-right { right: 3px; top: 50%; transform: translateY(-50%); font-size: 5.8px; }
+    .dp-ok {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0d1321;
+      border: 2px solid var(--blue);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 7px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .dp-ok:hover { background: var(--blue); }
+    .dp-ok small { font-size: 5px; color: #93c5fd; }
+    .dp-back-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #141c2c;
+      border: 1.5px solid #334155;
+      color: #e2e8f0;
+      font-size: 7px;
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+      cursor: pointer;
+    }
+    .dp-back-pill:hover { border-color: var(--blue); color: #ffffff; }
+
+    /* Chin & Kaki Smart TV + Bar Remote Bawah */
     .tv-chin {
       background: #0d1321;
       border-top: 1px solid #1e293b;
@@ -1599,8 +2026,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #3b82f6;
-      box-shadow: 0 0 6px #3b82f6;
+      background: var(--emerald);
     }
     .tv-stand-neck {
       margin: 0 auto;
@@ -1615,36 +2041,42 @@
       border-radius: 3px;
       background: var(--navy);
     }
-    .dpad-bar {
+    .remote-deck {
       margin-top: 12px;
       display: grid;
-      grid-template-columns: 1fr 1.2fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 7px;
     }
-    .dpad-btn {
-      padding: 9px 8px;
+    .rm-btn {
+      padding: 9px 6px;
       border-radius: 9px;
       background: #ffffff;
       border: 1.5px solid var(--line-strong);
       color: var(--navy);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 3px 0 #dce5f3;
       transition: transform 0.14s var(--ease), border-color 0.14s var(--ease), color 0.14s var(--ease);
     }
-    .dpad-btn:hover {
+    .rm-btn:hover {
       border-color: var(--blue);
       color: var(--blue);
     }
-    .dpad-btn:active {
+    .rm-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #dce5f3;
     }
-    .dpad-btn.ok {
+    .rm-btn.ok {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--blue-deep);
+    }
+    .rm-btn.navy {
       background: var(--navy);
-      border-color: var(--navy);
+      border-color: var(--navy-2);
       color: #ffffff;
       box-shadow: 0 3px 0 #020617;
     }
@@ -2221,9 +2653,13 @@
         justify-content: space-between;
       }
       .mode-pills { width: auto; }
-      .tv-osd-grid { min-height: 292px; }
-      .tv-ch-big { font-size: 17px; }
-      .tv-ch-label { font-size: 12px; }
+      .tv-fc-country { display: inline-block; }
+      .tv-osd-layer { right: 120px; bottom: 26px; }
+      .dpad-wheel { width: 98px; height: 98px; }
+      .dp-dir { font-size: 7.5px; }
+      .dp-right { font-size: 6.5px; }
+      .dp-ok { width: 34px; height: 34px; font-size: 8px; }
+      .dp-back-pill { font-size: 7.5px; padding: 4px 9px; }
       .kpi-grid { grid-template-columns: repeat(4, 1fr); }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2240,12 +2676,11 @@
       .nav { display: flex; }
       .hero {
         padding: 44px 0 36px;
-        grid-template-columns: 1.02fr 0.98fr;
-        gap: 38px;
+        grid-template-columns: 0.96fr 1.04fr;
+        gap: 36px;
       }
       .emblem-stage { width: 96px; height: 96px; }
       .emblem-box { width: 72px; height: 72px; }
-      .tv-osd-grid { min-height: 316px; }
       .feature-grid { grid-template-columns: repeat(3, 1fr); }
       .flow-grid {
         grid-template-columns: 1fr 48px 1fr 48px 1fr;
@@ -2431,7 +2866,7 @@
         </h1>
 
         <p class="hero-desc">
-          <strong>A-Stream TV</strong> adalah pemutar media ringan untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara cepat, rapi, dan tanpa registrasi—punya antarmuka khusus sentuh <strong>HP Android</strong> sekaligus tampilan widescreen <strong>Android TV / STB</strong>.
+          <strong>A-Stream TV</strong> adalah pemutar media ringan untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara cepat, rapi, dan tanpa registrasi—punya antarmuka sentuh <strong>HP Android</strong> sekaligus tampilan landscape <strong>Android TV / STB</strong> dengan navigasi remote.
         </p>
 
         <div class="hero-actions" id="heroCta">
@@ -2449,13 +2884,13 @@
         </div>
       </div>
 
-      <!-- PRATINJAU INTERAKTIF: HP ANDROID & SMART TV LEANBACK -->
+      <!-- PRATINJAU INTERAKTIF: HP ANDROID & SMART TV / STB 16:9 -->
       <div class="showcase-wrap" id="preview">
         <div class="mode-switch">
           <div class="mode-label"><span class="mode-dot"></span> Tampilan Aplikasi</div>
           <div class="mode-pills" role="tablist" aria-label="Pilih mode tampilan">
             <button type="button" class="mode-btn active" data-mode="phone">HP Android</button>
-            <button type="button" class="mode-btn" data-mode="tv">Smart TV</button>
+            <button type="button" class="mode-btn" data-mode="tv">Smart TV / STB</button>
           </div>
         </div>
 
@@ -2535,54 +2970,129 @@
           </div>
         </div>
 
-        <!-- 2. MODE SMART TV WIDESCREEN LEANBACK UI -->
+        <!-- 2. MODE SMART TV / STB 16:9 LANDSCAPE + REMOTE D-PAD + PENGATURAN -->
         <div class="tv-unit hidden" id="tvView">
           <div class="tv-bezel">
-            <div class="tv-osd-grid">
-              <!-- Layar Siaran Utama + EPG OSD Bawah -->
-              <div class="tv-live-pane">
-                <div class="player-scan"></div>
+            <div class="tv-screen" id="tvScreen">
+              <div class="player-scan"></div>
 
-                <div class="tv-live-top">
-                  <div class="tv-badge-row">
-                    <span class="tv-live-pill"><i></i> LIVE</span>
-                    <span class="tv-res-pill" id="tvResPill">1080p • HLS</span>
-                  </div>
-                  <span class="tv-clock-pill" id="tvClock">00:00</span>
+              <!-- Top HUD -->
+              <div class="tv-top-hud">
+                <div class="tv-hud-left">
+                  <span class="tv-pip-ico" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="7" height="5" fill="currentColor"/></svg>
+                  </span>
+                  <span class="tv-live-tag"><i></i> LIVE</span>
+                  <span class="tv-spec-tag" id="tvSpecTag">1080p • 16:9 Fit</span>
+                </div>
+                <span class="tv-top-clock" id="tvClock">00:00</span>
+              </div>
+
+              <!-- Toast Feedback -->
+              <div class="tv-toast" id="tvToast">Sumber 1/2 Aktif</div>
+
+              <!-- Broadcast Video Center -->
+              <div class="tv-video-center" id="tvVideoCenter">
+                <div class="tv-radar">
+                  <div class="radar-ring"></div>
+                  <div class="radar-ring r2"></div>
+                  <img src="./logo.png" alt="A-Stream TV">
+                </div>
+                <div class="tv-bg-title" id="tvBgTitle">Nasional 1 HD</div>
+                <div class="tv-bg-sub" id="tvBgSub">CH 01 • Sumber 1/2 • HLS</div>
+              </div>
+
+              <!-- Corner Watermark (Bottom-Left) -->
+              <div class="tv-watermark" aria-hidden="true">
+                <img src="./logo.png" alt="">
+                <span>a-stream</span>
+              </div>
+
+              <!-- LAYER A: OSD INFO STACK (Emerald Focus Card + Prev/Next Channel) -->
+              <div class="tv-osd-layer" id="tvOsdLayer">
+                <div class="tv-adj-row" id="tvPrevLine">
+                  <b>05</b> <strong>Keluarga TV</strong> <span>15:00 • Acara Santai</span>
                 </div>
 
-                <div class="tv-live-center" id="tvLiveCenter">
-                  <div class="tv-radar">
-                    <div class="radar-ring"></div>
-                    <div class="radar-ring r2"></div>
-                    <img src="./logo.png" alt="A-Stream TV">
+                <div class="tv-focus-card">
+                  <div class="tv-fc-left">
+                    <div class="tv-fc-ico" id="tvFcIco">NS1</div>
+                    <div class="tv-fc-info">
+                      <div class="tv-fc-head">
+                        <span class="tv-fc-num" id="tvFcNum">01</span>
+                        <span class="tv-fc-name" id="tvFcName">Nasional 1 HD</span>
+                        <span class="tv-fc-country">Indonesia</span>
+                      </div>
+                      <div class="tv-fc-prog" id="tvFcProg">14:00 • Program Utama</div>
+                      <div class="tv-fc-bar-row">
+                        <div class="tv-fc-bar"><i id="tvFcBar" style="width:68%"></i></div>
+                        <span class="tv-fc-rem" id="tvFcRem">sisa 20 mnt</span>
+                      </div>
+                      <div class="tv-fc-next" id="tvFcNext">Berikutnya: 15:00 • Siaran Sore</div>
+                    </div>
                   </div>
-                  <div class="tv-ch-big" id="tvChBig">Nasional 1 HD</div>
-                  <div class="tv-ch-meta" id="tvChMeta">CH 01 • Sumber 1/2</div>
+                  <div class="tv-fc-right">
+                    <button type="button" class="tv-srv-pill" id="tvSrvPill">Tersedia 2 server</button>
+                    <span class="tv-srv-meta" id="tvSrvMeta">Sumber 1/2 • 1080p</span>
+                  </div>
                 </div>
 
-                <div class="tv-epg-osd">
-                  <div class="tv-epg-top">
-                    <span id="tvEpgNow">14:00 • Program Utama</span>
-                    <span id="tvEpgRemain">sisa 20 mnt</span>
-                  </div>
-                  <div class="tv-epg-bar"><i id="tvEpgProg" style="width:68%"></i></div>
-                  <div class="tv-epg-next" id="tvEpgNext">Berikutnya: Tayangan Sore • EPG</div>
+                <div class="tv-adj-row" id="tvNextLine">
+                  <b>02</b> <strong>Berita 24/7</strong> <span>15:00 • Laporan Terkini</span>
                 </div>
               </div>
 
-              <!-- Panel Channel Android TV dengan Focus Ring -->
-              <div class="tv-side-drawer">
-                <div class="tv-drawer-hdr">
-                  <span>INDONESIA</span>
-                  <span id="tvIdxLabel">1/5</span>
+              <!-- LAYER B: RIGHT CHANNEL LIST DRAWER (toggled by ◀ LIST CH) -->
+              <div class="tv-drawer-layer hidden" id="tvDrawerLayer">
+                <div class="tv-drw-top">
+                  <div class="tv-drw-brand">
+                    <img src="./logo.png" alt="">
+                    <span>a-stream</span>
+                  </div>
+                  <span class="tv-drw-cat">Indonesia 100+ &#9662;</span>
                 </div>
-                <div class="tv-ch-list" id="tvChList"></div>
+
+                <div class="tv-drw-now">
+                  <div class="tv-drw-now-main">
+                    <div class="tv-drw-now-title" id="tvDrwNowTitle">Nasional 1 HD</div>
+                    <div class="tv-drw-now-sub">
+                      <span>2 sumber</span>
+                      <span class="tv-drw-src-badge" id="tvDrwSrcBadge">Sumber 1/2 &#9662;</span>
+                    </div>
+                  </div>
+                  <div class="tv-drw-now-num" id="tvDrwNowNum">1</div>
+                </div>
+
+                <div class="tv-drw-list" id="tvDrwList"></div>
+
+                <div class="tv-drw-hint">OK: putar &#8226; &#9650;&#9660; pindah &#8226; &#9654; tutup</div>
+              </div>
+
+              <!-- LAYER C: PENGATURAN OVERLAY (toggled by ▶ PENGATURAN) -->
+              <div class="tv-settings-layer hidden" id="tvSettingsLayer">
+                <div class="tv-set-hdr">
+                  <span>PENGATURAN TV</span>
+                  <span>OK: UBAH</span>
+                </div>
+                <div class="tv-set-list" id="tvSetList"></div>
+                <div class="tv-set-hint">&#9650;&#9660; pilih &#8226; OK ubah &#8226; &#9664; / Back tutup</div>
+              </div>
+
+              <!-- ON-SCREEN CIRCULAR D-PAD REMOTE (Bottom-Right inside TV) -->
+              <div class="tv-osd-remote" aria-label="Remote D-Pad di layar TV">
+                <div class="dpad-wheel">
+                  <button type="button" class="dp-dir dp-up" data-dpad="up" title="Channel / Naik">&#9650;<br>Channel</button>
+                  <button type="button" class="dp-dir dp-left" data-dpad="left" title="Daftar Saluran">&#9664; LIST CH</button>
+                  <button type="button" class="dp-ok" data-dpad="ok" title="OK / Pilih">OK<small>PILIH</small></button>
+                  <button type="button" class="dp-dir dp-right" data-dpad="right" title="Pengaturan">PENGATURAN &#9654;</button>
+                  <button type="button" class="dp-dir dp-down" data-dpad="down" title="Channel / Turun">Channel<br>&#9660;</button>
+                </div>
+                <button type="button" class="dp-back-pill" data-dpad="back">&#8617; Back (Kembali)</button>
               </div>
             </div>
 
             <div class="tv-chin">
-              <span>A-STREAM ANDROID TV</span>
+              <span>A-STREAM ANDROID TV / STB</span>
               <span class="tv-led" aria-hidden="true"></span>
             </div>
           </div>
@@ -2590,11 +3100,14 @@
           <div class="tv-stand-neck"></div>
           <div class="tv-stand-foot"></div>
 
-          <!-- Tombol Remote D-Pad Interaktif -->
-          <div class="dpad-bar" aria-label="Kontrol remote TV">
-            <button type="button" class="dpad-btn" id="tvPrevBtn">&#9650; CH-</button>
-            <button type="button" class="dpad-btn ok" id="tvSrcBtn">SUMBER 1/2</button>
-            <button type="button" class="dpad-btn" id="tvNextBtn">&#9660; CH+</button>
+          <!-- Tombol Remote Cepat Bawah (Nyaman untuk Jempol di HP) -->
+          <div class="remote-deck" aria-label="Tombol remote cepat">
+            <button type="button" class="rm-btn" data-dpad="left">&#9664; LIST CH</button>
+            <button type="button" class="rm-btn" data-dpad="up">&#9650; CH-</button>
+            <button type="button" class="rm-btn" data-dpad="right">PENGATURAN &#9654;</button>
+            <button type="button" class="rm-btn navy" data-dpad="back">&#8617; BACK</button>
+            <button type="button" class="rm-btn" data-dpad="down">&#9660; CH+</button>
+            <button type="button" class="rm-btn ok" data-dpad="ok">OK / PILIH</button>
           </div>
         </div>
 
@@ -2913,9 +3426,6 @@
       document.querySelectorAll('.drawer-link').forEach(function(a) {
         a.addEventListener('click', function() { setDrawer(false); });
       });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') setDrawer(false);
-      });
 
       /* 2. SCROLL SPY ACTIVE NAV */
       var sections = ['beranda', 'preview', 'fitur', 'alur', 'cara-pasang', 'spesifikasi', 'faq', 'disclaimer']
@@ -2974,6 +3484,7 @@
       var activeNum = 1;
       var srcSlot = 1;
 
+      /* HP Elements */
       var chRowsEl = document.getElementById('chRows');
       var chSearch = document.getElementById('chSearch');
       var sourceBtn = document.getElementById('sourceBtn');
@@ -2990,32 +3501,98 @@
       var nowRemain = document.getElementById('nowRemain');
       var nowProg = document.getElementById('nowProg');
 
-      /* Smart TV elements */
-      var tvLiveCenter = document.getElementById('tvLiveCenter');
-      var tvResPill = document.getElementById('tvResPill');
-      var tvChBig = document.getElementById('tvChBig');
-      var tvChMeta = document.getElementById('tvChMeta');
-      var tvEpgNow = document.getElementById('tvEpgNow');
-      var tvEpgRemain = document.getElementById('tvEpgRemain');
-      var tvEpgProg = document.getElementById('tvEpgProg');
-      var tvEpgNext = document.getElementById('tvEpgNext');
-      var tvIdxLabel = document.getElementById('tvIdxLabel');
-      var tvChListEl = document.getElementById('tvChList');
-      var tvSrcBtn = document.getElementById('tvSrcBtn');
+      /* Smart TV Elements */
+      var tvScreen = document.getElementById('tvScreen');
+      var tvSpecTag = document.getElementById('tvSpecTag');
+      var tvVideoCenter = document.getElementById('tvVideoCenter');
+      var tvBgTitle = document.getElementById('tvBgTitle');
+      var tvBgSub = document.getElementById('tvBgSub');
+      var tvPrevLine = document.getElementById('tvPrevLine');
+      var tvNextLine = document.getElementById('tvNextLine');
+      var tvFcIco = document.getElementById('tvFcIco');
+      var tvFcNum = document.getElementById('tvFcNum');
+      var tvFcName = document.getElementById('tvFcName');
+      var tvFcProg = document.getElementById('tvFcProg');
+      var tvFcBar = document.getElementById('tvFcBar');
+      var tvFcRem = document.getElementById('tvFcRem');
+      var tvFcNext = document.getElementById('tvFcNext');
+      var tvSrvPill = document.getElementById('tvSrvPill');
+      var tvSrvMeta = document.getElementById('tvSrvMeta');
+      var tvDrwNowTitle = document.getElementById('tvDrwNowTitle');
+      var tvDrwSrcBadge = document.getElementById('tvDrwSrcBadge');
+      var tvDrwNowNum = document.getElementById('tvDrwNowNum');
+      var tvDrwList = document.getElementById('tvDrwList');
+      var tvSetList = document.getElementById('tvSetList');
+      var tvToast = document.getElementById('tvToast');
+
+      var tvOsdLayer = document.getElementById('tvOsdLayer');
+      var tvDrawerLayer = document.getElementById('tvDrawerLayer');
+      var tvSettingsLayer = document.getElementById('tvSettingsLayer');
+
+      /* Smart TV Interactive States */
+      var tvMode = 'osd'; /* 'osd' | 'list' | 'settings' */
+      var tvListCursor = 0;
+      var tvSetCursor = 0;
+      var tvSettings = [
+        { key: 'Sumber Server', opts: ['Sumber 1 (Utama)', 'Sumber 2 (Cadangan)'], idx: 0 },
+        { key: 'Kualitas Video', opts: ['Auto (1080p)', '720p HD', '480p Hemat'], idx: 0 },
+        { key: 'Rasio Layar', opts: ['16:9 Fit', 'Zoom Penuh', 'Asli'], idx: 0 },
+        { key: 'Auto-Tutup OSD', opts: ['6 Detik', '10 Detik', 'Tetap Tampil'], idx: 0 }
+      ];
+
+      var toastTimer = null;
+      function showTvToast(msg) {
+        if (!tvToast) return;
+        tvToast.textContent = msg;
+        tvToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          tvToast.classList.remove('show');
+        }, 1800);
+      }
+
+      function applyTvSettingsVisual() {
+        var qual = tvSettings[1].opts[tvSettings[1].idx].split(' ')[0];
+        var ratio = tvSettings[2].opts[tvSettings[2].idx];
+        if (tvSpecTag) tvSpecTag.textContent = qual + ' • ' + ratio;
+        if (tvScreen) {
+          tvScreen.classList.toggle('zoom-mode', ratio === 'Zoom Penuh');
+          tvScreen.classList.toggle('orig-mode', ratio === 'Asli');
+        }
+      }
+
+      function setTvOverlay(mode) {
+        tvMode = mode;
+        if (tvOsdLayer) tvOsdLayer.classList.toggle('hidden', mode !== 'osd');
+        if (tvDrawerLayer) tvDrawerLayer.classList.toggle('hidden', mode !== 'list');
+        if (tvSettingsLayer) tvSettingsLayer.classList.toggle('hidden', mode !== 'settings');
+        if (mode === 'list') {
+          var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
+          tvListCursor = idx >= 0 ? idx : 0;
+          renderTvDrawerList();
+        } else if (mode === 'settings') {
+          renderTvSettings();
+        }
+      }
 
       function updateActiveChannel(ch, animate) {
         if (!ch) return;
+        var idx = demoChannels.findIndex(function(c) { return c.num === ch.num; });
+        var prevCh = demoChannels[(idx - 1 + demoChannels.length) % demoChannels.length];
+        var nextCh = demoChannels[(idx + 1) % demoChannels.length];
+
         if (animate && playerCenter) {
           playerCenter.classList.remove('swap');
           void playerCenter.offsetWidth;
           playerCenter.classList.add('swap');
         }
-        if (animate && tvLiveCenter) {
-          tvLiveCenter.classList.remove('swap');
-          void tvLiveCenter.offsetWidth;
-          tvLiveCenter.classList.add('swap');
+        if (animate && tvVideoCenter) {
+          tvVideoCenter.classList.remove('swap');
+          void tvVideoCenter.offsetWidth;
+          tvVideoCenter.classList.add('swap');
         }
-        /* Update HP Android UI */
+
+        /* Update HP UI */
         if (playerTitle) playerTitle.textContent = ch.name;
         if (playerSub) playerSub.textContent = ch.show + ' • Sumber ' + srcSlot + '/2';
         if (playerRes) playerRes.textContent = ch.res + ' • ' + ch.proto;
@@ -3028,15 +3605,27 @@
         if (nowRemain) nowRemain.textContent = ch.remain;
         if (nowProg) nowProg.style.width = ch.pct + '%';
 
-        /* Update Smart TV Leanback UI */
-        if (tvResPill) tvResPill.textContent = ch.res + ' • ' + ch.proto;
-        if (tvChBig) tvChBig.textContent = ch.name;
-        if (tvChMeta) tvChMeta.textContent = 'CH 0' + ch.num + ' • Sumber ' + srcSlot + '/2';
-        if (tvEpgNow) tvEpgNow.textContent = ch.show;
-        if (tvEpgRemain) tvEpgRemain.textContent = ch.remain;
-        if (tvEpgProg) tvEpgProg.style.width = ch.pct + '%';
-        if (tvEpgNext) tvEpgNext.textContent = 'Berikutnya: ' + ch.next;
-        if (tvIdxLabel) tvIdxLabel.textContent = ch.num + '/' + demoChannels.length;
+        /* Update Smart TV 16:9 UI */
+        if (tvBgTitle) tvBgTitle.textContent = ch.name;
+        if (tvBgSub) tvBgSub.textContent = 'CH 0' + ch.num + ' • Sumber ' + srcSlot + '/2 • ' + ch.proto;
+        if (tvPrevLine && prevCh) {
+          tvPrevLine.innerHTML = '<b>0' + prevCh.num + '</b> <strong>' + prevCh.name + '</strong> <span>' + prevCh.show + '</span>';
+        }
+        if (tvNextLine && nextCh) {
+          tvNextLine.innerHTML = '<b>0' + nextCh.num + '</b> <strong>' + nextCh.name + '</strong> <span>' + nextCh.show + '</span>';
+        }
+        if (tvFcIco) tvFcIco.textContent = ch.code;
+        if (tvFcNum) tvFcNum.textContent = '0' + ch.num;
+        if (tvFcName) tvFcName.textContent = ch.name;
+        if (tvFcProg) tvFcProg.textContent = ch.show;
+        if (tvFcBar) tvFcBar.style.width = ch.pct + '%';
+        if (tvFcRem) tvFcRem.textContent = ch.remain;
+        if (tvFcNext) tvFcNext.textContent = 'Berikutnya: ' + ch.next;
+        if (tvSrvMeta) tvSrvMeta.textContent = 'Sumber ' + srcSlot + '/2 • ' + ch.res;
+
+        if (tvDrwNowTitle) tvDrwNowTitle.textContent = ch.name;
+        if (tvDrwSrcBadge) tvDrwSrcBadge.innerHTML = 'Sumber ' + srcSlot + '/2 &#9662;';
+        if (tvDrwNowNum) tvDrwNowNum.textContent = String(ch.num);
       }
 
       function renderPhoneRows(filterText) {
@@ -3081,23 +3670,61 @@
         });
       }
 
-      function renderTvList() {
-        if (!tvChListEl) return;
-        tvChListEl.innerHTML = '';
-        demoChannels.forEach(function(ch) {
-          var item = document.createElement('button');
-          item.type = 'button';
-          item.className = 'tv-ch-item' + (ch.num === activeNum ? ' focused' : '');
-          item.innerHTML =
-            '<span class="tv-ch-num">0' + ch.num + '</span>' +
-            '<span class="tv-ch-label">' + ch.name + '</span>' +
-            '<span class="tv-eq" aria-hidden="true"><span></span><span></span><span></span></span>';
-          item.addEventListener('click', function() {
+      function renderTvDrawerList() {
+        if (!tvDrwList) return;
+        tvDrwList.innerHTML = '';
+        demoChannels.forEach(function(ch, idx) {
+          var row = document.createElement('div');
+          row.className = 'tv-drw-row' + (idx === tvListCursor ? ' focused' : '');
+          row.innerHTML =
+            '<span class="tv-drw-rnum">' + ch.num + '</span>' +
+            '<span class="tv-drw-rico">' + ch.code + '</span>' +
+            '<div class="tv-drw-rinfo">' +
+              '<div class="tv-drw-rname">' + ch.name + '</div>' +
+              '<div class="tv-drw-repg">' + ch.show + '</div>' +
+            '</div>' +
+            '<span class="tv-drw-eq" aria-hidden="true"><span></span><span></span><span></span></span>';
+          row.addEventListener('click', function() {
+            tvListCursor = idx;
             selectChannelByNum(ch.num, true);
+            setTvOverlay('osd');
+            showTvToast('Memutar ' + ch.name);
             resetAuto();
           });
-          tvChListEl.appendChild(item);
+          tvDrwList.appendChild(row);
         });
+      }
+
+      function renderTvSettings() {
+        if (!tvSetList) return;
+        tvSetList.innerHTML = '';
+        tvSettings.forEach(function(st, idx) {
+          var row = document.createElement('div');
+          row.className = 'tv-set-row' + (idx === tvSetCursor ? ' focused' : '');
+          row.innerHTML =
+            '<span>' + st.key + '</span>' +
+            '<span class="tv-set-val">' + st.opts[st.idx] + '</span>';
+          row.addEventListener('click', function() {
+            tvSetCursor = idx;
+            cycleSettingAt(idx);
+          });
+          tvSetList.appendChild(row);
+        });
+      }
+
+      function cycleSettingAt(idx) {
+        var st = tvSettings[idx];
+        if (!st) return;
+        st.idx = (st.idx + 1) % st.opts.length;
+        if (idx === 0) {
+          srcSlot = st.idx + 1;
+          if (sourceBtn) sourceBtn.textContent = 'Sumber ' + srcSlot + '/2 ▾';
+          var cur = demoChannels.find(function(c) { return c.num === activeNum; });
+          updateActiveChannel(cur, false);
+        }
+        applyTvSettingsVisual();
+        renderTvSettings();
+        showTvToast(st.key + ': ' + st.opts[st.idx]);
       }
 
       function selectChannelByNum(num, animate) {
@@ -3105,15 +3732,100 @@
         var ch = demoChannels.find(function(c) { return c.num === activeNum; });
         updateActiveChannel(ch, animate);
         renderPhoneRows(chSearch ? chSearch.value : '');
-        renderTvList();
+        renderTvDrawerList();
       }
 
-      function cycleSource() {
+      function toggleSourceSlot() {
         srcSlot = srcSlot === 1 ? 2 : 1;
+        tvSettings[0].idx = srcSlot - 1;
         if (sourceBtn) sourceBtn.textContent = 'Sumber ' + srcSlot + '/2 ▾';
-        if (tvSrcBtn) tvSrcBtn.textContent = 'SUMBER ' + srcSlot + '/2';
         var cur = demoChannels.find(function(c) { return c.num === activeNum; });
         updateActiveChannel(cur, true);
+        renderTvSettings();
+        showTvToast('Pindah ke Sumber ' + srcSlot + '/2');
+      }
+
+      /* D-PAD REMOTE HANDLER (Screen Wheel + Bottom Buttons + Keyboard Arrows) */
+      function handleDpad(dir) {
+        resetAuto();
+        if (dir === 'up') {
+          if (tvMode === 'list') {
+            tvListCursor = (tvListCursor - 1 + demoChannels.length) % demoChannels.length;
+            renderTvDrawerList();
+          } else if (tvMode === 'settings') {
+            tvSetCursor = (tvSetCursor - 1 + tvSettings.length) % tvSettings.length;
+            renderTvSettings();
+          } else {
+            var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
+            var prev = demoChannels[(idx - 1 + demoChannels.length) % demoChannels.length];
+            selectChannelByNum(prev.num, true);
+            showTvToast('CH 0' + prev.num + ' • ' + prev.name);
+          }
+        } else if (dir === 'down') {
+          if (tvMode === 'list') {
+            tvListCursor = (tvListCursor + 1) % demoChannels.length;
+            renderTvDrawerList();
+          } else if (tvMode === 'settings') {
+            tvSetCursor = (tvSetCursor + 1) % tvSettings.length;
+            renderTvSettings();
+          } else {
+            var idx2 = demoChannels.findIndex(function(c) { return c.num === activeNum; });
+            var next = demoChannels[(idx2 + 1) % demoChannels.length];
+            selectChannelByNum(next.num, true);
+            showTvToast('CH 0' + next.num + ' • ' + next.name);
+          }
+        } else if (dir === 'left') {
+          if (tvMode === 'settings') {
+            setTvOverlay('osd');
+            showTvToast('Pengaturan ditutup');
+          } else if (tvMode === 'osd') {
+            setTvOverlay('list');
+            showTvToast('Daftar Saluran (LIST CH)');
+          }
+        } else if (dir === 'right') {
+          if (tvMode === 'list') {
+            setTvOverlay('osd');
+            showTvToast('Daftar Saluran ditutup');
+          } else if (tvMode === 'osd') {
+            setTvOverlay('settings');
+            showTvToast('Menu Pengaturan TV');
+          } else if (tvMode === 'settings') {
+            cycleSettingAt(tvSetCursor);
+          }
+        } else if (dir === 'ok') {
+          if (tvMode === 'list') {
+            var picked = demoChannels[tvListCursor];
+            if (picked) {
+              selectChannelByNum(picked.num, true);
+              setTvOverlay('osd');
+              showTvToast('Memutar ' + picked.name);
+            }
+          } else if (tvMode === 'settings') {
+            cycleSettingAt(tvSetCursor);
+          } else {
+            toggleSourceSlot();
+          }
+        } else if (dir === 'back') {
+          if (tvMode !== 'osd') {
+            setTvOverlay('osd');
+            showTvToast('Kembali ke layar siaran');
+          } else {
+            showTvToast('Tekan Back 2x untuk Keluar');
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-dpad]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          handleDpad(btn.getAttribute('data-dpad'));
+        });
+      });
+
+      if (tvSrvPill) {
+        tvSrvPill.addEventListener('click', function() {
+          toggleSourceSlot();
+          resetAuto();
+        });
       }
 
       var autoTimer = null;
@@ -3121,10 +3833,11 @@
         if (autoTimer) clearInterval(autoTimer);
         autoTimer = setInterval(function() {
           if (chSearch && chSearch.value.trim()) return;
+          if (tvMode !== 'osd') return;
           var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
           var next = demoChannels[(idx + 1) % demoChannels.length];
           selectChannelByNum(next.num, true);
-        }, 4800);
+        }, 5200);
       }
 
       if (chSearch) {
@@ -3132,32 +3845,13 @@
           renderPhoneRows(chSearch.value);
         });
       }
-      if (sourceBtn) sourceBtn.addEventListener('click', cycleSource);
-      if (tvSrcBtn) tvSrcBtn.addEventListener('click', cycleSource);
-
-      var tvPrevBtn = document.getElementById('tvPrevBtn');
-      var tvNextBtn = document.getElementById('tvNextBtn');
-      if (tvPrevBtn) {
-        tvPrevBtn.addEventListener('click', function() {
-          var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
-          var prev = demoChannels[(idx - 1 + demoChannels.length) % demoChannels.length];
-          selectChannelByNum(prev.num, true);
-          resetAuto();
-        });
-      }
-      if (tvNextBtn) {
-        tvNextBtn.addEventListener('click', function() {
-          var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
-          var next = demoChannels[(idx + 1) % demoChannels.length];
-          selectChannelByNum(next.num, true);
-          resetAuto();
-        });
-      }
+      if (sourceBtn) sourceBtn.addEventListener('click', toggleSourceSlot);
 
       selectChannelByNum(1, false);
+      applyTvSettingsVisual();
       resetAuto();
 
-      /* 6. MODE SWITCHER: HP ANDROID VS SMART TV */
+      /* 6. MODE SWITCHER: HP ANDROID VS SMART TV / STB */
       var modeButtons = document.querySelectorAll('.mode-btn');
       var phoneView = document.getElementById('phoneView');
       var tvView = document.getElementById('tvView');
@@ -3170,12 +3864,26 @@
           var isTv = btn.getAttribute('data-mode') === 'tv';
           if (phoneView) phoneView.classList.toggle('hidden', isTv);
           if (tvView) tvView.classList.toggle('hidden', !isTv);
+          if (isTv) setTvOverlay('osd');
           if (hintEl) {
             hintEl.textContent = isTv
-              ? 'Gunakan tombol remote CH- / CH+ atau ketuk saluran di layar TV'
+              ? 'Gunakan D-Pad: ◀ LIST CH untuk daftar saluran, ▶ PENGATURAN, ▲▼ pindah & OK pilih'
               : 'Coba ketik di kolom cari, ganti Sumber 1/2, atau tekan bintang favorit';
           }
         });
+      });
+
+      /* Keyboard D-Pad support when Smart TV is visible */
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') setDrawer(false);
+        if (!tvView || tvView.classList.contains('hidden')) return;
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        if (e.key === 'ArrowUp') { e.preventDefault(); handleDpad('up'); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); handleDpad('down'); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); handleDpad('left'); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); handleDpad('right'); }
+        else if (e.key === 'Enter') { e.preventDefault(); handleDpad('ok'); }
+        else if (e.key === 'Backspace') { e.preventDefault(); handleDpad('back'); }
       });
 
       /* 7. INSTALL TABS */
