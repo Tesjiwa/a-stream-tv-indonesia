@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
-    <img src="./assets/logo.png" alt="Logo Resmi A-Stream TV" width="128" height="128">
+    <img src="./assets/logo.png" alt="Logo Resmi A-Stream TV" width="124" height="124">
   </a>
 
   # A-Stream TV
@@ -22,10 +22,10 @@
   </p>
 
   <p>
-    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-15803d?style=for-the-badge" alt="Versi"></a>
-    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=1d4ed8" alt="Unduhan"></a>
-    <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-0f172a?style=for-the-badge" alt="Platform">
-    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=b45309" alt="Stars"></a>
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-1B6FE0?style=for-the-badge" alt="Versi"></a>
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=0D1321" alt="Unduhan"></a>
+    <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-2563EB?style=for-the-badge" alt="Platform">
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=E11D48" alt="Stars"></a>
   </p>
 
   <p>
@@ -42,7 +42,7 @@
 
 ## Tentang A-Stream TV
 
-**A-Stream TV** adalah aplikasi **pemutar media (*media player*)** ringan untuk **nonton TV online gratis Indonesia** di smartphone Android, tablet, Android TV, Google TV, dan STB. Aplikasi ini menampilkan navigasi saluran, jadwal siaran (**EPG**), serta pemutaran format **HLS (`.m3u8`)** dan **DASH (`.mpd`)** dari berbagai tautan yang disediakan pihak ketiga.
+**A-Stream TV** adalah aplikasi **pemutar media (*media player*)** ringan untuk **nonton TV online gratis Indonesia** di smartphone Android, tablet, Android TV, Google TV, dan STB. Aplikasi ini menampilkan navigasi saluran bersih, jadwal siaran (**EPG**) dengan sisa menit tayang, serta pemutaran format **HLS (`.m3u8`)** dan **DASH (`.mpd`)** dari berbagai tautan yang disediakan pihak ketiga.
 
 > **Penting:** A-Stream TV **tidak** menghosting video, **tidak** menayangkan ulang konten milik pihak mana pun, dan **tidak** membobol/melewati sistem perlindungan hak cipta (DRM). Baca ketentuan lengkap di **[DISCLAIMER.md](./DISCLAIMER.md)**.
 
