@@ -7,9 +7,9 @@
   <meta name="description" content="Download A-Stream TV v1.0.0-beta.9 APK gratis untuk nonton TV online Indonesia di HP Android, tablet, Android TV, dan STB. Ringan, cepat, jadwal EPG, dukungan HLS/DASH &amp; multi-slot failover.">
   <meta name="keywords" content="nonton tv gratis, tv online indonesia, aplikasi tv gratis android, apk tv indonesia, iptv indonesia, a-stream tv, live tv android tv, streaming tv tanpa iklan">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#06080c">
+  <meta name="theme-color" content="#1b6fe0">
   <meta property="og:title" content="A-Stream TV — Nonton TV Online Indonesia &amp; Android TV APK">
-  <meta property="og:description" content="Unduh A-Stream TV v1.0.0-beta.9 (31.85 MB) gratis untuk HP Android, Android TV, Google TV, dan STB. Ringan, tajam, dan siap pakai.">
+  <meta property="og:description" content="Unduh A-Stream TV v1.0.0-beta.9 (31.85 MB) gratis untuk HP Android, Android TV, Google TV, dan STB. Ringan, bersih, dan siap pakai.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://Tesjiwa.github.io/a-stream-tv-indonesia/">
   <meta property="og:image" content="https://Tesjiwa.github.io/a-stream-tv-indonesia/logo.png">
@@ -36,22 +36,27 @@
   </script>
   <style>
     :root {
-      --bg: #06080c;
-      --surface: #0d1118;
-      --surface-2: #141b26;
-      --surface-3: #1b2433;
-      --line: #212b3a;
-      --line-strong: #324156;
-      --text: #f8fafc;
-      --muted: #bcc8d8;
-      --dim: #7f90a8;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --green-deep: #0b4a24;
-      --green-hi: #22c55e;
-      --live: #dc2626;
-      --blue: #3b82f6;
-      --amber: #f59e0b;
+      --bg: #f3f7fc;
+      --grid-line: #e4ecf7;
+      --surface: #ffffff;
+      --surface-soft: #eef4fc;
+      --active-bg: #ecf4ff;
+      --active-line: #b8d3fa;
+      --line: #d6e2f2;
+      --line-strong: #bacce5;
+      --navy: #0d1321;
+      --navy-2: #172136;
+      --ink: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --blue: #1b6fe0;
+      --blue-hi: #2563eb;
+      --blue-dark: #1455b3;
+      --blue-deep: #0e3d85;
+      --blue-soft: #dbeafe;
+      --live: #e11d48;
+      --live-dark: #be123c;
+      --gold: #f59e0b;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -67,15 +72,18 @@
       font-family: var(--sans);
       background-color: var(--bg);
       background-image:
-        linear-gradient(to right, #0e141f 1px, transparent 1px),
-        linear-gradient(to bottom, #0e141f 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 44px 44px;
-      animation: gridDrift 28s linear infinite;
-      color: var(--text);
+      animation: gridDrift 32s linear infinite;
+      color: var(--ink);
       line-height: 1.55;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 78px;
+      padding-bottom: 82px;
+    }
+    body.drawer-open {
+      overflow: hidden;
     }
     a { color: inherit; }
     img { max-width: 100%; }
@@ -97,33 +105,27 @@
       from { transform: rotate(360deg); }
       to { transform: rotate(0deg); }
     }
-    @keyframes pulseRingRed {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.85); }
-      70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    @keyframes pulseRingLive {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
     }
-    @keyframes pulseRingGreen {
-      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
-      70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    @keyframes pulseRingBlue {
+      0% { box-shadow: 0 0 0 0 rgba(27, 111, 224, 0.45); }
+      70% { box-shadow: 0 0 0 11px rgba(27, 111, 224, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(27, 111, 224, 0); }
     }
     @keyframes radarExpand {
-      0% { transform: scale(0.55); opacity: 0.7; }
-      100% { transform: scale(1.75); opacity: 0; }
+      0% { transform: scale(0.58); opacity: 0.85; }
+      100% { transform: scale(1.8); opacity: 0; }
     }
-    @keyframes eqBounce {
-      0%, 100% { transform: scaleY(0.2); }
+    @keyframes eqMini {
+      0%, 100% { transform: scaleY(0.3); }
       50% { transform: scaleY(1); }
     }
-    @keyframes sigWave {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-    @keyframes scanDown {
-      0% { transform: translateY(-10%); opacity: 0; }
-      12% { opacity: 0.75; }
-      88% { opacity: 0.75; }
-      100% { transform: translateY(240px); opacity: 0; }
+    @keyframes badgeBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
     @keyframes sheen {
       0%, 58% { transform: translateX(-140%) skewX(-24deg); }
@@ -134,16 +136,22 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes logoFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.02); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
     @keyframes stageFade {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes cycleFill {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
+    @keyframes wordIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scanDown {
+      0% { transform: translateY(-6px); opacity: 0; }
+      14% { opacity: 0.7; }
+      86% { opacity: 0.7; }
+      100% { transform: translateY(196px); opacity: 0; }
     }
     @keyframes dotTravelY {
       0% { transform: translateY(-6px); opacity: 0; }
@@ -157,20 +165,20 @@
       82% { opacity: 1; }
       100% { transform: translateX(38px); opacity: 0; }
     }
-    @keyframes wordIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes cycleFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
     }
-    @keyframes badgeBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+    @keyframes sigWave {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
     }
 
-    /* ========== SCROLL REVEAL (FAILSAFE) ========== */
+    /* ========== SCROLL REVEAL ========== */
     html.js-ready .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      transform: translateY(20px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
     }
     html.js-ready .reveal.in-view {
       opacity: 1;
@@ -179,21 +187,19 @@
     .d1 { transition-delay: 0.06s; }
     .d2 { transition-delay: 0.12s; }
     .d3 { transition-delay: 0.18s; }
-    .d4 { transition-delay: 0.24s; }
-    .d5 { transition-delay: 0.30s; }
 
-    /* ========== HEADER ========== */
+    /* ========== HEADER / NAVBAR ========== */
     .header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #06080c;
-      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--line);
     }
     .header-inner {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -206,24 +212,34 @@
       text-decoration: none;
       font-weight: 900;
       font-size: 18px;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
+      color: var(--navy);
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      background: #0f1520;
-      border: 1.5px solid var(--green-hi);
-      padding: 2px;
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--navy-2);
+    }
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
     }
-    .brand span { color: var(--green-hi); }
+    .brand span { color: var(--blue); }
+
     .nav {
       display: none;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 14px;
       font-weight: 700;
       color: var(--muted);
@@ -231,88 +247,341 @@
     .nav a {
       text-decoration: none;
       position: relative;
-      padding: 4px 0;
-      transition: color 0.2s var(--ease);
+      padding: 6px 2px;
+      transition: color 0.18s var(--ease);
     }
     .nav a::after {
       content: "";
       position: absolute;
       left: 0;
+      right: 0;
       bottom: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--green-hi);
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--blue);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.22s var(--ease);
     }
-    .nav a:hover { color: var(--text); }
-    .nav a:hover::after { transform: scaleX(1); }
+    .nav a:hover,
+    .nav a.active {
+      color: var(--blue);
+    }
+    .nav a:hover::after,
+    .nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .header-cta {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      background: var(--green-dark);
-      border: 1.5px solid var(--green-hi);
-      border-radius: 4px;
+      padding: 9px 14px;
+      background: var(--blue);
+      border: 1.5px solid var(--blue-dark);
+      border-radius: 8px;
       color: #ffffff;
       text-decoration: none;
       font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
-      transition: transform 0.16s var(--ease), background 0.16s var(--ease);
+      box-shadow: 0 3px 0 var(--blue-deep);
+      transition: transform 0.15s var(--ease), background 0.15s var(--ease), box-shadow 0.15s var(--ease);
     }
     .header-cta:hover {
-      background: var(--green);
+      background: var(--blue-dark);
       transform: translateY(-1px);
+    }
+    .header-cta:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--blue-deep);
     }
     .header-cta-ver { display: none; }
 
-    /* ========== BROADCAST MARQUEE ========== */
+    /* HAMBURGER BUTTON */
+    .hamburger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-soft);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .hamburger-btn:hover {
+      border-color: var(--blue);
+      background: var(--active-bg);
+    }
+    .hamburger-btn span {
+      display: block;
+      width: 20px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--navy);
+      transition: transform 0.28s var(--ease), opacity 0.2s var(--ease), width 0.2s var(--ease);
+      transform-origin: center;
+    }
+    .hamburger-btn span:nth-child(2) {
+      width: 14px;
+      align-self: flex-end;
+      margin-right: 10px;
+    }
+    .hamburger-btn.open {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+    .hamburger-btn.open span {
+      background: #ffffff;
+    }
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(8px);
+    }
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* ========== SLIDE-IN DRAWER MENU ========== */
+    .drawer-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(13, 19, 33, 0.58);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease);
+    }
+    .drawer-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .slide-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      width: min(86vw, 330px);
+      background: #ffffff;
+      border-left: 3px solid var(--blue);
+      box-shadow: -10px 0 0 rgba(13, 19, 33, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(104%);
+      transition: transform 0.34s var(--ease);
+      overflow-y: auto;
+    }
+    .slide-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-head {
+      padding: 16px;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--blue);
+    }
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .drawer-brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #172136;
+      border: 1.5px solid #334155;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .drawer-brand strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .drawer-brand small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #334155;
+      background: #172136;
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .drawer-close:hover {
+      background: var(--live);
+      border-color: var(--live);
+    }
+    .drawer-status {
+      padding: 10px 16px;
+      background: var(--active-bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    .drawer-status .pill-live-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--live);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+    }
+    .drawer-status .pill-live-sm i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: badgeBlink 1.1s infinite;
+    }
+    .drawer-nav {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #ffffff;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: transform 0.3s var(--ease), opacity 0.3s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .slide-drawer.open .drawer-link {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .slide-drawer.open .drawer-link:nth-child(1) { transition-delay: 0.04s; }
+    .slide-drawer.open .drawer-link:nth-child(2) { transition-delay: 0.08s; }
+    .slide-drawer.open .drawer-link:nth-child(3) { transition-delay: 0.12s; }
+    .slide-drawer.open .drawer-link:nth-child(4) { transition-delay: 0.16s; }
+    .slide-drawer.open .drawer-link:nth-child(5) { transition-delay: 0.20s; }
+    .slide-drawer.open .drawer-link:nth-child(6) { transition-delay: 0.24s; }
+    .slide-drawer.open .drawer-link:nth-child(7) { transition-delay: 0.28s; }
+    .slide-drawer.open .drawer-link:nth-child(8) { transition-delay: 0.32s; }
+    .drawer-link:hover,
+    .drawer-link.active {
+      background: var(--active-bg);
+      border-color: var(--active-line);
+      color: var(--blue);
+    }
+    .drawer-link.active {
+      border-left: 4px solid var(--blue);
+    }
+    .drawer-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    .drawer-link.danger .drawer-ico {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: var(--live);
+    }
+    .drawer-foot {
+      padding: 14px;
+      border-top: 1.5px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ========== NAVY BROADCAST TICKER ========== */
     .ticker {
-      background: #0a0f17;
-      border-bottom: 1.5px solid var(--green-dark);
+      background: var(--navy);
+      border-bottom: 2px solid var(--blue);
       overflow: hidden;
       white-space: nowrap;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #e2e8f0;
     }
     .ticker-track {
       display: inline-flex;
       width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marquee 30s linear infinite;
     }
-    .ticker:hover .ticker-track {
-      animation-play-state: paused;
-    }
-    .ticker-group {
-      display: inline-flex;
-      align-items: center;
-    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-group { display: inline-flex; align-items: center; }
     .ticker-item {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 8px 18px;
-      border-right: 1px solid var(--line);
+      border-right: 1px solid #243047;
     }
     .t-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--green-hi);
+      background: #60a5fa;
       display: inline-block;
     }
-    .t-dot.red { background: var(--live); animation: badgeBlink 1.3s ease-in-out infinite; }
-    .t-dot.amber { background: var(--amber); }
-    .t-dot.blue { background: var(--blue); }
+    .t-dot.red { background: #fb7185; animation: badgeBlink 1.3s infinite; }
+    .t-dot.white { background: #ffffff; }
 
     /* ========== LAYOUT ========== */
     .container {
@@ -323,10 +592,10 @@
 
     /* ========== HERO ========== */
     .hero {
-      padding: 26px 0 30px;
+      padding: 26px 0 28px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 30px;
       align-items: center;
     }
     .hero-brand-bar {
@@ -338,8 +607,8 @@
     }
     .emblem-stage {
       position: relative;
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -349,41 +618,40 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 2px dashed var(--green-hi);
+      border: 2px dashed var(--blue);
       animation: spinSlow 18s linear infinite;
     }
     .emblem-ring-inner {
       position: absolute;
       inset: 6px;
       border-radius: 50%;
-      border: 1px solid var(--line-strong);
+      border: 1.5px solid var(--line-strong);
       border-top-color: var(--live);
       animation: spinRev 9s linear infinite;
     }
     .emblem-box {
       position: relative;
-      width: 60px;
-      height: 60px;
-      border-radius: 12px;
-      background: #0d121a;
-      border: 2px solid var(--green-hi);
-      padding: 4px;
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      background: var(--navy);
+      border: 2px solid var(--blue);
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: pulseRingGreen 2.6s ease-out infinite, logoFloat 4.2s ease-in-out infinite;
+      animation: pulseRingBlue 2.6s ease-out infinite, logoFloat 4.2s ease-in-out infinite;
     }
     .emblem-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 8px;
       display: block;
     }
     .hero-badges {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       align-items: flex-start;
     }
     .badge-row {
@@ -394,23 +662,23 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 4px 9px;
-      border-radius: 3px;
+      border-radius: 6px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--muted);
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      color: var(--navy);
     }
     .pill-live {
       background: var(--live);
-      border-color: #ef4444;
+      border-color: var(--live-dark);
       color: #ffffff;
-      animation: pulseRingRed 2s ease-out infinite;
+      animation: pulseRingLive 2s ease-out infinite;
     }
     .pill-live i {
       width: 6px;
@@ -418,12 +686,12 @@
       border-radius: 50%;
       background: #ffffff;
       display: inline-block;
-      animation: badgeBlink 1.1s ease-in-out infinite;
+      animation: badgeBlink 1.1s infinite;
     }
-    .pill-free {
-      background: #0c2b17;
-      border-color: var(--green-hi);
-      color: #dcfce7;
+    .pill-blue {
+      background: var(--active-bg);
+      border-color: var(--active-line);
+      color: var(--blue-dark);
     }
     .emblem-meta {
       font-family: var(--mono);
@@ -437,16 +705,17 @@
       font-weight: 900;
       line-height: 1.07;
       letter-spacing: -1.1px;
+      color: var(--navy);
       animation: heroEnter 0.6s var(--ease) 0.08s both;
     }
     .cycle-line {
       display: block;
-      color: var(--green-hi);
+      color: var(--blue);
       min-height: 1.15em;
     }
     .cycle-word {
       display: inline-block;
-      border-bottom: 3px solid var(--green-hi);
+      border-bottom: 4px solid var(--blue);
       padding-bottom: 2px;
     }
     .cycle-word.anim {
@@ -459,6 +728,7 @@
       max-width: 55ch;
       animation: heroEnter 0.6s var(--ease) 0.16s both;
     }
+    .hero-desc strong { color: var(--navy); }
     .hero-actions {
       display: flex;
       flex-direction: column;
@@ -474,20 +744,20 @@
       gap: 10px;
       min-height: 52px;
       padding: 12px 24px;
-      border-radius: 5px;
+      border-radius: 10px;
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.15px;
       text-decoration: none;
       border: 2px solid transparent;
       cursor: pointer;
       transition: transform 0.16s var(--ease), background 0.16s var(--ease), box-shadow 0.16s var(--ease);
     }
     .btn-primary {
-      background: var(--green-dark);
-      border-color: var(--green-hi);
+      background: var(--blue);
+      border-color: var(--blue-dark);
       color: #ffffff;
-      box-shadow: 0 4px 0 var(--green-deep);
+      box-shadow: 0 4px 0 var(--blue-deep);
     }
     .btn-primary::after {
       content: "";
@@ -496,37 +766,49 @@
       bottom: 0;
       left: 0;
       width: 36%;
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
       transform: translateX(-140%) skewX(-24deg);
       animation: sheen 3.6s ease-in-out infinite;
       pointer-events: none;
     }
     .btn-primary:hover {
-      background: var(--green);
+      background: var(--blue-dark);
       transform: translateY(-2px);
-      box-shadow: 0 6px 0 var(--green-deep);
+      box-shadow: 0 6px 0 var(--blue-deep);
     }
     .btn-primary:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--green-deep);
+      box-shadow: 0 1px 0 var(--blue-deep);
     }
     .btn-secondary {
-      background: var(--surface);
+      background: #ffffff;
       border-color: var(--line-strong);
-      color: var(--text);
-      box-shadow: 0 4px 0 #0a0e14;
+      color: var(--navy);
+      box-shadow: 0 4px 0 #dce5f3;
     }
     .btn-secondary:hover {
-      border-color: var(--green-hi);
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .btn-navy {
+      background: var(--navy);
+      border-color: #020617;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #020617;
+    }
+    .btn-navy:hover {
+      background: var(--navy-2);
       transform: translateY(-2px);
     }
     .btn-danger {
-      background: #220f13;
-      border-color: var(--live);
-      color: #fecaca;
+      background: var(--live);
+      border-color: var(--live-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #9f1239;
     }
     .btn-danger:hover {
-      background: #331419;
+      background: var(--live-dark);
       transform: translateY(-1px);
     }
     .trust-strip {
@@ -536,7 +818,7 @@
       gap: 10px 16px;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--dim);
+      color: var(--muted);
       animation: heroEnter 0.6s var(--ease) 0.32s both;
     }
     .trust-strip span {
@@ -544,11 +826,11 @@
       align-items: center;
       gap: 6px;
     }
-    .trust-strip svg { color: var(--green-hi); flex-shrink: 0; }
+    .trust-strip svg { color: var(--blue); flex-shrink: 0; }
 
-    /* ========== INTERACTIVE BROADCAST SHOWCASE ========== */
+    /* ========== INTERACTIVE APK & SMART TV MOCKUP ========== */
     .showcase-wrap {
-      animation: heroEnter 0.75s var(--ease) 0.2s both;
+      animation: heroEnter 0.72s var(--ease) 0.2s both;
     }
     .mode-switch {
       display: flex;
@@ -565,450 +847,577 @@
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--navy);
     }
     .mode-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--live);
-      animation: pulseRingRed 2s ease-out infinite;
+      animation: pulseRingLive 2s ease-out infinite;
     }
     .mode-pills {
       display: inline-flex;
       border: 1.5px solid var(--line-strong);
-      border-radius: 4px;
+      border-radius: 8px;
       overflow: hidden;
-      background: var(--surface);
+      background: #ffffff;
     }
     .mode-btn {
       padding: 6px 12px;
       border: none;
       background: transparent;
-      color: var(--dim);
+      color: var(--muted);
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
     }
     .mode-btn.active {
-      background: var(--green-dark);
+      background: var(--blue);
       color: #ffffff;
     }
 
-    .device-shell {
-      background: #0c1017;
-      border: 2px solid #334155;
-      border-radius: 10px;
+    /* SHELL FRAME (DEFAULT: HP ANDROID APK STYLE) */
+    .apk-frame {
+      background: #ffffff;
+      border: 3px solid var(--navy);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 10px 0 #040608;
-      transition: max-width 0.35s var(--ease), border-radius 0.35s var(--ease);
+      box-shadow: 0 10px 0 #d4dfef;
+      max-width: 390px;
       margin: 0 auto;
+      transition: max-width 0.35s var(--ease), border-radius 0.35s var(--ease);
     }
-    .device-shell.phone-mode {
-      max-width: 310px;
-      border-radius: 24px;
-      border-width: 4px;
-      border-color: #3d4d66;
+    .apk-frame.tv-mode {
+      max-width: 100%;
+      border-radius: 14px;
     }
-    .phone-notch {
-      display: none;
-      height: 18px;
-      background: #080b10;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--line);
-    }
-    .phone-notch::after {
-      content: "";
-      width: 58px;
-      height: 5px;
-      border-radius: 3px;
-      background: #2b384c;
-    }
-    .device-shell.phone-mode .phone-notch { display: flex; }
-    .device-shell.phone-mode .tv-chrome { display: none; }
-
-    .tv-chrome {
-      background: #131a25;
-      border-bottom: 1px solid var(--line);
-      padding: 9px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tv-dots {
-      display: flex;
-      gap: 6px;
-    }
-    .tv-dots span {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: block;
-    }
-    .tv-chrome-title {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-    }
-    .tv-body {
-      padding: 12px;
+    .apk-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
     }
-    .screen {
+    .apk-frame.tv-mode .apk-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* VIDEO PLAYER ATAS (GELAP NAVY KONTRAS SEPERTI APK) */
+    .player-stage {
       position: relative;
-      overflow: hidden;
-      background: #05070b;
-      border: 1.5px solid var(--line-strong);
-      border-radius: 6px;
-      min-height: 224px;
-      padding: 14px;
+      background: var(--navy);
+      min-height: 194px;
+      padding: 12px 14px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
-    /* Garis scanline tegas bergerak */
-    .scanline {
+    .player-scan {
       position: absolute;
       left: 0;
       right: 0;
       top: 0;
       height: 2px;
-      background: var(--green-hi);
-      opacity: 0.45;
+      background: #3b82f6;
+      opacity: 0.65;
       animation: scanDown 3.6s linear infinite;
       pointer-events: none;
-      z-index: 3;
     }
-    /* Corner viewfinder ticks */
-    .corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--green-hi);
-      border-style: solid;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.7;
-    }
-    .corner.tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
-    .corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
-    .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
-    .corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
-
-    .screen-top {
+    .player-top {
       position: relative;
-      z-index: 4;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .on-air {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      background: var(--live);
-      border-radius: 3px;
+    .player-clock {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.5px;
-    }
-    .on-air i {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #fff;
-      display: inline-block;
-      animation: badgeBlink 1s infinite;
-    }
-    .screen-right-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sig-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-    .sig-bars span {
-      width: 3px;
-      background: var(--green-hi);
-      border-radius: 1px;
-      animation: sigWave 1.6s ease-in-out infinite;
-    }
-    .sig-bars span:nth-child(1) { height: 4px; animation-delay: 0s; }
-    .sig-bars span:nth-child(2) { height: 7px; animation-delay: 0.15s; }
-    .sig-bars span:nth-child(3) { height: 10px; animation-delay: 0.3s; }
-    .sig-bars span:nth-child(4) { height: 12px; animation-delay: 0.45s; }
-    .res-badge {
+      color: #cbd5e1;
+      background: #1a243b;
+      border: 1px solid #334155;
       padding: 2px 7px;
-      border: 1px solid var(--green-hi);
-      background: #0c2b17;
-      border-radius: 3px;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 800;
-      color: #dcfce7;
+      border-radius: 5px;
     }
-
-    .screen-center {
+    .player-hd {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--blue);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .player-center {
       position: relative;
-      z-index: 4;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 14px 0 8px;
+      padding: 10px 0 8px;
     }
-    .screen-center.swap {
-      animation: stageFade 0.38s var(--ease) both;
+    .player-center.swap {
+      animation: stageFade 0.35s var(--ease) both;
     }
     .radar-wrap {
       position: relative;
-      width: 82px;
-      height: 82px;
+      width: 68px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .radar-ring {
       position: absolute;
-      inset: 6px;
+      inset: 4px;
       border-radius: 50%;
-      border: 1.5px solid var(--green-hi);
+      border: 1.5px solid #3b82f6;
       animation: radarExpand 2.8s ease-out infinite;
     }
-    .radar-ring.r2 { animation-delay: 0.9s; }
-    .radar-ring.r3 { animation-delay: 1.8s; }
+    .radar-ring.r2 { animation-delay: 1.2s; }
     .player-logo {
       position: relative;
       z-index: 2;
-      width: 58px;
-      height: 58px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
-      background: #0e141f;
-      border: 2px solid var(--green-hi);
-      padding: 4px;
+      background: #161f33;
+      border: 2px solid #3b82f6;
+      padding: 5px;
       object-fit: contain;
-      display: block;
     }
-    .ch-cat {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--green-hi);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .ch-title {
-      font-size: 20px;
+    .player-ch-name {
+      font-size: 17px;
       font-weight: 900;
-      letter-spacing: -0.3px;
+      color: #ffffff;
       line-height: 1.15;
     }
-    .ch-show {
-      font-size: 12.5px;
-      color: var(--muted);
+    .player-ch-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
       margin-top: 2px;
     }
-
-    /* Equalizer audio hidup */
-    .eq-row {
+    .player-controls {
       position: relative;
-      z-index: 4;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 4px;
-      height: 20px;
-      margin: 6px 0 8px;
-    }
-    .eq-bar {
-      width: 4px;
-      height: 100%;
-      border-radius: 1px;
-      background: var(--green-hi);
-      transform-origin: bottom;
-      animation: eqBounce 1.1s ease-in-out infinite;
-    }
-    .eq-bar:nth-child(2n) { background: #4ade80; }
-    .eq-bar:nth-child(1) { animation-duration: 0.95s; animation-delay: 0.1s; }
-    .eq-bar:nth-child(2) { animation-duration: 0.72s; animation-delay: 0.3s; }
-    .eq-bar:nth-child(3) { animation-duration: 1.15s; animation-delay: 0.05s; }
-    .eq-bar:nth-child(4) { animation-duration: 0.84s; animation-delay: 0.25s; }
-    .eq-bar:nth-child(5) { animation-duration: 1.05s; animation-delay: 0.45s; }
-    .eq-bar:nth-child(6) { animation-duration: 0.68s; animation-delay: 0.18s; }
-    .eq-bar:nth-child(7) { animation-duration: 1.2s; animation-delay: 0.36s; }
-    .eq-bar:nth-child(8) { animation-duration: 0.79s; animation-delay: 0.08s; }
-    .eq-bar:nth-child(9) { animation-duration: 1.02s; animation-delay: 0.28s; }
-    .eq-bar:nth-child(10) { animation-duration: 0.75s; animation-delay: 0.42s; }
-    .eq-bar:nth-child(11) { animation-duration: 1.12s; animation-delay: 0.14s; }
-    .eq-bar:nth-child(12) { animation-duration: 0.88s; animation-delay: 0.32s; }
-    .eq-bar:nth-child(13) { animation-duration: 0.98s; animation-delay: 0.2s; }
-    .eq-bar:nth-child(14) { animation-duration: 0.70s; animation-delay: 0.38s; }
-
-    .screen-bottom {
-      position: relative;
-      z-index: 4;
-    }
-    .progress-track {
-      height: 5px;
-      background: #1a2332;
-      border-radius: 2px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 68%;
-      background: var(--green-hi);
-      transition: width 0.55s var(--ease);
-    }
-    .epg-meta {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--dim);
-    }
-
-    .channel-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .device-shell.phone-mode .channel-list {
-      grid-template-columns: 1fr;
-    }
-    .ch-btn {
-      position: relative;
-      overflow: hidden;
-      text-align: left;
-      padding: 10px 12px 12px;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 5px;
-      color: var(--muted);
-      cursor: pointer;
-      font-family: var(--sans);
-      transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.16s var(--ease);
-    }
-    .ch-btn:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
-    .ch-btn strong {
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 13px;
-      color: var(--text);
+      padding-top: 6px;
     }
-    .ch-btn small {
-      display: block;
+    .live-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--live);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .live-pill-btn i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: badgeBlink 1s infinite;
+    }
+    .ctrl-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ctrl-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* AREA PUTIH APK (IDENTIK SCREENSHOT) */
+    .apk-body {
+      background: #ffffff;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .apk-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .apk-mini-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 5px 10px 5px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: -0.2px;
+    }
+    .apk-mini-logo img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+    .apk-country-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .apk-country-pill span {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    /* NOW PLAYING CARD BIRU LEMBUT */
+    .now-card {
+      background: var(--active-bg);
+      border: 1.5px solid var(--active-line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .now-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .now-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    .now-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .now-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .now-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--dim);
+      font-weight: 600;
+    }
+    .source-btn {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .source-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .now-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .chip {
       font-family: var(--mono);
       font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .chip.blue {
+      color: var(--blue);
+      border-color: var(--active-line);
+    }
+    .now-num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue);
+      flex-shrink: 0;
+      padding-left: 4px;
+    }
+    .now-epg-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .now-epg-line span:first-child { color: var(--navy); }
+    .now-epg-line span:last-child { color: var(--blue); font-family: var(--mono); font-size: 10.5px; }
+    .prog-track {
+      height: 4px;
+      border-radius: 99px;
+      background: #d5e4fa;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--blue);
+      border-radius: 99px;
+      transition: width 0.45s var(--ease);
+    }
+
+    /* SEARCH BAR APK */
+    .apk-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5fb;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--dim);
+    }
+    .apk-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .apk-search input::placeholder { color: #94a3b8; }
+
+    /* CHANNEL LIST ROWS */
+    .ch-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 236px;
+      overflow-y: auto;
+    }
+    .ch-row {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .ch-row:hover {
+      background: #f6f9fe;
+      border-color: var(--line);
+    }
+    .ch-row.active {
+      background: var(--active-bg);
+      border-color: var(--active-line);
+      border-left: 4px solid var(--blue);
+    }
+    .ch-row-num {
+      width: 16px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+    .ch-row.active .ch-row-num { color: var(--blue); }
+    .ch-row-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .ch-row.active .ch-row-ico {
+      background: #ffffff;
+      color: var(--blue);
+      border-color: var(--active-line);
+    }
+    .ch-row-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .ch-row-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .ch-row.active .ch-row-title { color: var(--blue); }
+    .ch-row-epg {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
       color: var(--dim);
       margin-top: 2px;
     }
-    .ch-btn.active {
-      background: #0c2617;
-      border-color: var(--green-hi);
+    .ch-row-epg span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .ch-btn.active strong { color: #dcfce7; }
-    .ch-btn.active small { color: #86efac; }
-    .ch-cycle-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background: var(--green-hi);
-      transform: scaleX(0);
-      transform-origin: left;
-    }
-    .ch-btn.active .ch-cycle-bar.running {
-      animation: cycleFill 4.5s linear forwards;
-    }
-    .phone-bottom-nav {
-      display: none;
-      border-top: 1px solid var(--line);
-      background: #0a0e14;
-      padding: 9px 10px;
-      justify-content: space-around;
+    .ch-row-epg span:last-child {
+      color: var(--blue);
       font-family: var(--mono);
       font-size: 10px;
       font-weight: 700;
-      color: var(--dim);
+      flex-shrink: 0;
     }
-    .phone-bottom-nav span.active { color: var(--green-hi); }
-    .device-shell.phone-mode .phone-bottom-nav { display: flex; }
-
-    .tv-stand-wrap { transition: opacity 0.25s var(--ease); }
-    .device-shell.phone-mode + .tv-stand-wrap { display: none; }
-    .tv-stand { margin: 0 auto; width: 108px; height: 9px; background: #212b3a; }
-    .tv-base { margin: 0 auto; width: 196px; height: 7px; border-radius: 2px; background: #334155; }
+    .ch-row-bar {
+      height: 3px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .ch-row-bar i {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+    }
+    .row-eq {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .ch-row.active .row-eq { display: inline-flex; }
+    .row-eq span {
+      width: 3px;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--blue);
+      transform-origin: bottom;
+      animation: eqMini 0.9s ease-in-out infinite;
+    }
+    .row-eq span:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.72s; }
+    .row-eq span:nth-child(3) { animation-delay: 0.35s; animation-duration: 1.05s; }
+    .star-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 17px;
+      line-height: 1;
+      padding: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .star-btn.fav {
+      color: var(--gold);
+      transform: scale(1.12);
+    }
+    .ch-empty {
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      padding: 14px 8px;
+      font-weight: 700;
+    }
     .showcase-hint {
-      margin-top: 9px;
+      margin-top: 10px;
       text-align: center;
       font-family: var(--mono);
       font-size: 11px;
       color: var(--dim);
+      font-weight: 700;
     }
+    .tv-stand-wrap { display: none; }
+    .apk-frame.tv-mode + .tv-stand-wrap { display: block; }
+    .tv-stand { margin: 0 auto; width: 106px; height: 9px; background: #1e293b; }
+    .tv-base { margin: 0 auto; width: 196px; height: 7px; border-radius: 2px; background: var(--navy); }
 
     /* ========== KPI STRIP ========== */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1.5px solid var(--line-strong);
-      border-radius: 6px;
-      overflow: hidden;
-      margin: 18px 0 12px;
+      gap: 12px;
+      margin: 18px 0 8px;
     }
     .kpi {
-      background: var(--surface);
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 12px;
       padding: 18px 16px;
-      position: relative;
-    }
-    .kpi::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--green-hi);
-      opacity: 0.45;
+      box-shadow: 0 4px 0 #e2eaf6;
     }
     .kpi-val {
       font-family: var(--mono);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
-      color: var(--text);
+      color: var(--navy);
       font-variant-numeric: tabular-nums;
     }
-    .kpi-val.green { color: var(--green-hi); }
+    .kpi-val.blue { color: var(--blue); }
     .kpi-label {
       font-size: 12px;
       color: var(--dim);
@@ -1019,7 +1428,7 @@
     /* ========== SECTIONS ========== */
     .section {
       padding: 40px 0;
-      border-top: 1px solid var(--line);
+      border-top: 1.5px solid var(--line);
     }
     .section-head {
       margin-bottom: 24px;
@@ -1027,15 +1436,15 @@
     .eyebrow {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: var(--green-hi);
-      background: #0c2617;
-      border: 1px solid var(--green-dark);
-      padding: 3px 9px;
-      border-radius: 3px;
+      color: var(--blue-dark);
+      background: var(--active-bg);
+      border: 1.5px solid var(--active-line);
+      padding: 4px 10px;
+      border-radius: 6px;
       margin-bottom: 10px;
     }
     .section-head h2 {
@@ -1044,6 +1453,7 @@
       font-weight: 900;
       letter-spacing: -0.6px;
       line-height: 1.15;
+      color: var(--navy);
     }
     .section-head p {
       margin: 0;
@@ -1060,12 +1470,13 @@
     }
     .feature-card {
       position: relative;
-      background: var(--surface);
+      background: #ffffff;
       border: 1.5px solid var(--line);
-      border-radius: 6px;
+      border-radius: 12px;
       padding: 20px;
       overflow: hidden;
-      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+      box-shadow: 0 4px 0 #e3ebf7;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
     }
     .feature-card::before {
       content: "";
@@ -1073,24 +1484,23 @@
       left: 0;
       right: 0;
       top: 0;
-      height: 3px;
-      background: var(--fc, var(--green-hi));
+      height: 4px;
+      background: var(--fc, var(--blue));
       transform: scaleX(0.32);
       transform-origin: left;
       transition: transform 0.28s var(--ease);
     }
     .feature-card:hover {
       transform: translateY(-3px);
-      border-color: var(--line-strong);
-      background: var(--surface-2);
+      border-color: var(--active-line);
     }
     .feature-card:hover::before { transform: scaleX(1); }
     .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 5px;
-      background: var(--bg);
-      border: 1.5px solid var(--line-strong);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--active-bg);
+      border: 1.5px solid var(--active-line);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1100,6 +1510,7 @@
       margin: 0 0 6px;
       font-size: 17px;
       font-weight: 800;
+      color: var(--navy);
     }
     .feature-card p {
       margin: 0;
@@ -1115,21 +1526,22 @@
       align-items: center;
     }
     .flow-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1.5px solid var(--line-strong);
-      border-radius: 6px;
+      border-radius: 12px;
       padding: 20px;
+      box-shadow: 0 4px 0 #e3ebf7;
     }
     .flow-card.core {
-      background: #0b1f14;
-      border: 2px solid var(--green-hi);
-      box-shadow: 0 6px 0 #07140d;
+      background: var(--active-bg);
+      border: 2px solid var(--blue);
+      box-shadow: 0 6px 0 #bfd7fa;
     }
     .flow-num {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 800;
-      color: var(--green-hi);
+      color: var(--blue);
       letter-spacing: 0.6px;
       margin-bottom: 6px;
     }
@@ -1137,6 +1549,7 @@
       margin: 0 0 6px;
       font-size: 18px;
       font-weight: 800;
+      color: var(--navy);
     }
     .flow-card p {
       margin: 0;
@@ -1154,7 +1567,7 @@
       position: relative;
       width: 3px;
       height: 30px;
-      background: #1f2b3d;
+      background: #c7d9f2;
       overflow: visible;
     }
     .flow-packet {
@@ -1164,7 +1577,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--green-hi);
+      background: var(--blue);
       animation: dotTravelY 1.8s linear infinite;
     }
 
@@ -1173,9 +1586,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       border: 1.5px solid var(--line-strong);
-      border-radius: 5px;
+      border-radius: 10px;
       overflow: hidden;
-      background: var(--surface);
+      background: #ffffff;
       margin-bottom: 16px;
       width: 100%;
     }
@@ -1188,10 +1601,10 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
     }
     .tab-btn.active {
-      background: var(--green-dark);
+      background: var(--blue);
       color: #ffffff;
     }
     .tab-panel { display: none; }
@@ -1205,27 +1618,27 @@
       gap: 12px;
     }
     .step-card {
-      background: var(--surface);
+      background: #ffffff;
       border: 1.5px solid var(--line);
-      border-radius: 6px;
+      border-radius: 12px;
       padding: 16px;
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+      box-shadow: 0 3px 0 #e5edf8;
+      transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
     }
     .step-card:hover {
-      border-color: var(--green-hi);
+      border-color: var(--blue);
       transform: translateY(-2px);
     }
     .step-num {
       flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 5px;
-      background: #0c2617;
-      border: 1.5px solid var(--green-hi);
-      color: var(--green-hi);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #ffffff;
       font-family: var(--mono);
       font-size: 14px;
       font-weight: 900;
@@ -1237,6 +1650,7 @@
       margin: 0 0 4px;
       font-size: 15px;
       font-weight: 800;
+      color: var(--navy);
     }
     .step-card p {
       margin: 0;
@@ -1246,22 +1660,24 @@
     .step-card code {
       font-family: var(--mono);
       font-size: 12px;
-      color: #86efac;
-      background: var(--bg);
-      padding: 1px 5px;
-      border-radius: 3px;
+      color: var(--blue-dark);
+      background: var(--active-bg);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
     }
 
     /* ========== RELEASE SPEC ========== */
     .release-box {
-      background: var(--surface);
+      background: #ffffff;
       border: 1.5px solid var(--line-strong);
-      border-top: 4px solid var(--green-hi);
-      border-radius: 6px;
+      border-top: 4px solid var(--blue);
+      border-radius: 12px;
       overflow: hidden;
+      box-shadow: 0 5px 0 #e0eaf7;
     }
     .spec-row {
-      padding: 14px 16px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
@@ -1279,13 +1695,16 @@
     .spec-val {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--navy);
       word-break: break-all;
     }
     .spec-val code {
       font-family: var(--mono);
       font-size: 13px;
-      color: #86efac;
+      color: var(--blue-dark);
+      background: var(--active-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
     .hash-actions {
       margin-top: 10px;
@@ -1295,21 +1714,25 @@
     }
     .copy-btn {
       padding: 8px 14px;
-      background: var(--surface-2);
+      background: var(--surface-soft);
       border: 1.5px solid var(--line-strong);
-      border-radius: 4px;
-      color: var(--text);
+      border-radius: 8px;
+      color: var(--navy);
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
-      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease);
     }
-    .copy-btn:hover { border-color: var(--green-hi); background: var(--surface-3); }
+    .copy-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--active-bg);
+    }
     .copy-btn.copied {
-      background: var(--green-dark);
-      border-color: var(--green-hi);
+      background: var(--blue);
+      border-color: var(--blue-dark);
       color: #ffffff;
     }
 
@@ -1320,17 +1743,19 @@
       gap: 10px;
     }
     details {
-      background: var(--surface);
+      background: #ffffff;
       border: 1.5px solid var(--line);
-      border-radius: 6px;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 #e5edf8;
       transition: border-color 0.2s var(--ease);
     }
-    details[open] { border-color: var(--green-dark); }
+    details[open] { border-color: var(--blue); }
     summary {
       list-style: none;
       padding: 15px 18px;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--navy);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -1342,7 +1767,7 @@
       content: "+";
       font-family: var(--mono);
       font-size: 20px;
-      color: var(--green-hi);
+      color: var(--blue);
       flex-shrink: 0;
       transition: transform 0.22s var(--ease);
     }
@@ -1354,23 +1779,24 @@
       color: var(--muted);
     }
 
-    /* ========== FINAL CTA BAND ========== */
+    /* ========== FINAL CTA BAND (NAVY KONTRAS) ========== */
     .cta-band {
-      background: #0c1f14;
-      border: 2px solid var(--green-hi);
-      border-radius: 8px;
-      padding: 28px 20px;
+      background: var(--navy);
+      border: 2px solid var(--blue);
+      border-radius: 16px;
+      padding: 32px 22px;
       text-align: center;
-      box-shadow: 0 8px 0 #050d08;
+      color: #ffffff;
+      box-shadow: 0 8px 0 #c9dcf7;
     }
     .cta-band img {
       width: 68px;
       height: 68px;
       object-fit: contain;
-      border-radius: 14px;
-      background: #080c12;
-      border: 2px solid var(--green-hi);
-      padding: 4px;
+      border-radius: 16px;
+      background: #172136;
+      border: 2px solid #3b82f6;
+      padding: 7px;
       margin-bottom: 12px;
     }
     .cta-band h2 {
@@ -1378,27 +1804,28 @@
       font-size: clamp(22px, 4.5vw, 32px);
       font-weight: 900;
       letter-spacing: -0.5px;
+      color: #ffffff;
     }
     .cta-band p {
-      margin: 0 auto 20px;
-      color: #dcfce7;
+      margin: 0 auto 22px;
+      color: #cbd5e1;
       font-size: 15px;
       max-width: 52ch;
     }
 
-    /* ========== LEGAL / DMCA ========== */
+    /* ========== LEGAL / DMCA (CRISP LIGHT BLUSH) ========== */
     .legal-box {
-      background: #140d0f;
-      border: 1.5px solid #7f1d1d;
+      background: #fff5f6;
+      border: 1.5px solid #fecdd3;
       border-left: 5px solid var(--live);
-      border-radius: 6px;
+      border-radius: 12px;
       padding: 22px 20px;
     }
     .legal-box h2 {
       margin: 0 0 12px;
       font-size: 20px;
       font-weight: 900;
-      color: #fca5a5;
+      color: #9f1239;
     }
     .legal-list {
       margin: 0;
@@ -1409,9 +1836,9 @@
     }
     .legal-list li {
       font-size: 14px;
-      color: #e2e8f0;
+      color: #334155;
     }
-    .legal-list strong { color: #ffffff; }
+    .legal-list strong { color: var(--navy); }
     .legal-actions {
       margin-top: 18px;
       display: flex;
@@ -1421,7 +1848,8 @@
 
     /* ========== FOOTER ========== */
     .footer {
-      border-top: 1px solid var(--line);
+      background: #ffffff;
+      border-top: 1.5px solid var(--line);
       padding: 24px 0 32px;
       font-size: 13px;
       color: var(--dim);
@@ -1437,16 +1865,15 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--navy);
     }
     .footer-brand img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
-      border-radius: 6px;
-      background: #0d121a;
-      border: 1px solid var(--green-hi);
-      padding: 2px;
+      border-radius: 8px;
+      background: var(--navy);
+      padding: 3px;
     }
     .footer-links {
       display: flex;
@@ -1458,7 +1885,7 @@
       text-decoration: none;
       font-weight: 700;
     }
-    .footer-links a:hover { color: var(--green-hi); }
+    .footer-links a:hover { color: var(--blue); }
 
     /* ========== MOBILE STICKY DOWNLOAD BAR ========== */
     .sticky-bar {
@@ -1466,16 +1893,16 @@
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 70;
-      background: #0b1018;
-      border-top: 2px solid var(--green-hi);
+      z-index: 65;
+      background: #ffffff;
+      border-top: 2.5px solid var(--blue);
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       transform: translateY(115%);
-      transition: transform 0.3s var(--ease);
+      transition: transform 0.28s var(--ease);
     }
     .sticky-bar.visible { transform: translateY(0); }
     .sticky-info {
@@ -1485,12 +1912,11 @@
       min-width: 0;
     }
     .sticky-info img {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: #06080c;
-      border: 1.5px solid var(--green-hi);
-      padding: 2px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      padding: 4px;
       object-fit: contain;
       flex-shrink: 0;
     }
@@ -1498,33 +1924,32 @@
       display: block;
       font-size: 13.5px;
       font-weight: 900;
+      color: var(--navy);
       line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .sticky-text small {
       display: block;
       font-family: var(--mono);
       font-size: 10.5px;
-      color: var(--green-hi);
-      font-weight: 700;
+      color: var(--blue);
+      font-weight: 800;
     }
     .sticky-dl {
       flex-shrink: 0;
-      padding: 9px 16px;
-      background: var(--green-dark);
-      border: 1.5px solid var(--green-hi);
-      border-radius: 4px;
+      padding: 10px 16px;
+      background: var(--blue);
+      border: 1.5px solid var(--blue-dark);
+      border-radius: 8px;
       color: #ffffff;
       font-size: 13px;
       font-weight: 900;
       text-decoration: none;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 3px 0 var(--blue-deep);
     }
 
     /* ========== RESPONSIVE ========== */
-    @media (min-width: 430px) {
+    @media (min-width: 440px) {
       .header-cta-ver { display: inline; }
     }
     @media (min-width: 640px) {
@@ -1541,17 +1966,21 @@
     @media (min-width: 920px) {
       body { padding-bottom: 0; }
       .sticky-bar { display: none !important; }
+      .hamburger-btn { display: none; }
       .nav { display: flex; }
       .hero {
-        padding: 46px 0 38px;
-        grid-template-columns: 1.04fr 0.96fr;
-        gap: 40px;
+        padding: 44px 0 36px;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 38px;
       }
       .emblem-stage { width: 96px; height: 96px; }
       .emblem-box { width: 72px; height: 72px; }
-      .tv-body { grid-template-columns: 1.55fr 1fr; }
-      .channel-list { grid-template-columns: 1fr; }
-      .device-shell.phone-mode .tv-body { grid-template-columns: 1fr; }
+      .apk-frame.tv-mode .apk-grid {
+        grid-template-columns: 1.18fr 1fr;
+      }
+      .apk-frame.tv-mode .player-stage {
+        min-height: 100%;
+      }
       .feature-grid { grid-template-columns: repeat(3, 1fr); }
       .flow-grid {
         grid-template-columns: 1fr 48px 1fr 48px 1fr;
@@ -1585,49 +2014,128 @@
 </head>
 <body>
 
+  <!-- HEADER & NAVBAR -->
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="#">
-        <img class="brand-logo" src="./logo.png" alt="Logo A-Stream TV">
+      <a class="brand" href="#beranda">
+        <div class="brand-badge">
+          <img src="./logo.png" alt="Logo A-Stream TV">
+        </div>
         <div>A-Stream <span>TV</span></div>
       </a>
-      <nav class="nav">
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="active">Beranda</a>
         <a href="#preview">Pratinjau</a>
         <a href="#fitur">Fitur</a>
-        <a href="#cara-pasang">Cara Pasang</a>
+        <a href="#alur">Alur Kerja</a>
+        <a href="#cara-pasang">Install</a>
         <a href="#spesifikasi">Rilis</a>
         <a href="#disclaimer">DMCA</a>
       </nav>
-      <a class="header-cta" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
-        Download <span class="header-cta-ver">v1.0.0-beta.9</span>
-      </a>
+
+      <div class="header-right">
+        <a class="header-cta" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
+          Unduh <span class="header-cta-ver">v1.0.0-beta.9</span>
+        </a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="slideDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- SLIDE-IN HAMBURGER DRAWER (MOBILE & TABLET) -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="slide-drawer" id="slideDrawer" aria-label="Menu navigasi geser" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="./logo.png" alt="A-Stream TV">
+        <div>
+          <strong>A-Stream TV</strong>
+          <small>v1.0.0-beta.9 • 31.85 MB</small>
+        </div>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup menu">&times;</button>
+    </div>
+
+    <div class="drawer-status">
+      <span class="pill-live-sm"><i></i> LIVE TV</span>
+      <span>GRATIS • TANPA AKUN</span>
+    </div>
+
+    <nav class="drawer-nav">
+      <a class="drawer-link active" href="#beranda">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+        Beranda
+      </a>
+      <a class="drawer-link" href="#preview">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></span>
+        Pratinjau Aplikasi
+      </a>
+      <a class="drawer-link" href="#fitur">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+        Fitur Utama
+      </a>
+      <a class="drawer-link" href="#alur">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2M14.5 12h2"/></svg></span>
+        Alur Kerja
+      </a>
+      <a class="drawer-link" href="#cara-pasang">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg></span>
+        Panduan Install
+      </a>
+      <a class="drawer-link" href="#spesifikasi">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        Rilis &amp; SHA-256
+      </a>
+      <a class="drawer-link" href="#faq">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.7.4-1.2 1-1.2 1.8M12 17h.01"/></svg></span>
+        FAQ
+      </a>
+      <a class="drawer-link danger" href="#disclaimer">
+        <span class="drawer-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+        Disclaimer &amp; DMCA
+      </a>
+    </nav>
+
+    <div class="drawer-foot">
+      <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk" style="min-height:46px;font-size:14px">
+        Download APK (31.85 MB)
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia" style="min-height:42px;font-size:13.5px">
+        Buka GitHub
+      </a>
+    </div>
+  </aside>
+
+  <!-- TICKER NAVY KONTRAS -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
       <div class="ticker-group">
         <span class="ticker-item"><i class="t-dot red"></i> Live TV Indonesia</span>
-        <span class="ticker-item"><i class="t-dot"></i> Dukungan HLS &amp; DASH Adaptif</span>
-        <span class="ticker-item"><i class="t-dot amber"></i> Jadwal Acara EPG Terintegrasi</span>
-        <span class="ticker-item"><i class="t-dot blue"></i> Multi-Slot Auto Failover</span>
-        <span class="ticker-item"><i class="t-dot"></i> Ringan Hanya 31.85 MB</span>
-        <span class="ticker-item"><i class="t-dot amber"></i> HP Android, TV &amp; STB</span>
-        <span class="ticker-item"><i class="t-dot"></i> Gratis Tanpa Registrasi</span>
+        <span class="ticker-item"><i class="t-dot"></i> Dukungan HLS &amp; DASH</span>
+        <span class="ticker-item"><i class="t-dot white"></i> Jadwal EPG &amp; Sisa Menit</span>
+        <span class="ticker-item"><i class="t-dot"></i> Multi-Sumber Failover</span>
+        <span class="ticker-item"><i class="t-dot white"></i> Ringan 31.85 MB</span>
+        <span class="ticker-item"><i class="t-dot"></i> HP Android, TV &amp; STB</span>
+        <span class="ticker-item"><i class="t-dot white"></i> Gratis Tanpa Registrasi</span>
       </div>
       <div class="ticker-group">
         <span class="ticker-item"><i class="t-dot red"></i> Live TV Indonesia</span>
-        <span class="ticker-item"><i class="t-dot"></i> Dukungan HLS &amp; DASH Adaptif</span>
-        <span class="ticker-item"><i class="t-dot amber"></i> Jadwal Acara EPG Terintegrasi</span>
-        <span class="ticker-item"><i class="t-dot blue"></i> Multi-Slot Auto Failover</span>
-        <span class="ticker-item"><i class="t-dot"></i> Ringan Hanya 31.85 MB</span>
-        <span class="ticker-item"><i class="t-dot amber"></i> HP Android, TV &amp; STB</span>
-        <span class="ticker-item"><i class="t-dot"></i> Gratis Tanpa Registrasi</span>
+        <span class="ticker-item"><i class="t-dot"></i> Dukungan HLS &amp; DASH</span>
+        <span class="ticker-item"><i class="t-dot white"></i> Jadwal EPG &amp; Sisa Menit</span>
+        <span class="ticker-item"><i class="t-dot"></i> Multi-Sumber Failover</span>
+        <span class="ticker-item"><i class="t-dot white"></i> Ringan 31.85 MB</span>
+        <span class="ticker-item"><i class="t-dot"></i> HP Android, TV &amp; STB</span>
+        <span class="ticker-item"><i class="t-dot white"></i> Gratis Tanpa Registrasi</span>
       </div>
     </div>
   </div>
 
-  <main class="container">
+  <main class="container" id="beranda">
 
     <section class="hero">
       <div>
@@ -1636,34 +2144,34 @@
             <div class="emblem-ring"></div>
             <div class="emblem-ring-inner"></div>
             <div class="emblem-box">
-              <img src="./logo.png" alt="A-Stream TV Official Logo">
+              <img src="./logo.png" alt="Logo Resmi A-Stream TV">
             </div>
           </div>
           <div class="hero-badges">
             <div class="badge-row">
               <span class="pill pill-live"><i></i> Live TV</span>
-              <span class="pill pill-free">Gratis</span>
+              <span class="pill pill-blue">Gratis</span>
             </div>
             <div class="badge-row">
               <span class="pill">v1.0.0-beta.9</span>
               <span class="pill">31.85 MB</span>
             </div>
-            <div class="emblem-meta">OFFICIAL RELEASE &bull; 2026-12-20</div>
+            <div class="emblem-meta">OFFICIAL RELEASE • 2026-12-20</div>
           </div>
         </div>
 
         <h1>
           Nonton TV Online Indonesia
-          <span class="cycle-line"><span class="cycle-word" id="cycleWord">Ringan &amp; Cepat.</span></span>
+          <span class="cycle-line"><span class="cycle-word" id="cycleWord">Bersih &amp; Cepat.</span></span>
         </h1>
 
         <p class="hero-desc">
-          <strong>A-Stream TV</strong> adalah aplikasi pemutar media generasi baru untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara halus, tajam, dan praktis di smartphone Android, Android TV, Google TV, maupun STB.
+          <strong>A-Stream TV</strong> adalah pemutar media ringan dengan tampilan bersih biru-putih untuk menonton siaran langsung dari berbagai sumber pihak ketiga secara cepat, rapi, dan tanpa registrasi di HP Android, Android TV, Google TV, maupun STB.
         </p>
 
         <div class="hero-actions" id="heroCta">
           <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             Download APK (31.85 MB)
           </a>
           <a class="btn btn-secondary" href="#cara-pasang">Panduan Install</a>
@@ -1676,101 +2184,96 @@
         </div>
       </div>
 
-      <!-- PRATINJAU INTERAKTIF & BERANIMASI -->
+      <!-- PRATINJAU INTERAKTIF BERGAYA ASLI APK A-STREAM -->
       <div class="showcase-wrap" id="preview">
         <div class="mode-switch">
-          <div class="mode-label"><span class="mode-dot"></span> Pratinjau Langsung</div>
-          <div class="mode-pills" role="tablist" aria-label="Mode perangkat">
-            <button type="button" class="mode-btn active" data-mode="tv">Smart TV</button>
-            <button type="button" class="mode-btn" data-mode="phone">HP Android</button>
+          <div class="mode-label"><span class="mode-dot"></span> Tampilan Aplikasi</div>
+          <div class="mode-pills" role="tablist" aria-label="Pilih mode tampilan">
+            <button type="button" class="mode-btn active" data-mode="phone">HP Android</button>
+            <button type="button" class="mode-btn" data-mode="tv">Smart TV</button>
           </div>
         </div>
 
-        <div class="device-shell" id="deviceShell">
-          <div class="phone-notch"></div>
-          <div class="tv-chrome">
-            <div class="tv-dots">
-              <span style="background:#dc2626"></span>
-              <span style="background:#f59e0b"></span>
-              <span style="background:#22c55e"></span>
-            </div>
-            <div class="tv-chrome-title">A-STREAM PLAYER &bull; <span id="liveClock">00:00:00</span></div>
-          </div>
+        <div class="apk-frame" id="apkFrame">
+          <div class="apk-grid">
 
-          <div class="tv-body">
-            <div class="screen">
-              <div class="scanline"></div>
-              <div class="corner tl"></div>
-              <div class="corner tr"></div>
-              <div class="corner bl"></div>
-              <div class="corner br"></div>
+            <!-- AREA VIDEO PLAYER GELAP -->
+            <div class="player-stage">
+              <div class="player-scan"></div>
 
-              <div class="screen-top">
-                <span class="on-air"><i></i> ON AIR</span>
-                <div class="screen-right-meta">
-                  <div class="sig-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-                  <span class="res-badge" id="tvRes">1080p HD</span>
-                </div>
+              <div class="player-top">
+                <span class="player-clock" id="liveClock">00:00:00</span>
+                <span class="player-hd" id="playerRes">1080p • HLS</span>
               </div>
 
-              <div class="screen-center" id="stageCenter">
+              <div class="player-center" id="playerCenter">
                 <div class="radar-wrap">
                   <div class="radar-ring"></div>
                   <div class="radar-ring r2"></div>
-                  <div class="radar-ring r3"></div>
-                  <img class="player-logo" src="./logo.png" alt="A-Stream TV Player">
+                  <img class="player-logo" src="./logo.png" alt="A-Stream Player">
                 </div>
-                <div class="ch-cat" id="tvCat">Siaran Nasional</div>
-                <div class="ch-title" id="tvTitle">Nasional 1 HD</div>
-                <div class="ch-show" id="tvShow">Program Unggulan &bull; EPG Aktif</div>
+                <div class="player-ch-name" id="playerTitle">Nasional 1 HD</div>
+                <div class="player-ch-sub" id="playerSub">Siaran Utama • EPG Aktif</div>
               </div>
 
-              <div class="eq-row" aria-hidden="true">
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span>
-              </div>
-
-              <div class="screen-bottom">
-                <div class="progress-track"><div class="progress-fill" id="tvProgress"></div></div>
-                <div class="epg-meta">
-                  <span id="tvTimer">LIVE &bull; 00:00</span>
-                  <span id="tvNext">Slot 1 / Auto-Failover</span>
+              <div class="player-controls">
+                <span class="live-pill-btn"><i></i> LIVE</span>
+                <div class="ctrl-icons" aria-hidden="true">
+                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="7" height="5" fill="currentColor"/></svg></span>
+                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
+                  <span class="ctrl-dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
                 </div>
               </div>
             </div>
 
-            <div class="channel-list" id="tvChannels">
-              <button type="button" class="ch-btn active" data-cat="Siaran Nasional" data-title="Nasional 1 HD" data-show="Program Unggulan &bull; EPG Aktif" data-res="1080p HD" data-pct="68" data-next="Slot 1 / Auto-Failover">
-                <strong>Nasional <span>HD</span></strong>
-                <small>Multi-Slot Aktif</small>
-                <span class="ch-cycle-bar running"></span>
-              </button>
-              <button type="button" class="ch-btn" data-cat="Berita Langsung" data-title="Berita 24/7" data-show="Laporan Terkini Sepanjang Hari" data-res="720p HD" data-pct="42" data-next="HLS Adaptif">
-                <strong>Berita <span>LIVE</span></strong>
-                <small>Siaran Real-Time</small>
-                <span class="ch-cycle-bar"></span>
-              </button>
-              <button type="button" class="ch-btn" data-cat="Arena Olahraga" data-title="Arena Live" data-show="Pertandingan &amp; Sorotan Utama" data-res="1080p FHD" data-pct="81" data-next="Audio Stereo">
-                <strong>Olahraga <span>FHD</span></strong>
-                <small>Frame Stabil</small>
-                <span class="ch-cycle-bar"></span>
-              </button>
-              <button type="button" class="ch-btn" data-cat="Hiburan &amp; Film" data-title="Sinema Malam" data-show="Hiburan &amp; Tayangan Keluarga" data-res="1080p HD" data-pct="55" data-next="Subtitle Tersedia">
-                <strong>Hiburan <span>HD</span></strong>
-                <small>Kunci Resolusi</small>
-                <span class="ch-cycle-bar"></span>
-              </button>
-            </div>
-          </div>
+            <!-- AREA LIST PUTIH-BIRU IDENTIK APK -->
+            <div class="apk-body">
+              <div class="apk-topbar">
+                <div class="apk-mini-logo">
+                  <img src="./logo.png" alt="Logo">
+                  <span>a-stream</span>
+                </div>
+                <div class="apk-country-pill">Indonesia <span>100+</span></div>
+              </div>
 
-          <div class="phone-bottom-nav">
-            <span class="active">LIVE</span>
-            <span>EPG</span>
-            <span>FAVORIT</span>
-            <span>SETELAN</span>
+              <!-- KARTU SALURAN AKTIF -->
+              <div class="now-card">
+                <div class="now-top">
+                  <div class="now-thumb" id="nowBadge">NS1</div>
+                  <div class="now-info">
+                    <div class="now-title" id="nowTitle">Nasional 1 HD</div>
+                    <div class="now-sub">
+                      <span>Indonesia • 2 sumber</span>
+                      <button type="button" class="source-btn" id="sourceBtn">Sumber 1/2 ▾</button>
+                    </div>
+                    <div class="now-chips">
+                      <span class="chip blue" id="nowResChip">1080p</span>
+                      <span class="chip blue" id="nowProtoChip">HLS</span>
+                      <span class="chip">Langsung</span>
+                    </div>
+                  </div>
+                  <div class="now-num" id="nowNum">1</div>
+                </div>
+                <div>
+                  <div class="now-epg-line">
+                    <span id="nowShow">14:00 • Program Utama</span>
+                    <span id="nowRemain">sisa 20 mnt</span>
+                  </div>
+                  <div class="prog-track"><div class="prog-fill" id="nowProg"></div></div>
+                </div>
+              </div>
+
+              <!-- KOLOM CARI INTERAKTIF -->
+              <div class="apk-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input type="text" id="chSearch" placeholder="Cari saluran..." aria-label="Cari saluran contoh">
+              </div>
+
+              <!-- DAFTAR SALURAN CONTOH (GENERIK & AMAN) -->
+              <div class="ch-rows" id="chRows"></div>
+            </div>
           </div>
         </div>
 
@@ -1778,7 +2281,7 @@
           <div class="tv-stand"></div>
           <div class="tv-base"></div>
         </div>
-        <div class="showcase-hint">Berputar otomatis tiap 4,5 detik &bull; Ketuk kategori atau ganti mode layar</div>
+        <div class="showcase-hint">Coba ketik di kolom cari, ganti Sumber 1/2, atau tekan bintang favorit</div>
       </div>
     </section>
 
@@ -1796,7 +2299,7 @@
         <div class="kpi-label">Android, TV &amp; STB</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val green" data-count="100" data-decimals="0" data-suffix="% Gratis">100% Gratis</div>
+        <div class="kpi-val blue" data-count="100" data-decimals="0" data-suffix="% Gratis">100% Gratis</div>
         <div class="kpi-label">Tanpa Biaya &amp; Akun</div>
       </div>
     </div>
@@ -1804,60 +2307,60 @@
     <section class="section" id="fitur">
       <div class="section-head reveal">
         <div class="eyebrow">Fitur Unggulan</div>
-        <h2>Cepat, Tegas &amp; Siap di Semua Layar</h2>
-        <p>Dibangun khusus agar pemutaran siaran terasa responsif di ponsel harian maupun layar besar ruang tamu.</p>
+        <h2>Bersih, Cepat &amp; Nyaman Dipakai</h2>
+        <p>Setiap detail antarmuka dirancang agar langsung jelas dalam sekali lihat, baik di smartphone maupun layar lebar Android TV.</p>
       </div>
       <div class="feature-grid">
-        <div class="feature-card reveal d1" style="--fc:#22c55e">
+        <div class="feature-card reveal d1" style="--fc:#1b6fe0">
           <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="#22c55e"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b6fe0" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10,9 16,12 10,15" fill="#1b6fe0"/></svg>
           </div>
           <h3>HLS &amp; DASH Adaptif</h3>
-          <p>Atur resolusi manual, pilih trek audio, serta aktifkan subtitle langsung di dalam pemutar video.</p>
+          <p>Pilih resolusi, trek audio, dan subtitle secara fleksibel langsung dari kontrol pemutar video.</p>
         </div>
-        <div class="feature-card reveal d2" style="--fc:#3b82f6">
+        <div class="feature-card reveal d2" style="--fc:#0d1321">
           <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M4 7h11m0 0l-3-3m3 3l-3 3M20 17H9m0 0l3 3m-3-3l3-3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d1321" stroke-width="2.2"><path d="M4 7h11m0 0l-3-3m3 3l-3 3M20 17H9m0 0l3 3m-3-3l3-3"/></svg>
           </div>
-          <h3>Multi-Slot Failover</h3>
-          <p>Urutan jalur cadangan diatur otomatis agar berpindah halus saat satu sumber sedang penuh.</p>
+          <h3>Multi-Sumber Failover</h3>
+          <p>Berpindah jalur cadangan secara cepat saat sumber utama padat atau mengalami gangguan koneksi.</p>
         </div>
-        <div class="feature-card reveal d3" style="--fc:#f59e0b">
+        <div class="feature-card reveal d3" style="--fc:#3b82f6">
           <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
           </div>
-          <h3>Jadwal Siaran (EPG)</h3>
-          <p>Lihat acara yang sedang tayang dan jadwal berikutnya secara cepat tanpa keluar dari siaran.</p>
+          <h3>Jadwal EPG &amp; Sisa Menit</h3>
+          <p>Pantau acara yang sedang tayang lengkap dengan progres bar dan hitungan sisa menit siaran.</p>
         </div>
-        <div class="feature-card reveal d1" style="--fc:#ef4444">
+        <div class="feature-card reveal d1" style="--fc:#e11d48">
           <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><rect x="2" y="4" width="15" height="11" rx="1.5"/><rect x="15" y="10" width="7" height="10" rx="1.5"/><path d="M7 18h4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><rect x="2" y="4" width="15" height="11" rx="1.5"/><rect x="15" y="10" width="7" height="10" rx="1.5"/><path d="M7 18h4"/></svg>
           </div>
           <h3>HP, Android TV &amp; STB</h3>
-          <p>Navigasi bersih yang sama nyamannya saat diketuk jari di HP maupun ditekan dengan remote TV.</p>
+          <p>Nyaman disentuh satu tangan di ponsel maupun dinavigasi dengan D-Pad remote Android TV.</p>
         </div>
-        <div class="feature-card reveal d2" style="--fc:#22c55e">
+        <div class="feature-card reveal d2" style="--fc:#1b6fe0">
           <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b6fe0" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
           </div>
           <h3>Ringan &amp; Tanpa Akun</h3>
-          <p>Paket hanya 31.85 MB, hemat memori, langsung terbuka cepat tanpa registrasi rumit.</p>
+          <p>Hanya 31.85 MB, pencarian saluran instan, favorit bintang, dan langsung jalan tanpa login.</p>
         </div>
-        <div class="feature-card reveal d3" style="--fc:#60a5fa">
+        <div class="feature-card reveal d3" style="--fc:#0d1321">
           <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d1321" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           </div>
           <h3>Integritas SHA-256</h3>
-          <p>Setiap berkas APK resmi dilengkapi hash checksum agar keaslian unduhan mudah diverifikasi.</p>
+          <p>Setiap berkas APK resmi dilengkapi hash checksum agar keaslian file mudah kamu verifikasi.</p>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="alur">
       <div class="section-head reveal">
         <div class="eyebrow">Transparansi Sistem</div>
         <h2>Cara Kerja A-Stream TV</h2>
-        <p>Berjalan murni sebagai pemutar media lokal di perangkat pengguna—tanpa menyimpan video dan tanpa membobol DRM.</p>
+        <p>Berjalan murni sebagai pemutar media lokal di perangkat pengguna—tanpa menghosting video dan tanpa membobol DRM.</p>
       </div>
       <div class="flow-grid reveal">
         <div class="flow-card">
@@ -1871,7 +2374,7 @@
         <div class="flow-card core">
           <div class="flow-num">02 / PLAYER</div>
           <h3>A-Stream TV</h3>
-          <p>Antarmuka pemutar media saja. Tidak menghosting video dan tidak melewati sistem DRM.</p>
+          <p>Antarmuka pemutar media saja. Tidak menyimpan video dan tidak melewati sistem DRM.</p>
         </div>
         <div class="flow-link" aria-hidden="true">
           <div class="flow-rail"><span class="flow-packet" style="animation-delay:0.9s"></span></div>
@@ -1888,7 +2391,7 @@
       <div class="section-head reveal">
         <div class="eyebrow">Panduan Instalasi</div>
         <h2>Siap Dipakai dalam 1 Menit</h2>
-        <p>Pilih jenis perangkat yang kamu pakai untuk melihat langkah instalasinya.</p>
+        <p>Pilih perangkat yang kamu gunakan untuk melihat langkah pemasangan cepat.</p>
       </div>
 
       <div class="tabs reveal" role="tablist">
@@ -1900,15 +2403,15 @@
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-num">1</div>
-            <div><h3>Unduh APK Resmi</h3><p>Tekan tombol Download APK untuk mendapatkan <code>A-Stream-v1.0.0-beta.9.apk</code> dari GitHub Releases resmi.</p></div>
+            <div><h3>Unduh APK Resmi</h3><p>Tekan tombol Download APK untuk mengunduh <code>A-Stream-v1.0.0-beta.9.apk</code> dari GitHub Releases resmi.</p></div>
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
-            <div><h3>Buka dari File Manager</h3><p>Masuk ke folder Download lalu ketuk file APK yang sudah selesai diunduh.</p></div>
+            <div><h3>Buka dari File Manager</h3><p>Masuk ke folder Download lalu ketuk berkas APK yang telah selesai diunduh.</p></div>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
-            <div><h3>Izinkan Sumber Tidak Dikenal</h3><p>Aktifkan izin instalasi aplikasi dari browser atau pengelola file jika diminta sistem.</p></div>
+            <div><h3>Izinkan Sumber Tidak Dikenal</h3><p>Aktifkan izin instalasi aplikasi dari browser atau pengelola file bila diminta sistem.</p></div>
           </div>
           <div class="step-card">
             <div class="step-num">4</div>
@@ -1925,7 +2428,7 @@
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
-            <div><h3>Buka File APK di TV</h3><p>Pilih berkas dari File Manager bawaan TV atau aplikasi pengelola file pilihanmu.</p></div>
+            <div><h3>Buka File APK di TV</h3><p>Pilih berkas dari File Manager bawaan TV atau pengelola file pilihanmu.</p></div>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
@@ -1943,7 +2446,7 @@
       <div class="section-head reveal">
         <div class="eyebrow">Rilis Resmi</div>
         <h2>Spesifikasi &amp; Verifikasi Berkas</h2>
-        <p>Pastikan selalu mengunduh dari tautan resmi dan cocokkan nilai checksum SHA-256.</p>
+        <p>Unduh selalu dari tautan resmi dan cocokkan nilai checksum SHA-256 sebelum pemasangan.</p>
       </div>
       <div class="release-box reveal">
         <div class="spec-row">
@@ -1995,7 +2498,7 @@
         </details>
         <details>
           <summary>Kenapa ada saluran yang kadang buffering atau gagal diputar?</summary>
-          <p>Ketersediaan saluran bergantung pada server sumber pihak ketiga. Tunggu beberapa saat agar jalur cadangan dipilih, periksa jaringan, atau laporkan melalui menu Issues.</p>
+          <p>Ketersediaan saluran bergantung pada server sumber pihak ketiga. Coba ganti ke opsi Sumber cadangan, periksa koneksi internet, atau laporkan melalui menu Issues.</p>
         </details>
         <details>
           <summary>Bagaimana cara mengajukan penghapusan tautan (DMCA / Takedown)?</summary>
@@ -2011,7 +2514,7 @@
         <p>Gratis, ukuran ringan (31.85 MB), tanpa pendaftaran, dan langsung jalan di HP Android, Android TV, maupun STB.</p>
         <div class="hero-actions" style="justify-content:center">
           <a class="btn btn-primary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
             Download v1.0.0-beta.9 (31.85 MB)
           </a>
           <a class="btn btn-secondary" href="https://github.com/Tesjiwa/a-stream-tv-indonesia">Buka Repositori GitHub</a>
@@ -2061,7 +2564,7 @@
       <img src="./logo.png" alt="A-Stream TV">
       <div class="sticky-text">
         <strong>A-Stream TV</strong>
-        <small>v1.0.0-beta.9 &bull; 31.85 MB</small>
+        <small>v1.0.0-beta.9 • 31.85 MB</small>
       </div>
     </div>
     <a class="sticky-dl" href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">UNDUH APK</a>
@@ -2071,8 +2574,52 @@
     (function() {
       document.documentElement.classList.add('js-ready');
 
-      /* 1. Cycling headline keyword */
-      var words = ['Ringan & Cepat.', 'Siap Android TV.', 'Gratis Tanpa Akun.'];
+      /* 1. SLIDE HAMBURGER DRAWER */
+      var hBtn = document.getElementById('hamburgerBtn');
+      var drawer = document.getElementById('slideDrawer');
+      var scrim = document.getElementById('drawerScrim');
+      var dClose = document.getElementById('drawerClose');
+
+      function setDrawer(open) {
+        if (!drawer || !scrim || !hBtn) return;
+        drawer.classList.toggle('open', open);
+        scrim.classList.toggle('open', open);
+        hBtn.classList.toggle('open', open);
+        document.body.classList.toggle('drawer-open', open);
+        hBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      if (hBtn) hBtn.addEventListener('click', function() { setDrawer(!drawer.classList.contains('open')); });
+      if (dClose) dClose.addEventListener('click', function() { setDrawer(false); });
+      if (scrim) scrim.addEventListener('click', function() { setDrawer(false); });
+      document.querySelectorAll('.drawer-link').forEach(function(a) {
+        a.addEventListener('click', function() { setDrawer(false); });
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') setDrawer(false);
+      });
+
+      /* 2. SCROLL SPY ACTIVE NAV */
+      var sections = ['beranda', 'preview', 'fitur', 'alur', 'cara-pasang', 'spesifikasi', 'faq', 'disclaimer']
+        .map(function(id) { return document.getElementById(id); })
+        .filter(Boolean);
+      var navLinks = document.querySelectorAll('.nav a, .drawer-link');
+      if ('IntersectionObserver' in window && sections.length) {
+        var spy = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            var id = '#' + entry.target.id;
+            navLinks.forEach(function(link) {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
+        sections.forEach(function(sec) { spy.observe(sec); });
+      }
+
+      /* 3. CYCLING HEADLINE */
+      var words = ['Bersih & Cepat.', 'Siap Android TV.', 'Gratis Tanpa Akun.'];
       var wordEl = document.getElementById('cycleWord');
       var wIdx = 0;
       if (wordEl) {
@@ -2085,95 +2632,149 @@
         }, 3200);
       }
 
-      /* 2. Live clock & elapsed timer inside player */
+      /* 4. LIVE CLOCK */
       var clockEl = document.getElementById('liveClock');
-      var timerEl = document.getElementById('tvTimer');
-      var sec = 0;
       function pad(n) { return (n < 10 ? '0' : '') + n; }
-      function tick() {
+      function tickClock() {
         var now = new Date();
         if (clockEl) clockEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
-        if (timerEl) {
-          var m = Math.floor(sec / 60);
-          var s = sec % 60;
-          timerEl.textContent = 'LIVE • ' + pad(m) + ':' + pad(s);
-        }
-        sec += 1;
       }
-      tick();
-      setInterval(tick, 1000);
+      tickClock();
+      setInterval(tickClock, 1000);
 
-      /* 3. Interactive Broadcast Showcase (Auto-cycle + Click + TV/Phone Mode) */
-      var chButtons = Array.prototype.slice.call(document.querySelectorAll('#tvChannels .ch-btn'));
-      var tvCat = document.getElementById('tvCat');
-      var tvTitle = document.getElementById('tvTitle');
-      var tvShow = document.getElementById('tvShow');
-      var tvRes = document.getElementById('tvRes');
-      var tvProgress = document.getElementById('tvProgress');
-      var tvNext = document.getElementById('tvNext');
-      var stageCenter = document.getElementById('stageCenter');
-      var chIdx = 0;
-      var autoTimer = null;
+      /* 5. INTERACTIVE APK CHANNEL LIST (DATA CONTOH GENERIK) */
+      var demoChannels = [
+        { num: 1, code: 'NS1', name: 'Nasional 1 HD', show: '14:00 • Program Utama', remain: 'sisa 20 mnt', pct: 68, res: '1080p', proto: 'HLS', fav: false },
+        { num: 2, code: 'BR2', name: 'Berita 24/7', show: '15:00 • Laporan Terkini', remain: 'sisa 50 mnt', pct: 35, res: '720p', proto: 'HLS', fav: false },
+        { num: 3, code: 'OL3', name: 'Arena Live', show: '15:00 • Pertandingan Utama', remain: 'sisa 140 mnt', pct: 46, res: '1080p', proto: 'DASH', fav: true },
+        { num: 4, code: 'HB4', name: 'Sinema Malam', show: '14:30 • Tayangan Pilihan', remain: 'sisa 75 mnt', pct: 58, res: '720p', proto: 'HLS', fav: false },
+        { num: 5, code: 'KL5', name: 'Keluarga TV', show: '15:00 • Acara Santai', remain: 'sisa 110 mnt', pct: 42, res: '480p', proto: 'HLS', fav: false }
+      ];
+      var activeNum = 1;
+      var srcSlot = 1;
 
-      function activateChannel(idx) {
-        if (!chButtons.length) return;
-        chIdx = idx % chButtons.length;
-        var btn = chButtons[chIdx];
-        chButtons.forEach(function(b) {
-          b.classList.remove('active');
-          var bar = b.querySelector('.ch-cycle-bar');
-          if (bar) bar.classList.remove('running');
+      var chRowsEl = document.getElementById('chRows');
+      var chSearch = document.getElementById('chSearch');
+      var sourceBtn = document.getElementById('sourceBtn');
+      var playerCenter = document.getElementById('playerCenter');
+      var playerRes = document.getElementById('playerRes');
+      var playerTitle = document.getElementById('playerTitle');
+      var playerSub = document.getElementById('playerSub');
+      var nowBadge = document.getElementById('nowBadge');
+      var nowTitle = document.getElementById('nowTitle');
+      var nowResChip = document.getElementById('nowResChip');
+      var nowProtoChip = document.getElementById('nowProtoChip');
+      var nowNum = document.getElementById('nowNum');
+      var nowShow = document.getElementById('nowShow');
+      var nowRemain = document.getElementById('nowRemain');
+      var nowProg = document.getElementById('nowProg');
+
+      function updateNow(ch, animate) {
+        if (!ch) return;
+        if (animate && playerCenter) {
+          playerCenter.classList.remove('swap');
+          void playerCenter.offsetWidth;
+          playerCenter.classList.add('swap');
+        }
+        if (playerTitle) playerTitle.textContent = ch.name;
+        if (playerSub) playerSub.textContent = ch.show + ' • Sumber ' + srcSlot + '/2';
+        if (playerRes) playerRes.textContent = ch.res + ' • ' + ch.proto;
+        if (nowBadge) nowBadge.textContent = ch.code;
+        if (nowTitle) nowTitle.textContent = ch.name;
+        if (nowResChip) nowResChip.textContent = ch.res;
+        if (nowProtoChip) nowProtoChip.textContent = ch.proto;
+        if (nowNum) nowNum.textContent = String(ch.num);
+        if (nowShow) nowShow.textContent = ch.show;
+        if (nowRemain) nowRemain.textContent = ch.remain;
+        if (nowProg) nowProg.style.width = ch.pct + '%';
+      }
+
+      function renderRows(filterText) {
+        if (!chRowsEl) return;
+        var q = (filterText || '').trim().toLowerCase();
+        var filtered = demoChannels.filter(function(c) {
+          return !q || c.name.toLowerCase().indexOf(q) !== -1 || c.show.toLowerCase().indexOf(q) !== -1;
         });
-        btn.classList.add('active');
-        var activeBar = btn.querySelector('.ch-cycle-bar');
-        if (activeBar) {
-          void activeBar.offsetWidth;
-          activeBar.classList.add('running');
+        chRowsEl.innerHTML = '';
+        if (!filtered.length) {
+          var emp = document.createElement('div');
+          emp.className = 'ch-empty';
+          emp.textContent = 'Saluran contoh tidak ditemukan.';
+          chRowsEl.appendChild(emp);
+          return;
         }
-        if (stageCenter) {
-          stageCenter.classList.remove('swap');
-          void stageCenter.offsetWidth;
-          stageCenter.classList.add('swap');
-        }
-        if (tvCat) tvCat.textContent = btn.getAttribute('data-cat');
-        if (tvTitle) tvTitle.textContent = btn.getAttribute('data-title');
-        if (tvShow) tvShow.textContent = btn.getAttribute('data-show');
-        if (tvRes) tvRes.textContent = btn.getAttribute('data-res');
-        if (tvProgress) tvProgress.style.width = btn.getAttribute('data-pct') + '%';
-        if (tvNext) tvNext.textContent = btn.getAttribute('data-next');
+        filtered.forEach(function(ch) {
+          var row = document.createElement('div');
+          row.className = 'ch-row' + (ch.num === activeNum ? ' active' : '');
+          row.innerHTML =
+            '<div class="ch-row-num">' + ch.num + '</div>' +
+            '<div class="ch-row-ico">' + ch.code + '</div>' +
+            '<div class="ch-row-main">' +
+              '<div class="ch-row-title">' + ch.name + '</div>' +
+              '<div class="ch-row-epg"><span>' + ch.show + '</span><span>' + ch.remain + '</span></div>' +
+              '<div class="ch-row-bar"><i style="width:' + ch.pct + '%"></i></div>' +
+            '</div>' +
+            '<div class="row-eq" aria-hidden="true"><span></span><span></span><span></span></div>' +
+            '<button type="button" class="star-btn' + (ch.fav ? ' fav' : '') + '" aria-label="Favorit">&#9733;</button>';
+          row.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('star-btn')) return;
+            activeNum = ch.num;
+            updateNow(ch, true);
+            renderRows(chSearch ? chSearch.value : '');
+            resetAuto();
+          });
+          var star = row.querySelector('.star-btn');
+          star.addEventListener('click', function(e) {
+            e.stopPropagation();
+            ch.fav = !ch.fav;
+            star.classList.toggle('fav', ch.fav);
+          });
+          chRowsEl.appendChild(row);
+        });
       }
 
-      function restartAuto() {
+      var autoTimer = null;
+      function resetAuto() {
         if (autoTimer) clearInterval(autoTimer);
         autoTimer = setInterval(function() {
-          activateChannel(chIdx + 1);
-        }, 4500);
+          if (chSearch && chSearch.value.trim()) return;
+          var idx = demoChannels.findIndex(function(c) { return c.num === activeNum; });
+          var next = demoChannels[(idx + 1) % demoChannels.length];
+          activeNum = next.num;
+          updateNow(next, true);
+          renderRows('');
+        }, 4800);
       }
 
-      chButtons.forEach(function(btn, idx) {
-        btn.addEventListener('click', function() {
-          activateChannel(idx);
-          restartAuto();
+      if (chSearch) {
+        chSearch.addEventListener('input', function() {
+          renderRows(chSearch.value);
         });
-      });
-      restartAuto();
+      }
+      if (sourceBtn) {
+        sourceBtn.addEventListener('click', function() {
+          srcSlot = srcSlot === 1 ? 2 : 1;
+          sourceBtn.textContent = 'Sumber ' + srcSlot + '/2 ▾';
+          var cur = demoChannels.find(function(c) { return c.num === activeNum; });
+          updateNow(cur, true);
+        });
+      }
+      renderRows('');
+      updateNow(demoChannels[0], false);
+      resetAuto();
 
+      /* 6. MODE HP ANDROID / SMART TV */
       var modeButtons = document.querySelectorAll('.mode-btn');
-      var shell = document.getElementById('deviceShell');
+      var apkFrame = document.getElementById('apkFrame');
       modeButtons.forEach(function(btn) {
         btn.addEventListener('click', function() {
           modeButtons.forEach(function(b) { b.classList.remove('active'); });
           btn.classList.add('active');
-          if (!shell) return;
-          if (btn.getAttribute('data-mode') === 'phone') {
-            shell.classList.add('phone-mode');
-          } else {
-            shell.classList.remove('phone-mode');
-          }
+          if (apkFrame) apkFrame.classList.toggle('tv-mode', btn.getAttribute('data-mode') === 'tv');
         });
       });
 
-      /* 4. Install tabs */
+      /* 7. INSTALL TABS */
       var tabButtons = document.querySelectorAll('.tab-btn');
       tabButtons.forEach(function(btn) {
         btn.addEventListener('click', function() {
@@ -2186,7 +2787,7 @@
         });
       });
 
-      /* 5. Scroll Reveal + KPI Count-Up */
+      /* 8. SCROLL REVEAL & COUNT-UP */
       var reveals = document.querySelectorAll('.reveal');
       function animateCounter(el) {
         if (el.getAttribute('data-done')) return;
@@ -2196,7 +2797,7 @@
         var suffix = el.getAttribute('data-suffix') || '';
         if (isNaN(target)) return;
         var start = performance.now();
-        var dur = 950;
+        var dur = 900;
         function frame(now) {
           var p = Math.min((now - start) / dur, 1);
           var eased = 1 - Math.pow(1 - p, 3);
@@ -2205,7 +2806,6 @@
         }
         requestAnimationFrame(frame);
       }
-
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
@@ -2221,7 +2821,7 @@
         reveals.forEach(function(el) { el.classList.add('in-view'); });
       }
 
-      /* 6. Mobile sticky bar */
+      /* 9. MOBILE STICKY BAR */
       var stickyBar = document.getElementById('stickyBar');
       var heroCta = document.getElementById('heroCta');
       var footerEl = document.getElementById('siteFooter');
@@ -2229,15 +2829,12 @@
         window.addEventListener('scroll', function() {
           var rect = heroCta.getBoundingClientRect();
           var nearFooter = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight + 20 : false;
-          if (rect.bottom < 0 && !nearFooter) {
-            stickyBar.classList.add('visible');
-          } else {
-            stickyBar.classList.remove('visible');
-          }
+          var isDrawerOpen = drawer && drawer.classList.contains('open');
+          stickyBar.classList.toggle('visible', rect.bottom < 0 && !nearFooter && !isDrawerOpen);
         }, { passive: true });
       }
 
-      /* 7. Copy SHA-256 */
+      /* 10. COPY SHA-256 */
       var copyBtn = document.getElementById('copyBtn');
       var shaEl = document.getElementById('shaVal');
       if (copyBtn && shaEl) {
