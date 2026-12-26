@@ -2722,11 +2722,11 @@
     }
 
 
-    /* ========== BANNER MAINTENANCE ========== */
+    /* ========== BANNER STATUS SERVER ========== */
     .maint-bar {
-      background: #fff7e0;
-      border-bottom: 1.5px solid #f2c94c;
-      color: #5c3d00;
+      background: #ecfdf5;
+      border-bottom: 1.5px solid #6ee7b7;
+      color: #065f46;
     }
     .maint-inner {
       max-width: 1140px;
@@ -2741,14 +2741,14 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: #f59e0b;
+      background: #059669;
       color: #fff;
       display: grid;
       place-items: center;
     }
     .maint-ico svg { width: 16px; height: 16px; }
     .maint-text { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
-    .maint-text strong { display: block; font-size: 13.5px; color: #3d2800; }
+    .maint-text strong { display: block; font-size: 13.5px; color: #064e3b; }
     .maint-close {
       flex: 0 0 auto;
       width: 28px;
@@ -2756,12 +2756,12 @@
       border: 0;
       border-radius: 8px;
       background: transparent;
-      color: #5c3d00;
+      color: #065f46;
       font-size: 20px;
       line-height: 1;
       cursor: pointer;
     }
-    .maint-close:hover { background: rgba(245, 158, 11, 0.18); }
+    .maint-close:hover { background: rgba(16, 185, 129, 0.18); }
     .maint-bar[hidden] { display: none; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2809,15 +2809,15 @@
     </div>
   </header>
 
-  <!-- INFO MAINTENANCE SERVER -->
+  <!-- INFO STATUS SERVER -->
   <div class="maint-bar" id="maintBar" role="status">
     <div class="maint-inner">
       <span class="maint-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
       </span>
       <div class="maint-text">
-        <strong>Server TV sedang tidak aktif (maintenance)</strong>
-        Siaran live untuk sementara belum bisa diputar di aplikasi. Mohon coba lagi nanti, dan kami akan mengaktifkannya kembali setelah perbaikan selesai.
+        <strong>Server TV aktif dan berjalan normal</strong>
+        Siaran live sudah bisa diputar di aplikasi. Selamat menonton!
       </div>
       <button type="button" class="maint-close" id="maintClose" aria-label="Tutup info">&times;</button>
     </div>
@@ -4074,7 +4074,7 @@
       fitTv();
     })();
 
-    /* Tutup banner maintenance */
+    /* Tutup banner status */
     (function () {
       var bar = document.getElementById('maintBar');
       var btn = document.getElementById('maintClose');
