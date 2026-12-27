@@ -2,16 +2,16 @@
 
 ## Verifikasi File APK
 
-Sebelum memasang **`A-Stream-v1.0.0-beta.9.apk`**, Anda dapat memverifikasi keaslian berkas dengan mencocokkan nilai hash SHA-256 melalui Termux / Linux / PowerShell:
+Sebelum memasang **`A-Stream-v1.0.0-beta.10.apk`**, Anda dapat memverifikasi keaslian berkas dengan mencocokkan nilai hash SHA-256 melalui Termux / Linux / PowerShell:
 
 ```bash
-sha256sum A-Stream-v1.0.0-beta.9.apk
+sha256sum A-Stream-v1.0.0-beta.10.apk
 ```
 
 Pastikan hasil keluaran persis sama dengan nilai resmi berikut:
 
 ```text
-74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347
+eaa79593e739309bd362ec33b5a03256f122c4952190aa54e0f206be3d0f5b0e
 ```
 
 Sumber unduhan resmi satu-satunya:
