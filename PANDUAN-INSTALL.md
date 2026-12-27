@@ -1,25 +1,25 @@
-# Panduan Instalasi A-Stream TV (v1.0.0-beta.9)
+# Panduan Instalasi A-Stream TV (v1.0.0-beta.10)
 
 Panduan memasang **A-Stream TV** di smartphone Android, tablet, Android TV, Google TV, dan STB.
 
 ## 1. Unduh File APK Resmi
 
 Tautan unduhan langsung:
-https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk
+https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.10.apk
 
-Ukuran file: `31.85 MB` &bull; SHA-256: `74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347`
+Ukuran file: `31.16 MB` &bull; SHA-256: `eaa79593e739309bd362ec33b5a03256f122c4952190aa54e0f206be3d0f5b0e`
 
 ## 2. Pasang di HP / Tablet Android
 
 1. Buka aplikasi **Files / File Manager**, lalu buka folder **Download**.
-2. Ketuk **`A-Stream-v1.0.0-beta.9.apk`**.
+2. Ketuk **`A-Stream-v1.0.0-beta.10.apk`**.
 3. Bila muncul peringatan *Aplikasi tidak dikenal*, ketuk **Setelan** -> aktifkan **Izinkan dari sumber ini**.
 4. Kembali, ketuk **Instal**, dan tunggu sampai selesai.
 5. Buka **A-Stream TV**.
 
 ## 3. Pasang di Android TV / Google TV / STB
 
-1. Kirim file `A-Stream-v1.0.0-beta.9.apk` ke TV melalui **Send Files to TV**, flashdisk USB, atau unduh memakai **Downloader**.
+1. Kirim file `A-Stream-v1.0.0-beta.10.apk` ke TV melalui **Send Files to TV**, flashdisk USB, atau unduh memakai **Downloader**.
 2. Buka file APK dari **File Manager** di TV.
 3. Aktifkan izin instalasi dari sumber tidak dikenal untuk aplikasi tersebut.
 4. Tekan **Install**, lalu buka **A-Stream TV** dari daftar aplikasi.
