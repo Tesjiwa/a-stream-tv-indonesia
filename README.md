@@ -8,7 +8,7 @@
   **Aplikasi Nonton TV Gratis Indonesia & Live Streaming APK untuk Android dan Android TV**
 
   <p>
-    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk">
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.10.apk">
       <img src="./assets/btn-download-v2.svg" alt="Download APK Terbaru" height="50">
     </a>
     &nbsp;
@@ -22,7 +22,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.9"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.9-1B6FE0?style=for-the-badge" alt="Versi"></a>
+    <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/tag/v1.0.0-beta.10"><img src="https://img.shields.io/badge/RILIS-v1.0.0--beta.10-1B6FE0?style=for-the-badge" alt="Versi"></a>
     <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest"><img src="https://img.shields.io/github/downloads/Tesjiwa/a-stream-tv-indonesia/total?label=UNDUHAN&style=for-the-badge&color=0D1321" alt="Unduhan"></a>
     <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20%7C%20TV-2563EB?style=for-the-badge" alt="Platform">
     <a href="https://github.com/Tesjiwa/a-stream-tv-indonesia/stargazers"><img src="https://img.shields.io/github/stars/Tesjiwa/a-stream-tv-indonesia?label=STARS&style=for-the-badge&color=E11D48" alt="Stars"></a>
@@ -64,12 +64,12 @@
 
 | Spesifikasi | Keterangan |
 | :--- | :--- |
-| **File APK** | [`A-Stream-v1.0.0-beta.9.apk`](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk) |
-| **Versi** | `v1.0.0-beta.9` |
-| **Ukuran** | `31.85 MB` |
-| **Diperbarui** | `2026-12-20` |
+| **File APK** | [`A-Stream-v1.0.0-beta.10.apk`](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.10.apk) |
+| **Versi** | `v1.0.0-beta.10` |
+| **Ukuran** | `31.16 MB` |
+| **Diperbarui** | `2026-12-27` |
 | **Perangkat** | HP Android, Tablet, Android TV, Google TV, STB |
-| **SHA-256** | `74f5940070c9a4687fe4948f179123ce39d8bc66b7fdff23b50aa8cddb1ab347` |
+| **SHA-256** | `eaa79593e739309bd362ec33b5a03256f122c4952190aa54e0f206be3d0f5b0e` |
 
 > Unduh file **hanya** melalui [GitHub Releases resmi](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest). File verifikasi `.sha256` tersedia berdampingan dengan APK.
 
@@ -77,8 +77,8 @@
 
 ## Cara Install Singkat
 
-1. **Unduh APK** lewat tombol **Download APK** di atas atau [tautan langsung ini](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.9.apk).
-2. Buka file **`A-Stream-v1.0.0-beta.9.apk`** di HP Android (atau kirim ke Android TV / STB lewat *Send Files to TV* / *Downloader* / USB).
+1. **Unduh APK** lewat tombol **Download APK** di atas atau [tautan langsung ini](https://github.com/Tesjiwa/a-stream-tv-indonesia/releases/latest/download/A-Stream-v1.0.0-beta.10.apk).
+2. Buka file **`A-Stream-v1.0.0-beta.10.apk`** di HP Android (atau kirim ke Android TV / STB lewat *Send Files to TV* / *Downloader* / USB).
 3. Izinkan **Instal aplikasi dari sumber tidak dikenal** jika diminta sistem.
 4. Selesaikan pemasangan dan buka **A-Stream TV**.
 
@@ -86,12 +86,12 @@ Panduan lengkap beserta solusi kendala instalasi tersedia di **[PANDUAN-INSTALL.
 
 ---
 
-## Ringkasan Pembaruan (v1.0.0-beta.9)
+## Ringkasan Pembaruan (v1.0.0-beta.10)
 
-* Peningkatan stabilitas pemutaran saluran dan pengelolaan koneksi otomatis.
-* Optimalisasi kompatibilitas jalur streaming untuk mengurangi kendala gagal muat.
-* Perbaikan pengurutan otomatis jalur cadangan (*failover*) antar slot.
-* Peningkatan performa pemutar video di smartphone dan layar besar Android TV.
+* **Stabilitas pemutaran:** peningkatan pengelolaan sesi dan koneksi otomatis agar pemutaran saluran lebih stabil.
+* **Kompatibilitas streaming:** optimalisasi penanganan jalur streaming untuk mengurangi kendala gagal muat.
+* **Jalur cadangan (failover):** penyempurnaan perpindahan dan pengurutan otomatis antar slot server.
+* **Performa perangkat:** optimasi pemutar video dan antarmuka untuk HP Android, Android TV, Google TV, dan STB.
 
 Lihat riwayat lengkap di **[CHANGELOG.md](./CHANGELOG.md)**.
 
